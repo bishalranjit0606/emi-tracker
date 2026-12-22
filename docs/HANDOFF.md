@@ -21,8 +21,8 @@ The live URL serves the app login page. The live client still uses the previous 
 - Friend preview: `?preview=default&role=friend`
 - Other preview states: `empty`, `one`, `complete`, `overpay`, `missing`
 - Design previews still use labeled synthetic data
-- Latest local commit: `284a83eadac83ed5d1b757c074e380921dd9ce12`
-- Local commits ahead of remote: 1
+- Latest local commit: `a27c12f4e3eec3ebf0f635a361a6b8c0e1cf40f0`
+- Local commits ahead of remote: 2
 - Latest known remote commit: `caa77bc032e321bdee2761d4e2e3d26036689e72`
 - Do not push or deploy unless the owner explicitly authorizes a release
 - Do not apply production SQL without explicit approval
