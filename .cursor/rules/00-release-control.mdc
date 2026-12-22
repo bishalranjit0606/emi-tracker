@@ -1,0 +1,51 @@
+---
+description: Mandatory local-only development and explicit release approval policy
+alwaysApply: true
+---
+
+# Release control
+
+Local development is permitted. Local Git commits are permitted.
+
+Remote pushes are prohibited by default. Production deployments are prohibited by default. Production database mutations require explicit user approval.
+
+Task completion does not authorize a push, deploy, or production database change.
+
+Explicit user approval is required before publishing anything remotely.
+
+This rule overrides conflicting deployment instructions in older prompts, documentation, rules, and skills.
+
+## Allowed
+
+- Read and modify local files
+- Implement features, fix bugs, and improve UI
+- Run local servers, tests, and browser checks
+- Inspect Git status and diffs
+- Stage changes and create local commits
+- Update docs, prepare migrations, and prepare workflows locally
+
+## Prohibited until explicit release approval
+
+- `git push`, force push, push all, branches, or tags
+- Remote pull requests, merges, or GitHub releases
+- Manual GitHub Actions triggers
+- GitHub Pages deploys or artifact uploads
+- Remote file changes through GitHub APIs or MCP tools
+- Production Supabase migrations or production record changes
+- Any other way to publish local work remotely
+
+Do not disable or delete existing workflows, Pages settings, or the custom domain to enforce this rule. Do not rewrite remote history.
+
+## Release authorization
+
+Only an explicit release instruction authorizes publication, for example: "Everything is finished. Push the final changes to GitHub and deploy the website."
+
+These do not authorize a release: Continue, Proceed, Fix this, Complete the implementation, Finish everything, Make it production-ready, Run all tests, Commit the changes, Now what?, Implement the next phase.
+
+Release approval is not permission to force-push or mutate production data.
+
+## End of task
+
+Create a local commit. Stop without pushing or deploying.
+
+Report: GitHub push: NOT PERFORMED. Production deployment: NOT PERFORMED. Release status: Awaiting explicit user approval.

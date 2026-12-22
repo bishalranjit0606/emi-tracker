@@ -85,6 +85,13 @@
 - Alternatives: Connect the live project in this session.
 - Consequences: The public site stays a labeled design preview. Live auth, storage, and acceptance are not operational yet.
 
+## 2026-12-22 — Local-only development until explicit release
+
+- Decision: Keep new work local. Allow local commits. Do not push or deploy until the owner explicitly authorizes a release.
+- Reason: The app is still under active development. Individual task completion is not a release.
+- Alternatives: Keep pushing and deploying after every verified task.
+- Consequences: Existing remote commits, workflows, Pages settings, and the custom domain stay in place. Production Supabase changes still need explicit approval. `.cursor/rules/00-release-control.mdc` overrides older push and deploy instructions.
+
 ## 2026-12-22 — Secondary text color refinement
 
 - Decision: Use `#5C6A62` instead of `#65736B` for secondary text.

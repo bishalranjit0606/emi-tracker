@@ -15,6 +15,8 @@ Before ending meaningful work:
 - Update `docs/ROADMAP.md` when milestones change
 - Update architecture and design docs when they apply
 - Update `docs/ASSETS.md` when assets change
+- Keep release status in `docs/STATUS.md` and `docs/RELEASE_CHECKLIST.md`
+- Record local-only development. Do not write that a push or deploy happened unless it actually did after explicit release approval
 
 Do not record secrets, keywords, or real payments.
 Use `.cursor/skills/project-context-maintenance/SKILL.md`.

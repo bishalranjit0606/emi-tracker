@@ -2,7 +2,7 @@
 
 Personal installment tracker for two friends. The admin records repayments and attaches proof. The friend reviews proof and accepts payments.
 
-This repo is not live on Supabase yet. The public page is a labeled design preview with sample amounts.
+This repo is not live on Supabase yet. Local work stays on this machine until an explicit release. The last audit found the public URL serving the repo README, not the app.
 
 ## Features
 
@@ -14,7 +14,7 @@ Planned:
 - Friend review and permanent acceptance
 - NPR amounts and Asia/Kathmandu dates
 
-The current site is a design preview. Auth, live data, and proof storage are not connected yet. The preview includes recorded, accepted, and pending sample amounts, proof review, and the two repayment charts.
+The local site is a design preview. Auth, live data, and proof storage are not connected yet. The preview includes recorded, accepted, and pending sample amounts, proof review, and the two repayment charts.
 
 ## Stack
 
@@ -53,11 +53,15 @@ The project already exists. Apply `supabase/migrations/20261222_001_payments_acc
 
 ## Deploy
 
-Push to `main` after CI. The deploy workflow uploads `public/` to GitHub Pages.
+Development is local only. Do not push or deploy after ordinary tasks.
+
+The existing remote site, workflows, Pages settings, and custom domain stay in place. A later explicit release can push verified commits. After that, the deploy workflow uploads `public/` to GitHub Pages.
 
 Pages must use GitHub Actions as the source.
 
 Expected URL: `https://bishalranjit0606.github.io/emi-tracker/`
+
+See `docs/RELEASE_CHECKLIST.md`.
 
 ## Docs
 
@@ -70,4 +74,6 @@ Expected URL: `https://bishalranjit0606.github.io/emi-tracker/`
 
 ## Status
 
-Phase 3 prep. Live Supabase is not connected yet. See [docs/STATUS.md](docs/STATUS.md).
+DEVELOPMENT — LOCAL ONLY — DEPLOYMENT NOT AUTHORIZED
+
+Live Supabase is not connected yet. See [docs/STATUS.md](docs/STATUS.md).

@@ -75,6 +75,8 @@ Dates are Gregorian. Use Asia/Kathmandu for date behavior.
 - Safe rendering of remarks
 - Static hosting on GitHub Pages
 - Real financial records stay out of public files
+- Local development and local commits until an explicit release approval
+- No automatic push or deploy after individual tasks
 
 ## In scope
 

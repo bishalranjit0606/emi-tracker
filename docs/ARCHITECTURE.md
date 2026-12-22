@@ -13,7 +13,8 @@ This file separates planned design from what exists today.
 - Auth, proof, and payment client modules exist
 - SQL for roles, payments, acceptance, immutability, and private proof storage is in `supabase/migrations/`
 - CI checks HTML, CSS, JS, formatting, tests, public paths, and secrets
-- Live Supabase is not connected yet. `public/js/config.js` has an empty publishable key and empty Auth emails, so the public site stays in preview mode
+- Live Supabase is not connected yet. `public/js/config.js` has an empty publishable key and empty Auth emails, so the local site stays in preview mode
+- Current development is local only. New commits stay on this machine until an explicit release
 
 ## Frontend
 
@@ -77,7 +78,7 @@ This file separates planned design from what exists today.
 6. Friend acceptance goes through the acceptance RPC
 7. UI shows NPR amounts, Kathmandu dates, proof, and the two repayment charts
 
-Until config and migrations are in place, the public site uses the labeled design preview.
+Until config and migrations are in place, the local site uses the labeled design preview. The last audit found the live URL serving the repo README.
 
 ## Hosting
 
@@ -86,6 +87,8 @@ Until config and migrations are in place, the public site uses the labeled desig
 - Custom domain path: `https://bishalranjitkar.com.np/emi-tracker/`
 - Use relative asset paths because of the repo subpath
 - Deploy workflow uploads `public/` only
+- Do not push or deploy new local work until the owner explicitly authorizes a release
+- Keep the existing remote site, workflows, Pages settings, and custom domain unchanged during local development
 
 ## Security boundaries
 
@@ -102,3 +105,4 @@ Until config and migrations are in place, the public site uses the labeled desig
 - No SPA framework
 - Do not publish docs, workflows, or SQL as the website
 - Do not deploy a live frontend that depends on unapplied migrations
+- Do not apply production migrations or change production records without explicit approval

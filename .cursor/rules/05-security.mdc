@@ -11,5 +11,6 @@ alwaysApply: true
 - Design previews must use clearly labeled synthetic amounts
 - Friend writes, admin writes, proof access, and acceptance must be blocked by database and storage rules, not only by hidden buttons
 - Accepted payments and their proof must stay immutable through the application
-- Do not change the live database unless the target project is confirmed and the migration is ready to apply
+- Do not change the live database unless the target project is confirmed, the migration is ready to apply, and the user explicitly approved that production change
+- Do not apply production migrations or edit production records without explicit approval
 - Run `npm run validate:secrets` before commit

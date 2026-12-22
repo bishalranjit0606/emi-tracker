@@ -24,10 +24,10 @@ End of meaningful work:
 5. Update `docs/DECISIONS.md` if a decision changed
 6. Update `docs/ROADMAP.md` if a milestone finished
 7. Update architecture or design docs when they changed
-8. Commit with a conventional message
-9. Push verified work on `main`
-10. Check GitHub Actions and Pages when access exists
-11. Report real results, including any limits
+8. Commit locally with a conventional message
+9. Report real results, including any limits
+10. Stop without pushing or deploying
 
 Do not call work done if implementation or checks are missing.
-See `.cursor/rules/09-execution-discipline.mdc` and `.cursor/skills/project-context-maintenance/SKILL.md`.
+Do not push or deploy unless the user explicitly authorizes a release.
+See `.cursor/rules/00-release-control.mdc`, `.cursor/rules/09-execution-discipline.mdc`, and `.cursor/skills/project-context-maintenance/SKILL.md`.

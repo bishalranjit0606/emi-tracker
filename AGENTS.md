@@ -44,7 +44,8 @@ During coding: stay in scope, keep working features, inspect the real UI when po
 - Work in this repo root. Do not create a nested app.
 - Do not invent payment records.
 - Do not commit secrets, passwords, service role keys, login keywords, or real repayment amounts.
-- Do not change the live Supabase project until migrations are reviewed and the target project is confirmed.
+- Do not change the live Supabase project until migrations are reviewed, the target project is confirmed, and the user explicitly approves that production change.
+- Do not push or deploy unless the user explicitly authorizes a release.
 - Accepted payment records and their proof must never be modified or deleted through the application. Acceptance must be explicitly performed by the authorized recipient and recorded using a trusted server timestamp.
 - Design previews use labeled synthetic data only.
 - Every screen must meet premium consumer fintech design standards while retaining a playful, personal, money-themed identity. Use professional SVG icons instead of emojis. Financial clarity comes first; memes, pictures and illustrations provide personality.
@@ -54,16 +55,26 @@ During coding: stay in scope, keep working features, inspect the real UI when po
 
 ## Workflow
 
-Follow `.cursor/rules/01-development-workflow.mdc`.
+Follow `.cursor/rules/00-release-control.mdc` and `.cursor/rules/01-development-workflow.mdc`.
 
-After meaningful work, update status, handoff, changelog, and other docs that changed. Then run checks and commit.
+After meaningful work, update status, handoff, changelog, and other docs that changed. Then run checks and create a local commit.
+
+Do not push, open a remote pull request, trigger Actions, or deploy unless the user explicitly authorizes a release. Task completion is not release approval.
 
 ## Done means
 
-- The requested work is implemented, reviewed, tested, documented, and committed
+- The requested work is implemented, reviewed, tested, documented, and committed locally
 - Relevant checks actually ran
 - Docs match the real state
 - No secret files were added
 - Any verification limits are reported plainly
+- GitHub push was not performed
+- Production deployment was not performed
 
-End with: what changed, files, tests and real results, visual checks, commit hash, push status, deploy status, remaining issues, manual steps, and the next task.
+End with: what changed, files, tests and real results, visual checks, local commit hash, remaining issues, local commits ahead of remote, and the next task.
+
+Always include:
+
+- GitHub push: NOT PERFORMED
+- Production deployment: NOT PERFORMED
+- Release status: Awaiting explicit user approval

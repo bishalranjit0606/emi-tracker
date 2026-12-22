@@ -33,3 +33,6 @@
 - Added SQL for roles, pending and accepted payments, immutability, and a private proof bucket
 - Updated the design preview with recorded, accepted, and pending sample amounts
 - Documented that live Supabase is still disconnected and the migration is not applied
+- Added a readiness audit and corrected status docs to match the repo, local preview, and live README URL
+- Switched development to local-only work until explicit release approval
+- Added release-control rules, a release checklist, and removed automatic push and deploy instructions

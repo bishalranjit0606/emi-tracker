@@ -12,8 +12,8 @@
 - [x] Run local validation and placeholder browser checks
 - [x] Push foundation to `origin/main`
 - [x] Verify GitHub CI after the dependency fix
-- [x] Set GitHub Pages source to GitHub Actions
-- [x] Verify the live Pages URL shows the app, not the README
+- [ ] Set GitHub Pages source to GitHub Actions only
+- [ ] Verify the live Pages URL shows the app, not the README
 - [x] Confirm the Deploy workflow succeeds
 
 ## Phase 2: UI design and frontend
@@ -47,15 +47,17 @@
 ## Phase 5: Testing and accessibility
 
 - [x] Expand automated tests for money, proof checks, and preview acceptance rules
+- [x] Record a readiness audit of repo, preview, live URL, and disconnected Supabase
 - [ ] Run live authorization and concurrency tests against a test project
 - [ ] Check keyboard, contrast, labels, and reduced motion
-- [ ] Recheck mobile layouts in the browser
+- [ ] Recheck mobile layouts in the browser after live data exists
 
 ## Phase 6: Production deployment
 
+- [ ] Wait for explicit release approval
 - [ ] Confirm Pages source is GitHub Actions
-- [ ] Deploy from `main` after CI
-- [ ] Verify the live URL
+- [ ] Deploy from `main` after CI, only after explicit release approval
+- [ ] Verify the live URL shows the app
 
 ## Phase 7: Final verification
 

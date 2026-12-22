@@ -22,6 +22,7 @@ These rules apply to every development session.
 - Do not keep asking about routine decisions already covered by project docs
 - Ask when a truly important decision is missing
 - Never invent test, deploy, or completion results
+- Do not push or deploy after finishing a task
 
 ## Before implementation
 
@@ -46,6 +47,14 @@ These rules apply to every development session.
 
 ## Done means
 
-A task is complete only when requirements are implemented, reviewed, tested, documented, and committed. Report any verification limits.
+A task is complete only when requirements are implemented, reviewed, tested, documented, and committed locally. Report any verification limits.
 
-End every meaningful task with: what changed, files, tests and real results, visual checks, commit hash, push status, deploy status, remaining issues, manual steps, and the next task.
+End every meaningful task with: what changed, files, tests and real results, visual checks, local commit hash, remaining issues, local commits ahead of remote, and the next task.
+
+Always include:
+
+- GitHub push: NOT PERFORMED
+- Production deployment: NOT PERFORMED
+- Release status: Awaiting explicit user approval
+
+Follow `.cursor/rules/00-release-control.mdc`.

@@ -12,9 +12,8 @@ After implementation:
 3. Fix failing checks
 4. Review for exposed secrets
 5. Update project docs
-6. Create a meaningful commit
-7. Push verified changes on `main`
-8. Check GitHub Actions and Pages when access exists
+6. Create a meaningful local commit
+7. Stop without pushing or deploying
 
 - Use conventional commits
 - Never force-push, rewrite history, or overwrite unrelated user work
@@ -22,5 +21,8 @@ After implementation:
 - Pages deploys only `public/`
 - Use relative asset paths
 - Never deploy failed validation or pull request code
+- Do not push, trigger Actions, or deploy unless the user explicitly authorizes a release
+- Preserve existing remote commits, workflows, Pages settings, and the custom domain
 
-Use `.cursor/skills/deployment-check/SKILL.md` for deploy work.
+Use `.cursor/skills/deployment-check/SKILL.md` only for local deploy prep, or for a live check after an explicitly authorized release.
+Follow `.cursor/rules/00-release-control.mdc`.
