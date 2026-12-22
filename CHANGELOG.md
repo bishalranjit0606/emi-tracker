@@ -21,3 +21,4 @@
 - Replaced the placeholder page with a premium fintech design preview
 - Persisted the new color, type, icon, privacy, and visual-quality rules
 - Refined dashboard order and small-phone amount layout after screenshot review
+- Recorded GitHub CI and Deploy success for `c091926`, and that the live URL still serves the repo README

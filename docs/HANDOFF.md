@@ -21,20 +21,23 @@ Built the Phase 2 design preview and persisted the premium fintech rules. Real r
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co` later
 - Public site is only `public/`
 - GitHub CLI is logged out
-- Pages URL currently 404s
+- Live URL currently serves the README because Pages is publishing the repo root
 
 ## Tests
 
 - Local `npm run ci` passed: HTML, CSS, JS, format, 5 tests, public 30 files, secret scan 71 files
 - Browser review covered login, dashboard, history, reaction, admin form, and logout
 - Widths checked: 320, 360, 375, 390, 430, 768, 1440
+- Remote CI for `c091926`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51016185024 success
+- Remote Deploy for `c091926`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51016185016 success
+- Live check: https://bishalranjitkar.com.np/emi-tracker/ shows README, not the app
 
 ## Outstanding
 
 1. Open https://github.com/bishalranjit0606/emi-tracker/settings/pages
 2. Set Source to GitHub Actions
 3. Rerun the Deploy workflow
-4. Check the live URL
+4. Confirm the live URL shows the design preview, not the README
 
 ## Next
 

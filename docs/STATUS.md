@@ -18,23 +18,24 @@
 - Design preview built with labeled synthetic amounts, Manrope, and Phosphor icons.
 - Browser check of login and dashboard at 320, 360, 375, 390, 430, 768, and 1440px.
 - Second visual refinement: remaining sits above progress, history sits above the reaction, and long NPR values no longer crowd on small phones.
+- GitHub CI passed on commit `c091926`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51016185024
+- Deploy workflow passed on commit `c091926`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51016185016
 
 ## In progress
 
-- GitHub Pages is still disabled, so deploy cannot finish
+- Live Pages URL currently serves the repo README, not the `public/` app
 
 ## Pending
 
-- Enable GitHub Pages with Actions
-- Verify the live Pages URL
+- Set GitHub Pages source to GitHub Actions
+- Verify the live design preview
 - Phase 3 Supabase
 
 ## Known issues
 
 - First CI run failed because `package.json` was missing `devDependencies`. Fixed in `94aad34`.
-- Deploy fails at `configure-pages` because Pages is not enabled
 - GitHub CLI is not logged in
-- `https://bishalranjit0606.github.io/emi-tracker/` redirects to `https://bishalranjitkar.com.np/emi-tracker/`, which currently 404s
+- `https://bishalranjitkar.com.np/emi-tracker/` currently shows the README. `/css/styles.css` returns 404. `/public/index.html` is reachable, which means Pages is publishing the repo root
 - Sign-in and payment saving are not connected yet
 
 ## Blockers
@@ -43,4 +44,4 @@
 
 ## Next action
 
-Enable Pages, rerun Deploy, verify the live URL, then start Phase 3 only when that phase is requested.
+Set Pages source to GitHub Actions, rerun Deploy, and confirm the live URL shows the design preview.
