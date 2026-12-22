@@ -25,3 +25,4 @@
 - Added a repayment donut and a cumulative journey chart to the design preview
 - Replaced the linear progress bar with the donut summary
 - Documented chart behavior, local Chart.js 4.6.3, and synthetic preview states
+- Recorded GitHub CI and Deploy success for `10c6210`, and that the live URL still serves the repo README

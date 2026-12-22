@@ -31,7 +31,9 @@ Added the two required repayment charts to the Phase 2 design preview. Real repa
 - Browser review covered login, default charts, empty, one payment, complete, overpay, missing payable, journey tap detail, sample payment re-render, and logout
 - Widths checked: 320, 360, 375, 390, 430, 768, 1440
 - Login screen did not load Chart.js
-- Live check still pending Pages source change
+- Remote CI for `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246717 success
+- Remote Deploy for `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246749 success
+- Live check: https://bishalranjitkar.com.np/emi-tracker/ still shows the README, not the app
 
 ## Outstanding
 

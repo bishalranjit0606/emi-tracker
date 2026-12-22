@@ -23,6 +23,8 @@
 - Repayment donut and cumulative journey charts added to the design preview with local Chart.js 4.6.3.
 - Chart math tests cover empty, one, grouped, out-of-order, edited, deleted, decimal, 100%, overpay, and missing payable cases.
 - Browser check of chart states and widths 320, 360, 375, 390, 430, 768, and 1440px.
+- GitHub CI passed on commit `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246717
+- Deploy workflow passed on commit `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246749
 
 ## In progress
 
