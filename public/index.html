@@ -34,11 +34,11 @@
       sizes="180x180"
       href="./assets/brand/apple-touch-icon.png?v=20261222"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=20261222" />
-    <script type="module" src="./js/main.js"></script>
+    <link rel="stylesheet" href="./css/styles.css?v=20261222c" />
+    <script type="module" src="./js/main.js?v=20261222c"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#login-title">Skip to content</a>
 
     <section id="boot-view" class="login-view" aria-labelledby="boot-title">
       <div class="login-panel boot-panel">
@@ -51,7 +51,7 @@
             alt="EMI Tracker"
           />
         </p>
-        <h1 id="boot-title">Restoring your session</h1>
+        <h1 id="boot-title" tabindex="-1">Restoring your session</h1>
         <p class="lede">Checking whether you are already signed in.</p>
         <span class="icon icon-lg icon-clock" aria-hidden="true"></span>
       </div>
@@ -68,7 +68,7 @@
             alt="EMI Tracker"
           />
         </p>
-        <h1 id="login-title">See where the repayments stand</h1>
+        <h1 id="login-title" tabindex="-1">See where the repayments stand</h1>
         <p id="login-lede" class="lede">
           A private tracker for two friends. Enter your access keyword to open the
           ledger.
@@ -110,7 +110,7 @@
             Continue
           </button>
         </form>
-        <button id="open-preview" class="btn btn-secondary" type="button">
+        <button id="open-preview" class="btn btn-secondary" type="button" hidden>
           Open design preview
         </button>
         <p class="support session-note">
@@ -146,7 +146,7 @@
         </div>
       </header>
 
-      <main id="main" class="page">
+      <main id="main" class="page" tabindex="-1">
         <p id="preview-banner" class="preview-banner" role="status">
           Design preview. Amounts below are sample data, not real records.
         </p>
@@ -166,7 +166,10 @@
 
         <div id="error-state" class="state" hidden>
           <span class="icon icon-lg icon-warning" aria-hidden="true"></span>
-          <p>The ledger could not be shown.</p>
+          <p id="error-copy">The ledger could not be shown.</p>
+          <button id="error-retry" class="btn btn-secondary" type="button">
+            Try again
+          </button>
         </div>
 
         <div id="dashboard">
@@ -426,7 +429,7 @@
           View proof
         </button>
         <p id="review-proof-error" class="field-error" hidden></p>
-        <button id="review-accept" class="btn btn-primary" type="button">
+        <button id="review-accept" class="btn btn-primary" type="button" disabled>
           Accept payment
         </button>
       </form>
@@ -441,7 +444,7 @@
           The record and screenshot will lock. This cannot be undone on the website.
         </p>
         <p id="confirm-error" class="field-error" hidden></p>
-        <div class="proof-actions">
+        <div class="proof-actions confirm-actions">
           <button id="confirm-cancel" class="btn btn-secondary" type="button">
             Cancel
           </button>

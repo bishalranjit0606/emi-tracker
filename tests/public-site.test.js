@@ -15,7 +15,7 @@ test('design preview is labeled and uses sample data language', async () => {
 test('local assets use relative paths', async () => {
   const html = await readFile('public/index.html', 'utf8');
   assert.match(html, /href="\.\/css\/styles\.css/);
-  assert.match(html, /src="\.\/js\/main\.js"/);
+  assert.match(html, /src="\.\/js\/main\.js/);
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
 });
 
@@ -42,11 +42,17 @@ test('composite form controls use one visual boundary', async () => {
 test('proof review, acceptance, and persistent session markup exist', async () => {
   const html = await readFile('public/index.html', 'utf8');
   const auth = await readFile('public/js/auth.js', 'utf8');
+  const main = await readFile('public/js/main.js', 'utf8');
   assert.match(html, /id="boot-view"/);
   assert.match(html, /id="proof-viewer"/);
   assert.match(html, /Confirm receipt/);
   assert.match(html, /I confirm that I received this payment/);
   assert.match(html, /Awaiting acceptance/);
+  assert.match(html, /id="open-preview"[^>]*hidden/);
+  assert.match(html, /id="error-retry"/);
+  assert.match(html, /id="review-accept"[^>]*disabled/);
+  assert.match(html, /href="#login-title"/);
+  assert.match(main, /previewAllowed/);
   assert.match(auth, /persistSession:\s*true/);
   assert.match(auth, /autoRefreshToken:\s*true/);
   assert.match(auth, /viewerEmail/);

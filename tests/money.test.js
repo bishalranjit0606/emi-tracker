@@ -29,6 +29,31 @@ test('empty payments leave the full sample balance', () => {
   assert.equal(progressPercent(48000, []), 0);
 });
 
+test('one payment and partial repayment stay exact', () => {
+  const one = ledgerSummary(48000, [
+    { amount: 9600, date: '2025-11-03', remark: 'Sample installment' },
+  ]);
+  const partial = ledgerSummary(48000, [
+    {
+      amount: 9600,
+      date: '2025-11-03',
+      remark: 'Sample installment',
+      status: 'accepted',
+    },
+    { amount: 4800, date: '2025-12-01', remark: 'Sample top-up', status: 'pending' },
+  ]);
+
+  assert.equal(one.recordedPaid, 9600);
+  assert.equal(one.recordedRemaining, 38400);
+  assert.equal(one.acceptedPaid, 0);
+  assert.equal(one.pendingAmount, 9600);
+  assert.equal(partial.recordedPaid, 14400);
+  assert.equal(partial.acceptedPaid, 9600);
+  assert.equal(partial.pendingAmount, 4800);
+  assert.equal(partial.recordedRemaining, 33600);
+  assert.equal(partial.confirmedRemaining, 38400);
+});
+
 test('cumulative journey uses running totals, not single payment amounts', () => {
   const journey = cumulativeJourney([
     { amount: 10000, date: '2025-01-03', remark: 'Sample A' },

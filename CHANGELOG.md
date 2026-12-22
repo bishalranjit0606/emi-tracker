@@ -40,3 +40,7 @@
 - Added `docs/SUPABASE_SETUP.md` for the remaining manual project steps
 - Kept unused proof objects instead of deleting them from the app
 - Replaced the wallet app icon with a custom E brand mark, wordmark, and favicon set
+- Hid the design preview unless the URL includes `preview`
+- Fixed skip links, edit-proof preview, delete confirmation, accept gating, error retry, dialog overflow, screenshot Escape close, and 320px amount fit
+- Removed the unused retired wallet mark file
+- Recorded local QA results and the still-unapplied remote Supabase setup

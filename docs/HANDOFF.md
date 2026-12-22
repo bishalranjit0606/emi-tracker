@@ -2,43 +2,43 @@
 
 ## Latest session
 
-Replaced the generic wallet logo with an original geometric E brand mark, designed wordmark, and favicon set. Login, admin preview, and friend preview now use the new lockup. Nothing was pushed or deployed.
+Ran local production-readiness QA. Fixed issues that could be solved in the repo. Remote SQL was not applied. Nothing was pushed or deployed.
 
-The live URL still serves the GitHub Jekyll README, so the new favicon is not live yet.
+The live URL still serves the GitHub Jekyll README. Live Auth, tables, and the private proof bucket are not ready.
 
 ## Files
 
-- `public/assets/brand/*`
-- `public/index.html`, `public/css/styles.css`, `public/js/main.js`
-- `docs/brand-preview/` local comparison pages, not part of the website. Serve the repo root to open them.
-- `docs/DESIGN.md`, `docs/ASSETS.md`, `docs/DECISIONS.md`, `docs/STATUS.md`, `docs/HANDOFF.md`
-- Cursor rules and skills for the permanent brand rule
+- `public/index.html`, `public/css/styles.css`
+- `public/js/main.js`, `public/js/api.js`, `public/js/viewer.js`
+- `tests/money.test.js`, `tests/public-site.test.js`
+- Removed unused `public/assets/icons/mark.svg`
+- Status, handoff, changelog, roadmap, decisions, architecture, design, assets, audit, setup, and release checklist docs
 
 ## Context
 
 - Release status: DEVELOPMENT — LOCAL ONLY — DEPLOYMENT NOT AUTHORIZED
-- Brand assets: `public/assets/brand/`
-- Header logo height 32px. Login logo height 44px
-- Favicon paths are relative and cache-busted with `?v=20261222`
+- Design preview is hidden unless the URL has `preview`
+- Open local preview with `http://127.0.0.1:4173/?preview=default`
+- Friend preview: `?preview=default&role=friend`
+- Other preview states: `empty`, `one`, `complete`, `overpay`, `missing`
 - Design previews still use labeled synthetic data
-- Latest local commit: `2366cea25d3f222d4e3ee5e6418f2e6cc87d97e0`
-- Local commits ahead of remote: 7
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
 - Do not push or deploy unless the owner explicitly authorizes a release
-- Do not replace the custom logo with a stock icon
+- Do not apply production SQL without explicit approval
+- Do not write real repayment amounts into the repo
 
 ## Tests
 
-- Local `npm run ci` passed: 26 tests, public 57 files, secret scan 115 files
-- Local brand files returned HTTP 200
-- Live `/emi-tracker/assets/brand/favicon.svg` returned 404
-- Browser checked login, preview dashboards, titles, invalid keyword, and phone widths
-- Favicon stayed readable at 16px and 32px. Header logo did not overlap logout at 320px
+- Local `npm run ci` passed: 27 tests, public 56 files, secret scan 114 files
+- Local browser checked login, preview dashboards, proof review, preview acceptance, edit proof, file rejection, and phone to desktop widths
+- Remote probe: Auth health OK, tables missing, bucket missing, public signup still on
+- Live CSS, JS, and favicon returned 404
+- Live two-user payment lifecycle was not tested
 
 ## Outstanding
 
 - After explicit production approval: follow `docs/SUPABASE_SETUP.md`
-- After explicit release approval: deploy and confirm the live favicon
+- After explicit release approval: deploy and confirm the live app and favicon
 
 ## Next
 

@@ -4,6 +4,10 @@ Date: 2026-12-22
 
 This audit inspects the real repository, local preview, live URL, and unauthenticated Supabase endpoints. Documentation alone was not trusted.
 
+## Follow-up on 2026-12-22
+
+A later local QA pass found the client config now includes the project URL, publishable key, and the two internal Auth emails. Remote tables and the private proof bucket are still missing. Public signup is still enabled. The live URL still serves the Jekyll README. Local QA fixes were made after that pass. This original audit text below is historical and is no longer the current client-config state.
+
 No production database changes were made. No service role key or database password was requested. No real payment records, keywords, tokens, or private screenshots are recorded here.
 
 ## Executive summary

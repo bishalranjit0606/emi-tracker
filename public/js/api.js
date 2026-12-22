@@ -62,8 +62,8 @@ export async function savePayable(supabase, totalPayable) {
     .select('total_payable, payable_locked')
     .maybeSingle();
 
-  if (error) {
-    throw error;
+  if (error || !data) {
+    throw error ?? new Error('Total payable could not be saved.');
   }
   return data;
 }
@@ -155,14 +155,18 @@ export async function updatePendingPayment(
 }
 
 export async function deletePendingPayment(supabase, payment) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('payments')
     .delete()
     .eq('id', payment.id)
-    .eq('status', 'pending');
+    .eq('status', 'pending')
+    .select('id');
 
   if (error) {
     throw error;
+  }
+  if (!data?.length) {
+    throw new Error('This payment could not be deleted.');
   }
 }
 

@@ -15,6 +15,9 @@ Do not push or deploy until the owner explicitly authorizes a release.
 - [ ] Pages source plan is GitHub Actions
 - [ ] Custom domain stays in place
 - [ ] Production Supabase changes are separately approved
+- [ ] Remote SQL, two Auth users, and role rows are verified
+- [ ] Public signup is disabled
+- [ ] Live authorization and storage tests passed
 - [ ] No force-push or history rewrite is planned
 
 ## After an authorized release
@@ -22,6 +25,7 @@ Do not push or deploy until the owner explicitly authorizes a release.
 - [ ] Intended commits were pushed
 - [ ] GitHub Actions results were checked
 - [ ] Live URL was opened and confirmed
+- [ ] Live favicon and app assets loaded
 - [ ] Release status in `docs/STATUS.md` was updated
 
 ## Not a release instruction

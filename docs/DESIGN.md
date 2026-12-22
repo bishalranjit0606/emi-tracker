@@ -115,6 +115,8 @@ Do not use copyrighted meme files without permission. Do not hotlink remote imag
 
 Give real design attention to buttons, inputs, summary, progress, history, header, logout, dialogs, admin forms, proof review, screenshot viewing, notices, loading, empty, error, and reactions.
 
+Dialogs must stay inside the viewport and scroll when needed. Screenshot viewer controls stay on one row on phone widths.
+
 Pending payments use a warm treatment and the label `Awaiting acceptance`. Accepted payments use a shield-check icon and the label `Accepted`. Do not put memes inside the acceptance confirmation dialog.
 
 Composite form controls must have a single visual boundary. Never apply competing borders, focus outlines or shadows to both a field wrapper and its nested input. Every form component must be visually verified in default, focused, filled, invalid and disabled states.

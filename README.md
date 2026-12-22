@@ -41,6 +41,8 @@ npm start
 
 Open `http://localhost:4173`.
 
+The normal login screen does not show sample data. For local design review, open `http://localhost:4173/?preview=default`.
+
 ## Tests
 
 ```bash

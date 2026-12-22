@@ -14,7 +14,7 @@ This file separates planned design from what exists today.
 - SQL for roles, payments, acceptance, immutability, and private proof storage is in `supabase/migrations/`
 - CI checks HTML, CSS, JS, formatting, tests, public paths, and secrets
 - Client config now includes the project URL, publishable key, and the two internal Auth emails
-- Live schema, Auth users, and remote policies are still unverified. The labeled design preview remains available locally
+- Live schema, Auth users, and remote policies are still unverified. The labeled design preview remains available locally with `?preview=`
 - Current development is local only. New commits stay on this machine until an explicit release
 
 ## Frontend
@@ -79,7 +79,7 @@ This file separates planned design from what exists today.
 6. Friend acceptance goes through the acceptance RPC
 7. UI shows NPR amounts, Kathmandu dates, proof, and the two repayment charts
 
-The labeled design preview stays available locally. Live data needs applied SQL and the two Auth users. The last audit found the live URL serving the repo README.
+The labeled design preview stays available locally with `?preview=`. Live data needs applied SQL and the two Auth users. The live URL still serves the repo README.
 
 ## Hosting
 

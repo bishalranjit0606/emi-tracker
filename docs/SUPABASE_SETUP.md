@@ -11,6 +11,8 @@ Local files:
 
 Remote database: unchanged until you run the SQL yourself.
 
+A local check on 2026-12-22 found Auth reachable, public signup still enabled, tables `profiles`, `settings`, and `payments` missing, and bucket `payment-proofs` missing. Do not treat local SQL files as applied remote migrations.
+
 Use `https://ycuvnvchtbvqwgbkylch.supabase.co`. The `.com` host does not resolve.
 
 Never paste a service role key, secret key, database password, or login keyword into this repo.

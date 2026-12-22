@@ -586,7 +586,8 @@ label {
   }
 
   .amount {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -826,6 +827,7 @@ label {
 .sheet,
 .viewer {
   width: min(32rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1rem);
   padding: 0;
   border: 0;
   background: transparent;
@@ -833,7 +835,6 @@ label {
 
 .viewer {
   width: min(56rem, calc(100% - 1rem));
-  max-height: calc(100dvh - 1rem);
 }
 
 .sheet-card,
@@ -846,7 +847,9 @@ label {
 .sheet-card {
   display: grid;
   gap: 0.55rem;
+  max-height: calc(100dvh - 1rem);
   padding: 1rem 1.05rem calc(1rem + var(--safe-bottom));
+  overflow: auto;
   border-radius: 18px 18px 0 0;
 }
 
@@ -857,6 +860,7 @@ label {
 
 .viewer-bar {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -865,8 +869,20 @@ label {
 }
 
 .viewer-bar h2 {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.viewer-bar .topbar-actions {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+.confirm-actions .btn {
+  margin-top: 0;
 }
 
 .viewer-stage {
@@ -943,6 +959,17 @@ label {
 .state .icon,
 .empty img {
   margin: 0 auto 0.6rem;
+}
+
+@media (width <= 430px) {
+  .confirm-actions {
+    flex-direction: column;
+  }
+
+  .confirm-actions .btn {
+    flex: 1 1 auto;
+    width: 100%;
+  }
 }
 
 @media (width <= 360px) {

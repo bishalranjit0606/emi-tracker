@@ -49,7 +49,8 @@
 - [x] Expand automated tests for money, proof checks, and preview acceptance rules
 - [x] Record a readiness audit of repo, preview, live URL, and disconnected Supabase
 - [ ] Run live authorization and concurrency tests against a test project
-- [ ] Check keyboard, contrast, labels, and reduced motion
+- [x] Check local labels, skip links, dialog Escape close, and reduced-motion CSS
+- [ ] Recheck contrast and live keyboard flows after real data exists
 - [ ] Recheck mobile layouts in the browser after live data exists
 
 ## Phase 6: Production deployment

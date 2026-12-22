@@ -120,3 +120,10 @@
 - Reason: The old mark looked like a stock app icon. The product needs a recognizable fintech identity.
 - Alternatives: Keep the wallet icon, or use a Phosphor wallet as the logo.
 - Consequences: Logo files live in `public/assets/brand/`. The login wallet illustration stays as personality art. Future agents must not swap the custom mark for a generic icon.
+
+## 2026-12-22 — Hide design preview on the normal login screen
+
+- Decision: Show Open design preview only when the URL includes `preview`.
+- Reason: The two real users should see the private login, not sample amounts.
+- Alternatives: Keep the preview button on every login screen.
+- Consequences: Local design review uses `?preview=default`. Production login stays keyword-only.

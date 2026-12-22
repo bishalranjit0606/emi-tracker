@@ -47,7 +47,7 @@ During coding: stay in scope, keep working features, inspect the real UI when po
 - Do not change the live Supabase project until migrations are reviewed, the target project is confirmed, and the user explicitly approves that production change.
 - Do not push or deploy unless the user explicitly authorizes a release.
 - Accepted payment records and their proof must never be modified or deleted through the application. Acceptance must be explicitly performed by the authorized recipient and recorded using a trusted server timestamp.
-- Design previews use labeled synthetic data only.
+- Design previews use labeled synthetic data only. Show the preview only when the URL includes `preview`.
 - Every screen must meet premium consumer fintech design standards while retaining a playful, personal, money-themed identity. Use professional SVG icons instead of emojis. Financial clarity comes first; memes, pictures and illustrations provide personality.
 - Follow `docs/DESIGN.md`.
 - The EMI Tracker brand identity must use its original custom vector brand mark and designed wordmark. Generic UI icons must never be substituted for the application logo. All favicons, home-screen icons and logo variants must derive from the same visual identity.

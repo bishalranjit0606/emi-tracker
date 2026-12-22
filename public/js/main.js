@@ -81,6 +81,33 @@ function show(element, visible) {
   element.hidden = !visible;
 }
 
+function previewAllowed() {
+  return new URLSearchParams(window.location.search).has('preview');
+}
+
+function setSkipTarget(href) {
+  document.querySelector('.skip-link').setAttribute('href', href);
+}
+
+function serviceMessage(error) {
+  const message = String(error?.message ?? '');
+  const code = String(error?.code ?? '');
+  const combined = `${code} ${message}`;
+  if (/too many/i.test(message)) {
+    return message;
+  }
+  if (/not allowed/i.test(message)) {
+    return 'This account is not allowed to use EMI Tracker.';
+  }
+  if (/PGRST205|schema cache|Could not find the table/i.test(combined)) {
+    return 'The private ledger is not ready yet. Try again later.';
+  }
+  if (/failed to load|network|fetch|could not reach|Supabase library/i.test(message)) {
+    return 'Could not reach the sign-in service. Try again.';
+  }
+  return '';
+}
+
 function setPageTitle(view) {
   if (view === 'login') {
     document.title = 'EMI Tracker — Sign in';
@@ -149,8 +176,29 @@ function clearSelectedProof() {
   selectedProof = null;
   proofInput.value = '';
   cameraInput.value = '';
+  const editId = document.querySelector('#edit-payment-id').value;
+  const existing = editId ? findPayment(editId) : null;
+  if (existing) {
+    restoreExistingProof(existing);
+    return;
+  }
   proofPreviewImage.removeAttribute('src');
   show(proofPreview, false);
+  show(document.querySelector('#proof-clear'), true);
+}
+
+async function restoreExistingProof(payment) {
+  try {
+    const url = await proofUrlFor(payment);
+    proofPreviewImage.src = url;
+    proofPreviewImage.alt = 'Current payment screenshot';
+    show(proofPreview, true);
+    show(document.querySelector('#proof-clear'), false);
+  } catch {
+    proofPreviewImage.removeAttribute('src');
+    show(proofPreview, false);
+    show(document.querySelector('#proof-clear'), true);
+  }
 }
 
 async function setSelectedProof(file) {
@@ -159,7 +207,9 @@ async function setSelectedProof(file) {
     clearSelectedProof();
     selectedProof = next;
     proofPreviewImage.src = next.previewUrl;
+    proofPreviewImage.alt = 'Selected payment screenshot preview';
     show(proofPreview, true);
+    show(document.querySelector('#proof-clear'), true);
     formError.hidden = true;
   } catch (error) {
     clearSelectedProof();
@@ -423,6 +473,8 @@ async function refreshLedger() {
   } catch (error) {
     console.error(error);
     show(loadingState, false);
+    document.querySelector('#error-copy').textContent =
+      serviceMessage(error) || 'The ledger could not be shown.';
     show(errorState, true);
   }
 }
@@ -438,6 +490,7 @@ async function openApp({ mode, role }) {
     currentRole = role ?? previewRoleFromSearch(window.location.search);
   }
   setPageTitle('app');
+  setSkipTarget('#main');
   await refreshLedger();
 }
 
@@ -463,6 +516,8 @@ function showLogin() {
   show(appView, false);
   show(loginView, true);
   setPageTitle('login');
+  setSkipTarget('#login-title');
+  show(openPreview, previewAllowed());
   keywordInput.value = '';
   setKeywordVisible(false);
   setLoginBusy(false);
@@ -470,17 +525,7 @@ function showLogin() {
 }
 
 function loginFailureMessage(error) {
-  const message = String(error?.message ?? '');
-  if (/too many/i.test(message)) {
-    return message;
-  }
-  if (/not allowed/i.test(message)) {
-    return 'This account is not allowed to use EMI Tracker.';
-  }
-  if (/failed to load|network|fetch|could not/i.test(message)) {
-    return 'Could not reach the sign-in service. Try again.';
-  }
-  return 'Incorrect keyword.';
+  return serviceMessage(error) || 'Incorrect keyword.';
 }
 
 async function openReview(paymentId) {
@@ -496,6 +541,7 @@ async function openReview(paymentId) {
   document.querySelector('#review-status').textContent =
     paymentStatus(payment) === 'accepted' ? 'Accepted' : 'Awaiting acceptance';
   document.querySelector('#review-proof-error').hidden = true;
+  document.querySelector('#review-accept').disabled = true;
   document.querySelector('#review-dialog').showModal();
 }
 
@@ -541,6 +587,7 @@ function startEdit(payment) {
   document.querySelector('#pay-date').value = payment.date;
   document.querySelector('#pay-remark').value = payment.remark || '';
   document.querySelector('#payment-submit').textContent = 'Save changes';
+  clearSelectedProof();
   paymentForm.scrollIntoView({ block: 'start' });
 }
 
@@ -576,9 +623,7 @@ loginForm.addEventListener('submit', async (event) => {
   }
   setLoginBusy(true);
   if (!isSupabaseConfigured()) {
-    setLoginError(
-      'Sign-in is not connected yet. Use Open design preview to review the screens.',
-    );
+    setLoginError('Sign-in is not connected yet. Try again later.');
     setLoginBusy(false);
     return;
   }
@@ -609,6 +654,9 @@ toggleKeyword.addEventListener('click', () => {
 });
 
 openPreview.addEventListener('click', () => {
+  if (!previewAllowed()) {
+    return;
+  }
   setLoginError('');
   openApp({ mode: 'preview', role: previewRoleFromSearch(window.location.search) });
 });
@@ -636,6 +684,10 @@ logoutButton.addEventListener('click', async () => {
 });
 
 refreshButton.addEventListener('click', () => {
+  refreshLedger();
+});
+
+document.querySelector('#error-retry').addEventListener('click', () => {
   refreshLedger();
 });
 
@@ -783,8 +835,7 @@ paymentForm.addEventListener('submit', async (event) => {
     document.querySelector('#edit-payment-id').value = '';
     document.querySelector('#payment-submit').innerHTML =
       '<span class="icon icon-plus" aria-hidden="true"></span> Save payment';
-    selectedProof = null;
-    show(proofPreview, false);
+    clearSelectedProof();
   } catch (error) {
     formError.textContent = error.message || 'Payment could not be saved.';
     formError.hidden = false;
@@ -800,6 +851,7 @@ document.querySelector('#review-proof').addEventListener('click', async () => {
   const errorNode = document.querySelector('#review-proof-error');
   const loaded = await openProofViewer(() => proofUrlFor(payment));
   reviewProofReady = loaded;
+  document.querySelector('#review-accept').disabled = !loaded;
   if (!loaded) {
     errorNode.textContent =
       'The screenshot must load before this payment can be accepted.';
@@ -844,6 +896,8 @@ async function start() {
   show(loginView, false);
   show(appView, false);
   setPageTitle('login');
+  setSkipTarget('#boot-title');
+  show(openPreview, previewAllowed());
 
   if (!isSupabaseConfigured()) {
     showLogin();
@@ -863,7 +917,10 @@ async function start() {
     console.error(error);
     await logout(supabase);
     showLogin();
-    setLoginError('The saved session could not be restored. Sign in again.');
+    setLoginError(
+      serviceMessage(error) ||
+        'The saved session could not be restored. Sign in again.',
+    );
   }
 }
 

@@ -81,6 +81,13 @@ export function bindProofViewer() {
     closeProofViewer();
   });
 
+  node.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeProofViewer();
+    }
+  });
+
   node.addEventListener('click', (event) => {
     if (event.target === node) {
       closeProofViewer();
