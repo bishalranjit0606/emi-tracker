@@ -34,6 +34,7 @@
 - Reason: The product is personal and should feel friendly.
 - Alternatives: Dark finance dashboard.
 - Consequences: Future UI work must follow `docs/DESIGN.md`.
+- Status: Superseded on 2026-12-22 by the premium fintech direction below.
 
 ## 2026-12-22 — Persistent agent execution discipline
 
@@ -41,3 +42,24 @@
 - Reason: Future agents must implement, verify, and record work without relying on chat history.
 - Alternatives: Keep the shorter Phase 1 workflow only.
 - Consequences: `AGENTS.md` and `.cursor/rules/09-execution-discipline.mdc` are mandatory reading. UI checks now include 1440px.
+
+## 2026-12-22 — Premium fintech design direction
+
+- Decision: Replace the pastel diary look with a premium consumer fintech UI plus a smaller playful money personality.
+- Reason: The product needs to feel like a real finance app, while staying personal.
+- Alternatives: Keep the cream pastel look, or copy a bank brand.
+- Consequences: `docs/DESIGN.md`, rules, and skills now require this standard. Manrope and Phosphor Icons are the chosen type and icon systems.
+
+## 2026-12-22 — Keep real repayment records out of the public repo
+
+- Decision: Do not commit real amounts, dates, or remarks. Design previews use labeled synthetic data.
+- Reason: The repository and GitHub Pages site are public.
+- Alternatives: Hardcode the live figures in the frontend.
+- Consequences: Real records are entered later through a private setup step or the admin dashboard. Remaining balance and progress stay calculated values.
+
+## 2026-12-22 — Secondary text color refinement
+
+- Decision: Use `#5C6A62` instead of `#65736B` for secondary text.
+- Reason: The darker value is safer for contrast on porcelain and white.
+- Alternatives: Keep `#65736B`.
+- Consequences: Tokens in CSS and `docs/DESIGN.md` use the refined value.

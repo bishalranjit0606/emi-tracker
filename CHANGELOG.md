@@ -18,3 +18,6 @@
 
 - Recorded the first GitHub CI pass and the Pages-not-enabled deploy failure
 - Added persistent agent execution, UI review, and completion-report rules
+- Replaced the placeholder page with a premium fintech design preview
+- Persisted the new color, type, icon, privacy, and visual-quality rules
+- Refined dashboard order and small-phone amount layout after screenshot review

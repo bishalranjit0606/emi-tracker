@@ -1,14 +1,31 @@
 ---
 name: anti-ai-slop
-description: Review EMI Tracker UI for generic AI dashboard styling. Use when designing, restyling, or reviewing public pages, CSS, illustrations, or marketing-like copy.
+description: Review EMI Tracker UI for generic AI dashboard styling and weak fintech craft. Use when designing, restyling, or reviewing public pages, CSS, icons, illustrations, or copy.
 ---
 
 # Anti AI slop
 
 Check the current UI against `docs/DESIGN.md`.
 
-Reject dark SaaS chrome, neon, glow, glass, bento grids, fake stats, and filler badges.
+Reject:
 
-Prefer one clear layout, real hierarchy, and handmade details.
+- Emoji-based interface icons
+- Generic AI-generated dashboards
+- Random pastel circles
+- Rainbow-colored cards
+- Unnecessary badges
+- Excessive pill-shaped elements
+- Generic gradients
+- Oversized marketing headings
+- Excessive decorative illustrations
+- Inconsistent icon libraries
+- Poorly aligned financial values
+- Generic motivational copy
+- Placeholder graphics in finished interfaces
+- Unnecessary sections and components
 
-If a screen could belong to any startup landing page, redesign it.
+Require actual rendered visual inspection.
+
+After the first implementation, inspect screenshots and do a second refinement pass.
+
+If the website looks generic, cheap, childish, or unfinished, revise it before reporting completion.

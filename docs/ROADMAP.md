@@ -18,10 +18,11 @@
 
 ## Phase 2: UI design and frontend
 
-- [ ] Build login, dashboard, history, and admin screens with sample-free empty states
-- [ ] Add mobile layouts for 320px to desktop
-- [ ] Add planned illustrations and milestone states
-- [ ] Browser-check representative phone widths
+- [x] Build login, dashboard, history, and admin screens with labeled sample data
+- [x] Add mobile layouts for 320px to desktop
+- [x] Add original illustrations and a reaction component
+- [x] Browser-check representative phone widths
+- [ ] Connect real empty, loading, and milestone states after data exists
 
 ## Phase 3: Supabase database and authentication
 

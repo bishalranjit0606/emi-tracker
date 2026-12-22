@@ -1,6 +1,6 @@
 # Status
 
-- Current phase: Phase 1, repository foundation
+- Current phase: Phase 2, design preview
 - Last updated: 2026-12-22
 
 ## Completed
@@ -14,6 +14,10 @@
 - GitHub CI passed on commit `94aad34`.
 - Persistent agent execution discipline added to `AGENTS.md` and Cursor rules.
 - GitHub CI passed on commit `3ed1bd3`.
+- Premium fintech design requirements persisted in docs, rules, and skills.
+- Design preview built with labeled synthetic amounts, Manrope, and Phosphor icons.
+- Browser check of login and dashboard at 320, 360, 375, 390, 430, 768, and 1440px.
+- Second visual refinement: remaining sits above progress, history sits above the reaction, and long NPR values no longer crowd on small phones.
 
 ## In progress
 
@@ -23,7 +27,6 @@
 
 - Enable GitHub Pages with Actions
 - Verify the live Pages URL
-- Phase 2 UI
 - Phase 3 Supabase
 
 ## Known issues
@@ -32,7 +35,7 @@
 - Deploy fails at `configure-pages` because Pages is not enabled
 - GitHub CLI is not logged in
 - `https://bishalranjit0606.github.io/emi-tracker/` redirects to `https://bishalranjitkar.com.np/emi-tracker/`, which currently 404s
-- Placeholder piggy art is temporary
+- Sign-in and payment saving are not connected yet
 
 ## Blockers
 
@@ -40,4 +43,4 @@
 
 ## Next action
 
-Enable Pages, rerun Deploy, verify the live URL, then start Phase 2.
+Enable Pages, rerun Deploy, verify the live URL, then start Phase 3 only when that phase is requested.

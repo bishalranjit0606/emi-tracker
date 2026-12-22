@@ -6,7 +6,7 @@ This file separates planned design from what exists today.
 
 - Static files live in `public/`
 - GitHub Pages should publish only `public/`
-- A temporary placeholder page is in place
+- A design preview UI is in place with labeled synthetic data
 - CI checks HTML, CSS, JS, formatting, tests, public paths, and secrets
 - Supabase is not connected yet
 

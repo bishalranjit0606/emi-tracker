@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Friendly wallet</title>
+  <desc id="wf-desc">A forest green wallet with a small gold clasp and a calm face.</desc>
+  <ellipse cx="140" cy="158" rx="78" ry="10" fill="#DFE5DF"/>
+  <rect x="48" y="42" width="184" height="108" rx="22" fill="#123D2D"/>
+  <rect x="48" y="42" width="184" height="28" rx="14" fill="#1B5340"/>
+  <rect x="168" y="78" width="64" height="44" rx="12" fill="#E2F2E8"/>
+  <circle cx="200" cy="100" r="8" fill="#EACB79"/>
+  <circle cx="108" cy="96" r="5" fill="#E2F2E8"/>
+  <circle cx="136" cy="96" r="5" fill="#E2F2E8"/>
+  <path d="M112 116c8 8 20 8 28 0" fill="none" stroke="#E2F2E8" stroke-width="4" stroke-linecap="round"/>
+</svg>

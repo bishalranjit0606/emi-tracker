@@ -2,7 +2,7 @@
 
 Personal installment tracker for two friends. One person records repayments. The other person can see paid amount, remaining balance, and payment dates.
 
-This repo is in foundation stage. The public page is a temporary placeholder.
+This repo is in the design phase. The public page is a labeled design preview with sample amounts.
 
 ## Features
 
@@ -13,7 +13,7 @@ Planned:
 - Viewer read-only progress
 - NPR amounts and Asia/Kathmandu dates
 
-Not built yet.
+The current site is a design preview. Auth and live data are not connected yet.
 
 ## Stack
 
@@ -69,4 +69,4 @@ Expected URL: `https://bishalranjit0606.github.io/emi-tracker/`
 
 ## Status
 
-Phase 1 foundation. See [docs/STATUS.md](docs/STATUS.md).
+Phase 2 design preview. See [docs/STATUS.md](docs/STATUS.md).

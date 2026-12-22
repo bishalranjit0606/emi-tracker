@@ -2,40 +2,32 @@
 
 ## Latest session
 
-Added mandatory agent execution discipline to `AGENTS.md` and Cursor rules. Phase 1 code is unchanged. Pages is still disabled.
+Built the Phase 2 design preview and persisted the premium fintech rules. Real repayment records were not written into the public repo. Auth and the database are still disconnected.
 
 ## Files
 
-- `AGENTS.md`
-- `.cursor/rules/00-project-context.mdc`
-- `.cursor/rules/01-development-workflow.mdc`
-- `.cursor/rules/02-code-quality.mdc`
-- `.cursor/rules/03-ui-design.mdc`
-- `.cursor/rules/04-mobile-first.mdc`
-- `.cursor/rules/06-git-and-deployment.mdc`
-- `.cursor/rules/07-documentation.mdc`
-- `.cursor/rules/09-execution-discipline.mdc`
-- `.cursor/skills/frontend-design/SKILL.md`
-- `.cursor/skills/mobile-ui-review/SKILL.md`
-- `docs/DECISIONS.md`, `docs/STATUS.md`, `docs/HANDOFF.md`, `CHANGELOG.md`
+- `public/index.html`, `public/css/styles.css`, `public/js/*`
+- `public/assets/` fonts, Phosphor icons, and original illustrations
+- `AGENTS.md`, `README.md`, `CHANGELOG.md`
+- `docs/DESIGN.md`, `docs/PROJECT.md`, `docs/DECISIONS.md`, `docs/ASSETS.md`, `docs/ARCHITECTURE.md`, `docs/STATUS.md`, `docs/HANDOFF.md`, `docs/ROADMAP.md`
+- `.cursor/rules/` and `.cursor/skills/` design files
+- `tests/`
 
 ## Context
 
-- Every future session must follow the new execution rules
-- Do not build the full app until Phase 2+
-- Do not change Supabase yet
-- Use `https://ycuvnvchtbvqwgbkylch.supabase.co`
+- Design previews use labeled synthetic data only
+- Do not commit real amounts, dates, or remarks
+- Do not start production auth or database work until that phase is requested
+- Use `https://ycuvnvchtbvqwgbkylch.supabase.co` later
 - Public site is only `public/`
 - GitHub CLI is logged out
 - Pages URL currently 404s
 
 ## Tests
 
-- This session changed docs and rules only
-- Local `npm run ci` passed: HTML, CSS, JS, format, 3 tests, public paths, secret scan
-- No new UI browser check was needed
-- Remote CI for `3ed1bd3`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51002202108 success
-- Remote Deploy for `3ed1bd3`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51002202326 failed because Pages is not enabled
+- Local `npm run ci` passed: HTML, CSS, JS, format, 5 tests, public 30 files, secret scan 71 files
+- Browser review covered login, dashboard, history, reaction, admin form, and logout
+- Widths checked: 320, 360, 375, 390, 430, 768, 1440
 
 ## Outstanding
 
@@ -46,4 +38,4 @@ Added mandatory agent execution discipline to `AGENTS.md` and Cursor rules. Phas
 
 ## Next
 
-After Pages works, start Phase 2 UI in `public/`. Follow `09-execution-discipline.mdc`.
+Keep Phase 2 as a design preview until auth and database work is requested. Follow `09-execution-discipline.mdc`.

@@ -7,8 +7,12 @@ const required = [
   '.nojekyll',
   'css/styles.css',
   'js/main.js',
-  'assets/images/piggy-bank.svg',
-  'assets/icons/coin.svg',
+  'assets/images/wallet-friend.svg',
+  'assets/icons/mark.svg',
+  'assets/icons/phosphor/wallet.svg',
+  'assets/fonts/manrope-400.woff2',
+  'js/money.js',
+  'js/preview-data.js',
 ];
 
 const textExt = new Set(['.html', '.css', '.js', '.svg', '.txt', '.json']);

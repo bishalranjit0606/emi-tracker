@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-test('placeholder page is clearly under development', async () => {
+test('design preview is labeled and uses sample data language', async () => {
   const html = await readFile('public/index.html', 'utf8');
-  assert.match(html, /under development/i);
-  assert.match(html, /temporary page/i);
-  assert.doesNotMatch(html, /NPR\s*[0-9]/);
+  assert.match(html, /design preview/i);
+  assert.match(html, /sample data/i);
   assert.match(html, /lang="en"/);
   assert.match(html, /viewport/);
+  assert.doesNotMatch(html, /[\u{1F300}-\u{1FAFF}]/u);
 });
 
 test('local assets use relative paths', async () => {
@@ -18,9 +18,11 @@ test('local assets use relative paths', async () => {
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
 });
 
-test('design tokens exist for the light money theme', async () => {
+test('premium design tokens and reduced motion exist', async () => {
   const css = await readFile('public/css/styles.css', 'utf8');
-  assert.match(css, /--cream:\s*#fff9ed/i);
-  assert.match(css, /--green:\s*#267a46/i);
+  assert.match(css, /--bg:\s*#f7f8f4/i);
+  assert.match(css, /--brand:\s*#123d2d/i);
+  assert.match(css, /Manrope/);
   assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /tabular-nums/);
 });

@@ -1,57 +1,104 @@
 # Design
 
-## Personality
+This file supersedes the earlier pastel money-diary direction.
 
-Bright, playful, personal. A money diary between friends. Not a SaaS dashboard and not a bank.
+## Permanent principle
 
-Light theme only.
+Every screen must meet premium consumer fintech design standards while retaining a playful, personal, money-themed identity. Use professional SVG icons instead of emojis. Financial clarity comes first; memes, pictures and illustrations provide personality.
 
-## Palette
+## Quality bar
 
-Starting tokens:
+The site must look like a polished consumer finance product, not a beginner page, template dashboard, or generic AI layout.
 
-- Cream `#FFF9ED`
-- White `#FFFFFF`
-- Mint `#DDF7C8`
-- Money green `#267A46`
-- Butter `#FFE58A`
-- Peach `#FFD8C2`
-- Sky `#DDEEFF`
-- Charcoal `#242820`
+Study hierarchy, type, spacing, and restraint from products like Wise, Revolut, Monzo, N26, and Apple Wallet. Do not copy their brands, logos, or layouts.
 
-Refine for contrast when needed. Keep text readable.
+Balance: about 80% premium finance UI, 20% playful money personality. Not a cartoon. Not a cold bank portal.
+
+## Color tokens
+
+- Background: `#F7F8F4`
+- Surface: `#FFFFFF`
+- Primary brand / action: `#123D2D`
+- Payment green: `#237D55`
+- Soft mint: `#E2F2E8`
+- Champagne gold: `#EACB79`
+- Primary text: `#17251F`
+- Secondary text: `#5C6A62` (darkened slightly from `#65736B` for contrast)
+- Border: `#DFE5DF`
+- Error: `#B42318`
+
+Use porcelain, white, forest green, emerald, and gold. Use gold sparingly.
+
+Do not give every card a different pastel fill. Do not use neon, dark-mode pages, purple-blue gradients, glow, crypto styling, heavy glass, or random background circles.
+
+Dark forest green is for buttons, text, and selected parts only.
 
 ## Type
 
-- Display: Fraunces
-- Body: Nunito
-- Self-host the font files
+- Primary family: Manrope, self-hosted
+- No second family unless a later decision adds one
+- Tabular numbers for money
+- No decorative fonts for amounts
+- No giant serif marketing headings
 
-## Layout
+## Icons
 
-- Phone first
-- Most important numbers first: paid, remaining, progress
-- Desktop is a wider version of the same layout
-- Avoid repeated generic cards and bento grids
+- One library only: Phosphor Icons, regular weight, stored locally
+- No emoji as UI icons
+- Sizes: 16, 20, 24, and 28 to 32px when needed
+- Icon-only controls need accessible names and 44px targets
+- Decorative icons are hidden from assistive tech when appropriate
 
-## Visual rules
+## Dashboard order
 
-Do not use dark-mode-first UI, neon, purple-blue AI gradients, glow, heavy glass, random sparkles, fake stats, or corporate banking chrome.
+1. Total paid
+2. Remaining balance
+3. Progress
+4. Total payable
+5. Payment history
+6. Playful visual content
 
-Use original or licensed money art. Keep amounts easy to read.
+Keep remaining above progress, and keep history above the reaction art so money stays in the first view.
 
-## Copy
+Paid amount is the strongest element. Do not turn every number into a huge separate card.
 
-Friendly humor is good. Never shame anyone about money or late payments.
+## Personality
 
-Examples: "Slowly but surely." "Halfway there!" "Debt-free era unlocked."
+Use illustrations, pictures, memes, or GIFs in dedicated reaction components.
 
-## Motion and states
+A reaction component needs art, a short caption, responsive sizing, lazy loading where useful, a static fallback, and reduced-motion support.
 
-Plan reactions for empty, added payment, 25%, 50%, 75%, and 100%.
+Humor stays friendly. No shame.
 
-Use GIFs only at meaningful moments. Honor reduced motion. No autoplay audio.
+Do not use copyrighted meme files without permission. Do not hotlink remote images.
 
-## Placeholder
+## Components
 
-The current public page is temporary. It must say the app is under development and must not show fake payment data.
+Give real design attention to buttons, inputs, summary, progress, history, header, logout, dialogs, admin forms, notices, loading, empty, error, and reactions.
+
+History should feel like a bank transaction list.
+
+Motion: 150 to 250ms, only where it helps.
+
+## Mobile
+
+Phone first. Desktop is an extension.
+
+- Page padding 16 to 20px
+- Touch targets about 44px
+- Safe areas
+- Compact history rows
+- Long NPR values must not overflow
+- Art must not push paid, remaining, and progress out of the first view
+
+Check 320, 360, 375, 390, 430, 768, and 1440px.
+
+## Preview data
+
+Design previews and tests use clearly labeled synthetic amounts.
+
+Do not put real repayment records in public files, docs, screenshots, or fixtures.
+
+## Done for design work
+
+A design pass is not done until the rendered UI has been inspected, refined once, and checked on the widths above.

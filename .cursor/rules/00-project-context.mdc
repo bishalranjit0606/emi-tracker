@@ -20,5 +20,7 @@ Constraints:
 - Vanilla HTML/CSS/JS, Supabase, GitHub Pages
 - No React, Tailwind, backend server, or nested app folder
 - Do not invent payment data
-- Do not commit secrets or login keywords
+- Do not commit secrets, login keywords, or real repayment records
+- Design previews use labeled synthetic data
+- Follow the premium fintech design standard in `docs/DESIGN.md`
 - Continue from the real repo state, not from chat memory

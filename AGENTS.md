@@ -43,9 +43,11 @@ During coding: stay in scope, keep working features, inspect the real UI when po
 
 - Work in this repo root. Do not create a nested app.
 - Do not invent payment records.
-- Do not commit secrets, passwords, service role keys, or login keywords.
+- Do not commit secrets, passwords, service role keys, login keywords, or real repayment amounts.
 - Do not change Supabase until the current phase allows it.
-- Keep the UI light, playful, and mobile-first. See `docs/DESIGN.md`.
+- Design previews use labeled synthetic data only.
+- Every screen must meet premium consumer fintech design standards while retaining a playful, personal, money-themed identity. Use professional SVG icons instead of emojis. Financial clarity comes first; memes, pictures and illustrations provide personality.
+- Follow `docs/DESIGN.md`.
 - Use project skills in `.cursor/skills/` when the task matches.
 
 ## Workflow

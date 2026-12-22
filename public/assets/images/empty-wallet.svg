@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-labelledby="ew-title ew-desc">
+  <title id="ew-title">Empty wallet</title>
+  <desc id="ew-desc">An open empty wallet waiting for the first sample payment.</desc>
+  <rect x="24" y="28" width="112" height="64" rx="14" fill="#FFFFFF" stroke="#123D2D" stroke-width="3"/>
+  <path d="M24 46h112" stroke="#123D2D" stroke-width="3"/>
+  <circle cx="112" cy="66" r="7" fill="#EACB79"/>
+  <path d="M52 70h36" stroke="#DFE5DF" stroke-width="4" stroke-linecap="round"/>
+</svg>

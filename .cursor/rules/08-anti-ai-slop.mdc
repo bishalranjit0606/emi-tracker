@@ -1,5 +1,5 @@
 ---
-description: Ban generic AI dashboard styling
+description: Ban generic AI dashboard styling and emoji UI icons
 globs: public/**/*,docs/DESIGN.md
 alwaysApply: false
 ---
@@ -8,9 +8,17 @@ alwaysApply: false
 
 Do not ship:
 
-- Dark navy dashboards, neon, purple-blue gradients, glow
-- Glassmorphism, bento grids, badge soup, sparkle decoration
-- Oversized generic heroes or SaaS marketing copy
-- Fake stats, placeholder stock art, or meaningless animation
+- Emoji interface icons
+- Generic AI dashboards or rainbow pastel cards
+- Random decorative circles or multicolored gradients
+- Neon, glow, glassmorphism, crypto styling
+- Unnecessary badges or pill soup
+- Oversized marketing headings
+- Mixed icon libraries
+- Poorly aligned money values
+- Generic motivational copy
+- Placeholder graphics in finished screens
+- Extra sections that do not help the repayment task
 
-Make the page feel handmade. Use `.cursor/skills/anti-ai-slop/SKILL.md`.
+Make the page feel like a premium finance product with a personal money personality.
+Use `.cursor/skills/anti-ai-slop/SKILL.md`.
