@@ -1,0 +1,16 @@
+---
+description: Ban generic AI dashboard styling
+globs: public/**/*,docs/DESIGN.md
+alwaysApply: false
+---
+
+# Anti AI slop
+
+Do not ship:
+
+- Dark navy dashboards, neon, purple-blue gradients, glow
+- Glassmorphism, bento grids, badge soup, sparkle decoration
+- Oversized generic heroes or SaaS marketing copy
+- Fake stats, placeholder stock art, or meaningless animation
+
+Make the page feel handmade. Use `.cursor/skills/anti-ai-slop/SKILL.md`.

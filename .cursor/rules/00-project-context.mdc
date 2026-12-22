@@ -1,0 +1,23 @@
+---
+description: Core EMI Tracker context and required reading
+alwaysApply: true
+---
+
+# Project context
+
+EMI Tracker is a personal NPR installment site for two friends.
+
+Before work:
+
+1. Read `AGENTS.md`
+2. Read `docs/PROJECT.md`, `docs/STATUS.md`, and `docs/HANDOFF.md`
+3. Read other `docs/` files that match the task
+4. Inspect current code and Git status
+
+Constraints:
+
+- Vanilla HTML/CSS/JS, Supabase, GitHub Pages
+- No React, Tailwind, backend server, or nested app folder
+- Do not invent payment data
+- Do not commit secrets or login keywords
+- Continue from the real repo state, not from chat memory

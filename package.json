@@ -1,0 +1,27 @@
+{
+  "name": "emi-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal installment tracker for two friends.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --directory public",
+    "lint:html": "html-validate public",
+    "lint:css": "stylelint \"public/**/*.css\"",
+    "lint:js": "eslint public tests scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test tests/*.js",
+    "validate:public": "node scripts/validate-public.mjs",
+    "validate:secrets": "node scripts/scan-secrets.mjs",
+    "ci": "npm run lint:html && npm run lint:css && npm run lint:js && npm run format:check && npm test && npm run validate:public && npm run validate:secrets"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bishalranjit0606/emi-tracker.git"
+  },
+  "license": "UNLICENSED"
+}

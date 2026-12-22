@@ -1,0 +1,13 @@
+---
+description: Secret handling and permission boundaries
+alwaysApply: true
+---
+
+# Security
+
+- Never commit service role keys, secret keys, passwords, or login keywords
+- The Supabase publishable key may live in client config later
+- Do not put secrets or real payment records in docs
+- Viewer writes must be blocked by database rules, not only by hidden buttons
+- Do not change the live database unless the current phase allows it
+- Run `npm run validate:secrets` before commit

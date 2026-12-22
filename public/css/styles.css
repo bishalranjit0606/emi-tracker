@@ -1,0 +1,169 @@
+@font-face {
+  font-family: Fraunces;
+  src: url('../assets/fonts/fraunces-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url('../assets/fonts/nunito-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url('../assets/fonts/nunito-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cream: #fff9ed;
+  --paper: #ffffff;
+  --mint: #ddf7c8;
+  --green: #267a46;
+  --green-deep: #1b5a33;
+  --butter: #ffe58a;
+  --peach: #ffd8c2;
+  --sky: #ddeeff;
+  --ink: #242820;
+  --muted: #4d5548;
+  --line: #e6dcc8;
+  --focus: #1b5a33;
+  --shadow: 0 10px 0 rgb(36 40 32 / 8%);
+  --radius: 18px;
+  --space: 1rem;
+  --font-display: Fraunces, 'Palatino Linotype', Palatino, serif;
+  --font-body: Nunito, 'Avenir Next', 'Segoe UI', sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, var(--butter) 0 7rem, transparent 7.1rem),
+    radial-gradient(circle at 92% 18%, var(--peach) 0 5.5rem, transparent 5.6rem),
+    radial-gradient(circle at 80% 92%, var(--sky) 0 6.5rem, transparent 6.6rem),
+    var(--cream);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 2;
+  padding: 0.6rem 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: calc(0.75rem + var(--safe-top));
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.page {
+  width: min(40rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: calc(1.5rem + var(--safe-top)) 0 calc(2rem + var(--safe-bottom));
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  border-bottom: 3px solid var(--butter);
+}
+
+h1 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 3.1rem);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.lede,
+.note,
+figcaption {
+  margin: 0;
+}
+
+.lede {
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.art {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1rem 1rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.art img {
+  display: block;
+  width: min(220px, 70vw);
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+
+figcaption {
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.note {
+  padding: 1rem 1.1rem;
+  background: var(--mint);
+  border-left: 6px solid var(--green);
+}
+
+@media (width >= 768px) {
+  .page {
+    padding-top: calc(3rem + var(--safe-top));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

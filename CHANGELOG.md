@@ -1,0 +1,11 @@
+# Changelog
+
+## 2026-12-22
+
+### Added
+
+- Persistent project docs, Cursor rules, and project skills
+- Temporary public placeholder page for GitHub Pages
+- Local lint, format, test, path, and secret-scan checks
+- GitHub Actions workflows for CI and Pages deployment
+- Original placeholder SVG art and self-hosted OFL fonts

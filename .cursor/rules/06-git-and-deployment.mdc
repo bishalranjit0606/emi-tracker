@@ -1,0 +1,16 @@
+---
+description: Git, GitHub Pages, and deploy rules
+alwaysApply: true
+---
+
+# Git and deployment
+
+- Use conventional commits
+- Never force-push or rewrite history
+- Do not commit unfinished or failing work
+- Push verified work on `main` when the task asks for it
+- Pages deploys only `public/`
+- Use relative asset paths
+- Never deploy failed validation or pull request code
+
+Use `.cursor/skills/deployment-check/SKILL.md` for deploy work.

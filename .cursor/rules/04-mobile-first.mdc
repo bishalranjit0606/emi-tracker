@@ -1,0 +1,19 @@
+---
+description: Mobile-first layout and browser check rules
+globs: public/**/*
+alwaysApply: false
+---
+
+# Mobile first
+
+- Design for phones first
+- Support 320, 360, 375, 390, and 430px widths
+- No horizontal scroll or clipped content
+- Touch targets about 44px or larger
+- No hover-only actions
+- Visible focus, readable type, safe-area padding
+- Forms must work with the mobile keyboard open
+
+After UI changes, browser-check those phone widths.
+Use `.cursor/skills/mobile-ui-review/SKILL.md`.
+Do not claim a visual check if the browser was unavailable.

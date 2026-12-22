@@ -1,0 +1,17 @@
+---
+description: Visual design rules for the public EMI Tracker UI
+globs: public/**/*,docs/DESIGN.md
+alwaysApply: false
+---
+
+# UI design
+
+Follow `docs/DESIGN.md`.
+
+- Light, playful, personal money diary
+- Paid, remaining, and progress come first
+- Use original or licensed local assets
+- Keep humor kind
+- No fake payment records
+
+Use `.cursor/skills/frontend-design/SKILL.md` and `.cursor/skills/anti-ai-slop/SKILL.md` for UI work.

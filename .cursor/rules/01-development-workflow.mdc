@@ -1,0 +1,27 @@
+---
+description: Required start and end workflow for every EMI Tracker task
+alwaysApply: true
+---
+
+# Development workflow
+
+Start:
+
+1. Follow the reading list in `AGENTS.md`
+2. Check Git status
+3. Use matching skills in `.cursor/skills/`
+
+End of meaningful work:
+
+1. Review the change
+2. Run relevant checks, usually `npm run ci`
+3. Inspect the Git diff
+4. Update `docs/STATUS.md` and `docs/HANDOFF.md`
+5. Update `CHANGELOG.md`
+6. Update `docs/DECISIONS.md` if a decision changed
+7. Update `docs/ROADMAP.md` if a milestone finished
+8. Report real verification results
+9. Commit completed work with a conventional message
+
+Do not call work done if implementation or checks are missing.
+See `.cursor/skills/project-context-maintenance/SKILL.md`.

@@ -1,0 +1,53 @@
+# Roadmap
+
+## Phase 1: Repository foundation
+
+- [x] Inspect existing repo and remote
+- [x] Add persistent docs
+- [x] Add Cursor rules and project skills
+- [x] Document design, mobile, and assets
+- [x] Add placeholder public page
+- [x] Add lint, format, test, and secret checks
+- [x] Add CI and Pages workflows
+- [x] Run local validation and placeholder browser checks
+- [ ] Push foundation and verify GitHub Actions
+- [ ] Enable GitHub Pages with Actions if still needed
+- [ ] Verify the live Pages URL
+
+## Phase 2: UI design and frontend
+
+- [ ] Build login, dashboard, history, and admin screens with sample-free empty states
+- [ ] Add mobile layouts for 320px to desktop
+- [ ] Add planned illustrations and milestone states
+- [ ] Browser-check representative phone widths
+
+## Phase 3: Supabase database and authentication
+
+- [ ] Design tables, grants, and RLS
+- [ ] Set up the two Auth users without public registration
+- [ ] Map keyword login to Auth
+- [ ] Keep viewer writes blocked in the database
+
+## Phase 4: Integration
+
+- [ ] Connect the UI to Supabase
+- [ ] Show real NPR amounts and Kathmandu dates
+- [ ] Handle loading, empty, error, and success states
+
+## Phase 5: Testing and accessibility
+
+- [ ] Expand automated tests
+- [ ] Check keyboard, contrast, labels, and reduced motion
+- [ ] Recheck mobile layouts in the browser
+
+## Phase 6: Production deployment
+
+- [ ] Confirm Pages source is GitHub Actions
+- [ ] Deploy from `main` after CI
+- [ ] Verify the live URL
+
+## Phase 7: Final verification
+
+- [ ] Confirm admin and viewer flows
+- [ ] Confirm no secrets in the repo
+- [ ] Update docs to the finished state

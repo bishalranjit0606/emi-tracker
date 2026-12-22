@@ -1,0 +1,17 @@
+---
+description: Simple HTML, CSS, and JavaScript quality rules
+globs: public/**/*.{html,css,js},tests/**/*.js,scripts/**/*.mjs
+alwaysApply: false
+---
+
+# Code quality
+
+- Use semantic HTML and labeled forms
+- Keep design tokens in CSS custom properties
+- Use ES modules and clear names
+- Avoid extra abstractions
+- Handle loading, empty, error, and success states
+- Validate input and render remarks safely
+- Keep NPR math accurate and dates consistent
+- Never swallow errors
+- Run `npm run ci` after code changes
