@@ -8,7 +8,16 @@ const required = [
   'css/styles.css',
   'js/main.js',
   'assets/images/wallet-friend.svg',
-  'assets/icons/mark.svg',
+  'assets/brand/logo.svg',
+  'assets/brand/brand-mark.svg',
+  'assets/brand/logo-monochrome.svg',
+  'assets/brand/favicon.svg',
+  'assets/brand/favicon.ico',
+  'assets/brand/favicon-16x16.png',
+  'assets/brand/favicon-32x32.png',
+  'assets/brand/apple-touch-icon.png',
+  'assets/brand/icon-192.png',
+  'assets/brand/icon-512.png',
   'assets/icons/phosphor/wallet.svg',
   'assets/fonts/manrope-400.woff2',
   'js/money.js',
@@ -71,7 +80,7 @@ for (const file of files) {
 
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
 const refs = [...html.matchAll(/\b(?:href|src)="(\.\/[^"]+)"/g)].map(
-  (match) => match[1],
+  (match) => match[1].split('?')[0],
 );
 for (const ref of refs) {
   try {

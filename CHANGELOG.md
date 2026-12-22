@@ -39,3 +39,4 @@
 - Prepared local Supabase client config, viewer roles, setup SQL, and paisa money math
 - Added `docs/SUPABASE_SETUP.md` for the remaining manual project steps
 - Kept unused proof objects instead of deleting them from the app
+- Replaced the wallet app icon with a custom E brand mark, wordmark, and favicon set

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EMI Tracker brand preview</title>
+    <style>
+      :root {
+        color: #17251f;
+        background: #f7f8f4;
+        font-family: Manrope, 'Avenir Next', sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+      }
+      h1,
+      h2 {
+        margin: 0 0 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #dfe5df;
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .mark {
+        width: 96px;
+        height: 96px;
+        display: block;
+      }
+      .small {
+        display: flex;
+        gap: 16px;
+        align-items: end;
+        margin-top: 12px;
+      }
+      .small img {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Brand comparison preview</h1>
+    <p>
+      Local only. Not part of the production site.
+      <a href="./final.html">Final assets</a>
+    </p>
+    <div class="grid">
+      <section class="card">
+        <h2>Concept A</h2>
+        <img class="mark" src="./concepts/concept-a-ledger-e.svg" alt="Concept A" />
+        <div class="small">
+          <img src="./concepts/concept-a-ledger-e.svg" width="16" height="16" alt="" />
+          <img src="./concepts/concept-a-ledger-e.svg" width="32" height="32" alt="" />
+        </div>
+      </section>
+      <section class="card">
+        <h2>Concept B</h2>
+        <img class="mark" src="./concepts/concept-b-twin-stem.svg" alt="Concept B" />
+        <div class="small">
+          <img src="./concepts/concept-b-twin-stem.svg" width="16" height="16" alt="" />
+          <img src="./concepts/concept-b-twin-stem.svg" width="32" height="32" alt="" />
+        </div>
+      </section>
+      <section class="card">
+        <h2>Concept C</h2>
+        <img class="mark" src="./concepts/concept-c-forward-e.svg" alt="Concept C" />
+        <div class="small">
+          <img src="./concepts/concept-c-forward-e.svg" width="16" height="16" alt="" />
+          <img src="./concepts/concept-c-forward-e.svg" width="32" height="32" alt="" />
+        </div>
+      </section>
+      <section class="card">
+        <h2>Refined A</h2>
+        <img class="mark" src="./concepts/concept-a-refined.svg" alt="Refined A" />
+        <div class="small">
+          <img src="./concepts/concept-a-refined.svg" width="16" height="16" alt="" />
+          <img src="./concepts/concept-a-refined.svg" width="32" height="32" alt="" />
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

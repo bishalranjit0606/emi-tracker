@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EMI Tracker final brand preview</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f7f8f4;
+        color: #17251f;
+        font-family: Manrope, 'Avenir Next', sans-serif;
+      }
+      a {
+        color: #123d2d;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: center;
+        margin: 16px 0 28px;
+      }
+      .chip,
+      .header-mock {
+        background: #fff;
+        border: 1px solid #dfe5df;
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .pixel {
+        image-rendering: pixelated;
+      }
+      .header-mock {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: min(100%, 22rem);
+      }
+      .header-mock.desktop {
+        width: min(100%, 42rem);
+      }
+      .fake-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .fake-btn {
+        width: 44px;
+        height: 44px;
+        border: 1px solid #dfe5df;
+        border-radius: 12px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Final brand assets</h1>
+    <p>
+      Local only. Not part of the production site.
+      <a href="./index.html">Concept comparison</a>
+    </p>
+    <div class="chip">
+      <h2>Primary lockup</h2>
+      <img
+        src="../../public/assets/brand/logo.svg"
+        height="48"
+        alt="EMI Tracker logo"
+      />
+    </div>
+    <div class="row">
+      <div class="chip">
+        <h2>Brand mark</h2>
+        <img
+          src="../../public/assets/brand/brand-mark.svg"
+          width="96"
+          height="96"
+          alt=""
+        />
+      </div>
+      <div class="chip">
+        <h2>Small-size brand mark</h2>
+        <div class="row">
+          <img
+            src="../../public/assets/brand/brand-mark.svg"
+            width="16"
+            height="16"
+            alt=""
+          />
+          <img
+            src="../../public/assets/brand/brand-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="chip">
+        <h2>Monochrome</h2>
+        <img src="../../public/assets/brand/logo-monochrome.svg" height="48" alt="" />
+      </div>
+      <div class="chip">
+        <h2>Favicon SVG</h2>
+        <img
+          src="../../public/assets/brand/favicon.svg"
+          width="96"
+          height="96"
+          alt=""
+        />
+      </div>
+    </div>
+    <div class="chip">
+      <h2>Favicon at 16px and 32px</h2>
+      <div class="row">
+        <img
+          src="../../public/assets/brand/favicon-16x16.png"
+          width="16"
+          height="16"
+          alt="16px favicon"
+        />
+        <img
+          src="../../public/assets/brand/favicon-32x32.png"
+          width="32"
+          height="32"
+          alt="32px favicon"
+        />
+        <img
+          class="pixel"
+          src="../../public/assets/brand/favicon-16x16.png"
+          width="64"
+          height="64"
+          alt="16px enlarged"
+        />
+        <img
+          class="pixel"
+          src="../../public/assets/brand/favicon-32x32.png"
+          width="64"
+          height="64"
+          alt="32px enlarged"
+        />
+      </div>
+    </div>
+    <h2>Login header</h2>
+    <div class="header-mock">
+      <img src="../../public/assets/brand/logo.svg" height="44" alt="EMI Tracker" />
+    </div>
+    <h2>Mobile dashboard header</h2>
+    <div class="header-mock">
+      <img src="../../public/assets/brand/logo.svg" height="32" alt="EMI Tracker" />
+      <div class="fake-actions" aria-hidden="true">
+        <span class="fake-btn"></span>
+        <span class="fake-btn"></span>
+      </div>
+    </div>
+    <h2>Desktop dashboard header</h2>
+    <div class="header-mock desktop">
+      <img src="../../public/assets/brand/logo.svg" height="32" alt="EMI Tracker" />
+      <div class="fake-actions" aria-hidden="true">
+        <span class="fake-btn"></span>
+        <span class="fake-btn"></span>
+      </div>
+    </div>
+  </body>
+</html>

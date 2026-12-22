@@ -2,57 +2,43 @@
 
 ## Latest session
 
-Prepared local Supabase integration: SQL setup, client config, viewer roles, proof storage wiring, paisa math, and setup docs. Remote SQL was not applied. Auth users were not created. Nothing was pushed or deployed.
+Replaced the generic wallet logo with an original geometric E brand mark, designed wordmark, and favicon set. Login, admin preview, and friend preview now use the new lockup. Nothing was pushed or deployed.
 
-The live URL still serves the GitHub Jekyll README, not the app. The last audit remains in `docs/AUDIT.md`.
+The live URL still serves the GitHub Jekyll README, so the new favicon is not live yet.
 
 ## Files
 
-- `public/js/config.js`, `auth.js`, `api.js`, `main.js`, `money.js`, `acceptance.js`, `preview-data.js`
-- `public/index.html`
-- `supabase/setup.sql`, `assign_roles.sql`, `verify.sql`
-- `supabase/migrations/20261222_002_viewer_arrangement_storage.sql`
-- `docs/SUPABASE_SETUP.md` and other project memory files
-- `tests/acceptance.test.js`, `tests/money.test.js`, `tests/public-site.test.js`
+- `public/assets/brand/*`
+- `public/index.html`, `public/css/styles.css`, `public/js/main.js`
+- `docs/brand-preview/` local comparison pages, not part of the website. Serve the repo root to open them.
+- `docs/DESIGN.md`, `docs/ASSETS.md`, `docs/DECISIONS.md`, `docs/STATUS.md`, `docs/HANDOFF.md`
+- Cursor rules and skills for the permanent brand rule
 
 ## Context
 
 - Release status: DEVELOPMENT — LOCAL ONLY — DEPLOYMENT NOT AUTHORIZED
-- Design previews use labeled synthetic data only
-- Preview states: default, `?preview=empty`, `one`, `complete`, `overpay`, `missing`
-- Friend preview: `?role=friend` or the Friend preview button. Internal role is `viewer`
-- Chart.js loads only after the dashboard opens
-- Supabase JS loads when client config is complete
-- Client config uses `https://ycuvnvchtbvqwgbkylch.supabase.co`
-- Internal emails: `admin@emi-tracker.example` and `viewer@emi-tracker.example`
-- Do not commit real amounts, dates, remarks, keywords, or screenshots
-- Do not mark the first live payment as accepted
-- Public site is only `public/`
-- GitHub CLI is logged out
-- Latest local commit: `6f974f15d54cae4f7718a7a29574010481d88002`
+- Brand assets: `public/assets/brand/`
+- Header logo height 32px. Login logo height 44px
+- Favicon paths are relative and cache-busted with `?v=20261222`
+- Design previews still use labeled synthetic data
+- Latest local commit before this branding commit: `b67e3431c65916ae40223ecf54417de5456a238b`
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
-- Local commits ahead of remote: 4
-- Remote migration apply, Auth users, roles, bucket, and policies were not confirmed
 - Do not push or deploy unless the owner explicitly authorizes a release
+- Do not replace the custom logo with a stock icon
 
 ## Tests
 
-- Local `npm run ci` passed: 25 tests, public 47 files, secret scan 99 files
-- Anonymous API checks found no `profiles`, `settings`, `payments`, `accept_payment`, or `payment-proofs` bucket
-- Live Auth still has public signup enabled
-- Local browser covered invalid keyword, preview roles, proof, preview acceptance, logout, and phone widths
-- Authenticated authorization tests were not run
-- Migration was not applied
+- Local `npm run ci` passed: 26 tests, public 57 files, secret scan 115 files
+- Local brand files returned HTTP 200
+- Live `/emi-tracker/assets/brand/favicon.svg` returned 404
+- Browser checked login, preview dashboards, titles, invalid keyword, and phone widths
+- Favicon stayed readable at 16px and 32px. Header logo did not overlap logout at 320px
 
 ## Outstanding
 
 - After explicit production approval: follow `docs/SUPABASE_SETUP.md`
-- Create two Auth users and assign roles
-- Verify schema, policies, functions, and bucket
-- Run live authorization tests with synthetic records only
-- Attach the real first-payment screenshot later through the admin UI
-- After explicit release approval: restore GitHub Pages so the live URL serves `public/`
+- After explicit release approval: deploy and confirm the live favicon
 
 ## Next
 
-Keep working locally. Follow `00-release-control.mdc`. Do not claim live acceptance is operational until remote schema, users, storage, and authorization are verified. Do not push or deploy.
+Keep working locally. Follow `00-release-control.mdc`. Do not push or deploy.

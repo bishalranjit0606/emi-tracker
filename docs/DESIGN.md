@@ -41,6 +41,20 @@ Dark forest green is for buttons, text, and selected parts only.
 - No decorative fonts for amounts
 - No giant serif marketing headings
 
+## Brand identity
+
+The EMI Tracker brand identity must use its original custom vector brand mark and designed wordmark. Generic UI icons must never be substituted for the application logo. All favicons, home-screen icons and logo variants must derive from the same visual identity.
+
+- Brand mark: geometric letter E with a muted gold completion cap
+- Colors: forest `#123D2D`, gold `#C5A35D`, ink `#17251F`
+- Assets live in `public/assets/brand/`
+- Header lockup height: 32px. Login lockup height: 44px
+- Do not place the logo inside a decorative card or rounded-square app icon
+- Phosphor icons remain for interface controls only
+- The wallet illustration on login is personality art, not the logo
+- Favicon files use relative paths under `./assets/brand/` with a cache-busting query
+- Page titles: `EMI Tracker — Sign in`, `EMI Tracker — Repayment overview`, `EMI Tracker — Manage payments`
+
 ## Icons
 
 - One library only: Phosphor Icons, regular weight, stored locally
@@ -48,6 +62,7 @@ Dark forest green is for buttons, text, and selected parts only.
 - Sizes: 16, 20, 24, and 28 to 32px when needed
 - Icon-only controls need accessible names and 44px targets
 - Decorative icons are hidden from assistive tech when appropriate
+- Do not use Phosphor, Lucide, or any stock icon as the application logo
 
 ## Dashboard order
 

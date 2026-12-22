@@ -23,6 +23,7 @@ Constraints:
 - Do not commit secrets, login keywords, or real repayment records
 - Design previews use labeled synthetic data
 - Follow the premium fintech design standard in `docs/DESIGN.md`
+- The EMI Tracker brand identity must use its original custom vector brand mark and designed wordmark. Generic UI icons must never be substituted for the application logo. All favicons, home-screen icons and logo variants must derive from the same visual identity.
 - Keep the two repayment charts. Do not add unrelated analytics charts
 - Continue from the real repo state, not from chat memory
 - Accepted payment records and their proof must never be modified or deleted through the application. Acceptance must be explicitly performed by the authorized recipient and recorded using a trusted server timestamp.

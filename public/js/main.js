@@ -81,6 +81,17 @@ function show(element, visible) {
   element.hidden = !visible;
 }
 
+function setPageTitle(view) {
+  if (view === 'login') {
+    document.title = 'EMI Tracker — Sign in';
+    return;
+  }
+  document.title =
+    currentRole === 'admin'
+      ? 'EMI Tracker — Manage payments'
+      : 'EMI Tracker — Repayment overview';
+}
+
 function setLoginError(message, invalid = false) {
   loginError.textContent = message;
   show(loginError, Boolean(message));
@@ -426,6 +437,7 @@ async function openApp({ mode, role }) {
     activeLedger = previewLedgerFromSearch(window.location.search);
     currentRole = role ?? previewRoleFromSearch(window.location.search);
   }
+  setPageTitle('app');
   await refreshLedger();
 }
 
@@ -450,6 +462,7 @@ function showLogin() {
   show(bootView, false);
   show(appView, false);
   show(loginView, true);
+  setPageTitle('login');
   keywordInput.value = '';
   setKeywordVisible(false);
   setLoginBusy(false);
@@ -602,11 +615,13 @@ openPreview.addEventListener('click', () => {
 
 document.querySelector('#preview-admin').addEventListener('click', async () => {
   currentRole = 'admin';
+  setPageTitle('app');
   await renderLedger(activeLedger);
 });
 
 document.querySelector('#preview-friend').addEventListener('click', async () => {
   currentRole = 'viewer';
+  setPageTitle('app');
   await renderLedger(activeLedger);
 });
 
@@ -828,6 +843,7 @@ async function start() {
   show(bootView, true);
   show(loginView, false);
   show(appView, false);
+  setPageTitle('login');
 
   if (!isSupabaseConfigured()) {
     showLogin();

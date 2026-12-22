@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EMI Tracker">
+  <rect width="64" height="64" fill="#123D2D"/>
+  <path fill="#FFFFFF" d="M14 11h30c1 0 1.8.8 1.8 1.8v6c0 1-.8 1.8-1.8 1.8H24.2v7.2H38c1 0 1.8.8 1.8 1.8v5.6c0 1-.8 1.8-1.8 1.8H24.2V44H42v9H14c-1 0-1.8-.8-1.8-1.8V12.8c0-1 .8-1.8 1.8-1.8z"/>
+  <path fill="#C5A35D" d="M42 44h8.2c1 0 1.8.8 1.8 1.8v5.4c0 1-.8 1.8-1.8 1.8H42z"/>
+</svg>

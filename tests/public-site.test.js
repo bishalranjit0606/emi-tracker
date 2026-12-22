@@ -14,7 +14,7 @@ test('design preview is labeled and uses sample data language', async () => {
 
 test('local assets use relative paths', async () => {
   const html = await readFile('public/index.html', 'utf8');
-  assert.match(html, /href="\.\/css\/styles\.css"/);
+  assert.match(html, /href="\.\/css\/styles\.css/);
   assert.match(html, /src="\.\/js\/main\.js"/);
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
 });
@@ -50,6 +50,18 @@ test('proof review, acceptance, and persistent session markup exist', async () =
   assert.match(auth, /persistSession:\s*true/);
   assert.match(auth, /autoRefreshToken:\s*true/);
   assert.match(auth, /viewerEmail/);
+});
+
+test('custom brand logo and favicon declarations exist', async () => {
+  const html = await readFile('public/index.html', 'utf8');
+  assert.match(html, /assets\/brand\/logo\.svg/);
+  assert.match(html, /assets\/brand\/favicon\.svg/);
+  assert.match(html, /favicon-32x32\.png/);
+  assert.match(html, /favicon-16x16\.png/);
+  assert.match(html, /apple-touch-icon\.png/);
+  assert.match(html, /favicon\.ico/);
+  assert.doesNotMatch(html, /assets\/icons\/mark\.svg/);
+  assert.doesNotMatch(html, /(?:href|src)="\/assets\/brand/);
 });
 
 test('chart canvases and local Chart.js file are present', async () => {

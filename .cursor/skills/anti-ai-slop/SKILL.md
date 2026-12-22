@@ -25,6 +25,9 @@ Reject:
 - Unnecessary sections and components
 - Default chart-library styling or extra analytics charts
 - Competing borders, outlines, or shadows on both a field wrapper and its nested input
+- Generic UI icons used as the application logo
+
+The EMI Tracker brand identity must use its original custom vector brand mark and designed wordmark. Generic UI icons must never be substituted for the application logo. All favicons, home-screen icons and logo variants must derive from the same visual identity.
 
 Require actual rendered visual inspection.
 

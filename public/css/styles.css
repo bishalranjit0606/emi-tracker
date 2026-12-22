@@ -169,10 +169,21 @@ img {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
   margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: min(11.5rem, 58vw);
+}
+
+.login-view .brand-logo {
+  height: 44px;
+  width: auto;
+  max-width: min(14.5rem, 78vw);
 }
 
 .login-view,

@@ -113,3 +113,10 @@
 - Reason: The local app can be prepared without changing the live database.
 - Alternatives: Leave config empty until the remote schema exists.
 - Consequences: Local sign-in can reach Supabase Auth. Live ledger reads still fail until tables, users, and roles exist. Do not deploy this frontend until the remote setup is verified.
+
+## 2026-12-22 — Custom E brand mark
+
+- Decision: Replace the wallet-in-rounded-square mark with an original geometric E lockup and matching favicons.
+- Reason: The old mark looked like a stock app icon. The product needs a recognizable fintech identity.
+- Alternatives: Keep the wallet icon, or use a Phosphor wallet as the logo.
+- Consequences: Logo files live in `public/assets/brand/`. The login wallet illustration stays as personality art. Future agents must not swap the custom mark for a generic icon.

@@ -50,6 +50,7 @@ During coding: stay in scope, keep working features, inspect the real UI when po
 - Design previews use labeled synthetic data only.
 - Every screen must meet premium consumer fintech design standards while retaining a playful, personal, money-themed identity. Use professional SVG icons instead of emojis. Financial clarity comes first; memes, pictures and illustrations provide personality.
 - Follow `docs/DESIGN.md`.
+- The EMI Tracker brand identity must use its original custom vector brand mark and designed wordmark. Generic UI icons must never be substituted for the application logo. All favicons, home-screen icons and logo variants must derive from the same visual identity.
 - Use only the repayment donut and cumulative journey charts. Load local Chart.js after the dashboard opens.
 - Use project skills in `.cursor/skills/` when the task matches.
 
