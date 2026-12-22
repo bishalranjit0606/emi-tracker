@@ -20,6 +20,7 @@ Do not ship:
 - Placeholder graphics in finished screens
 - Extra sections that do not help the repayment task
 - Default Chart.js styling, rainbow chart colors, or decorative chart backgrounds
+- Composite form controls must have a single visual boundary. Never apply competing borders, focus outlines or shadows to both a field wrapper and its nested input. Every form component must be visually verified in default, focused, filled, invalid and disabled states.
 
 Make the page feel like a premium finance product with a personal money personality.
 Use `.cursor/skills/anti-ai-slop/SKILL.md`.

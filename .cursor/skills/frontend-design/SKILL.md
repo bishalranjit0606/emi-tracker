@@ -18,6 +18,7 @@ Then:
 7. Inspect the rendered page at 320, 360, 375, 390, 430, 768, and 1440px
 8. Capture screenshots when browser tools exist
 9. Do a second refinement pass after the first screenshot review
+10. Check form controls in default, focused, filled, invalid, and disabled states. Composite fields must have one visual boundary.
 
 Do not use emoji icons, pastel rainbow cards, or giant marketing headings.
 A UI is not done just because the files render.

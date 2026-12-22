@@ -2,11 +2,12 @@
 
 ## Latest session
 
-Added the two required repayment charts to the Phase 2 design preview. Real repayment records were not written into the public repo. Auth and the database are still disconnected.
+Fixed overlapping login input borders. Form fields now use one wrapper boundary. Real repayment records were not written into the public repo. Auth and the database are still disconnected.
 
 ## Files
 
-- `public/index.html`, `public/css/styles.css`, `public/js/main.js`, `public/js/money.js`, `public/js/preview-data.js`, `public/js/charts.js`
+- `public/index.html`, `public/css/styles.css`, `public/js/main.js`
+- `public/assets/icons/phosphor/eye-slash.svg`
 - `public/assets/vendor/chart.umd.min.js`, `public/assets/vendor/LICENSE-chart.js.md`
 - `tests/money.test.js`, `tests/public-site.test.js`, `scripts/validate-public.mjs`
 - `docs/PROJECT.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, `docs/ASSETS.md`, `docs/STATUS.md`, `docs/HANDOFF.md`
@@ -27,8 +28,8 @@ Added the two required repayment charts to the Phase 2 design preview. Real repa
 
 ## Tests
 
-- Local `npm run ci` passed: HTML, CSS, JS, format, 13 tests, public 33 files, secret scan 74 files
-- Browser review covered login, default charts, empty, one payment, complete, overpay, missing payable, journey tap detail, sample payment re-render, and logout
+- Local `npm run ci` passed: HTML, CSS, JS, format, 14 tests, public 34 files, secret scan 75 files
+- Browser review covered login default, focused, empty submit, filled, show/hide, long value, admin fields, and logout
 - Widths checked: 320, 360, 375, 390, 430, 768, 1440
 - Login screen did not load Chart.js
 - Remote CI for `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246717 success

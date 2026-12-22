@@ -98,6 +98,10 @@ Do not use copyrighted meme files without permission. Do not hotlink remote imag
 
 Give real design attention to buttons, inputs, summary, progress, history, header, logout, dialogs, admin forms, notices, loading, empty, error, and reactions.
 
+Composite form controls must have a single visual boundary. Never apply competing borders, focus outlines or shadows to both a field wrapper and its nested input. Every form component must be visually verified in default, focused, filled, invalid and disabled states.
+
+The field wrapper owns the border, radius, focus halo, and error treatment. Nested inputs stay borderless and outline-free.
+
 History should feel like a bank transaction list.
 
 Motion: 150 to 250ms, only where it helps.

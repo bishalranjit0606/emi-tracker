@@ -25,6 +25,7 @@
 - Browser check of chart states and widths 320, 360, 375, 390, 430, 768, and 1440px.
 - GitHub CI passed on commit `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246717
 - Deploy workflow passed on commit `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246749
+- Login and admin inputs now use one field boundary, with focused, invalid, filled, and disabled states checked in the browser.
 
 ## In progress
 

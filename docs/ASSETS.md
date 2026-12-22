@@ -15,7 +15,7 @@ Do not use emoji as interface icons.
 | `public/assets/fonts/manrope-600.woff2`      | Font         | Fontsource / Manrope            | SIL Open Font License 1.1 | Semibold                                           |
 | `public/assets/fonts/manrope-700.woff2`      | Font         | Fontsource / Manrope            | SIL Open Font License 1.1 | Bold amounts                                       |
 | `public/assets/fonts/OFL-Manrope.txt`        | License      | Google Fonts / Manrope          | SIL Open Font License 1.1 | Font license text                                  |
-| `public/assets/icons/phosphor/*.svg`         | Icons        | Phosphor Icons core, regular    | MIT                       | Local UI icons only                                |
+| `public/assets/icons/phosphor/*.svg`         | Icons        | Phosphor Icons core, regular    | MIT                       | Local UI icons only, including eye and eye-slash   |
 | `public/assets/icons/phosphor/LICENSE.txt`   | License      | Phosphor Icons                  | MIT                       | Icon license text                                  |
 | `public/assets/icons/mark.svg`               | Icon         | Original, made for this project | Project original          | Favicon                                            |
 | `public/assets/images/wallet-friend.svg`     | Illustration | Original, made for this project | Project original          | Login personality art                              |

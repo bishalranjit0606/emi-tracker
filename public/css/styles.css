@@ -133,6 +133,14 @@ img {
   --icon: url('../assets/icons/phosphor/receipt.svg');
 }
 
+.icon-eye {
+  --icon: url('../assets/icons/phosphor/eye.svg');
+}
+
+.icon-eye-slash {
+  --icon: url('../assets/icons/phosphor/eye-slash.svg');
+}
+
 .icon-lg {
   width: 28px;
   height: 28px;
@@ -196,42 +204,114 @@ img {
 }
 
 label {
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.input-shell {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 48px;
+  gap: 0.75rem;
+  min-height: 54px;
   padding: 0 0.9rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   color: var(--muted);
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease);
 }
 
-.field:focus-within {
-  border-color: var(--brand);
+.input-shell:focus-within {
+  border-color: var(--pay);
+  box-shadow: 0 0 0 3px rgb(35 125 85 / 12%);
 }
 
-input {
+.input-shell.is-invalid {
+  border-color: var(--error);
+}
+
+.input-shell.is-invalid:focus-within {
+  box-shadow: 0 0 0 3px rgb(180 35 24 / 10%);
+}
+
+.input-shell:has(:disabled) {
+  background: #f3f5f2;
+  color: var(--muted);
+}
+
+.input-shell > input,
+.input-shell > textarea,
+.input-shell > select {
+  flex: 1;
   width: 100%;
-  min-height: 48px;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
   color: var(--text);
   font: inherit;
+  font-size: 16px;
 }
 
-.field input {
-  min-height: 46px;
+.input-shell > input:focus,
+.input-shell > input:focus-visible,
+.input-shell > textarea:focus,
+.input-shell > textarea:focus-visible,
+.input-shell > select:focus,
+.input-shell > select:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+.input-shell > input::placeholder {
+  color: var(--muted);
+}
+
+.input-shell > input:disabled,
+.input-shell > textarea:disabled,
+.input-shell > select:disabled {
+  color: var(--muted);
+}
+
+.input-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.visibility-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
   padding: 0;
   border: 0;
   background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .btn {
@@ -254,6 +334,11 @@ input {
 
 .btn:active {
   transform: translateY(1px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .btn-primary {
@@ -606,7 +691,7 @@ input {
 
 .error {
   color: var(--error);
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 

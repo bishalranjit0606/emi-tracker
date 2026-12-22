@@ -19,8 +19,11 @@ import { previewLedgerFromSearch } from './preview-data.js';
 const loginView = document.querySelector('#login-view');
 const appView = document.querySelector('#app-view');
 const loginForm = document.querySelector('#login-form');
-const loginError = document.querySelector('#login-error');
+const loginError = document.querySelector('#keyword-error');
 const keywordInput = document.querySelector('#keyword');
+const keywordShell = document.querySelector('#keyword-shell');
+const toggleKeyword = document.querySelector('#toggle-keyword');
+const loginSubmit = document.querySelector('#login-submit');
 const openPreview = document.querySelector('#open-preview');
 const logoutButton = document.querySelector('#logout');
 const loadingState = document.querySelector('#loading-state');
@@ -36,9 +39,28 @@ function show(element, visible) {
   element.hidden = !visible;
 }
 
-function setLoginError(message) {
+function setLoginError(message, invalid = false) {
   loginError.textContent = message;
   show(loginError, Boolean(message));
+  keywordShell.classList.toggle('is-invalid', invalid);
+  keywordInput.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+}
+
+function setKeywordVisible(visible) {
+  keywordInput.type = visible ? 'text' : 'password';
+  toggleKeyword.setAttribute('aria-pressed', visible ? 'true' : 'false');
+  toggleKeyword.setAttribute('aria-label', visible ? 'Hide keyword' : 'Show keyword');
+  const icon = toggleKeyword.querySelector('.icon');
+  icon.classList.toggle('icon-eye', !visible);
+  icon.classList.toggle('icon-eye-slash', visible);
+}
+
+let loginSubmitting = false;
+
+function setLoginBusy(busy) {
+  loginSubmitting = busy;
+  loginSubmit.disabled = busy;
+  loginForm.setAttribute('aria-busy', busy ? 'true' : 'false');
 }
 
 function renderHistory(payments) {
@@ -205,14 +227,30 @@ function openApp() {
 
 loginForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (loginSubmitting) {
+    return;
+  }
   if (!keywordInput.value.trim()) {
-    setLoginError('Enter the keyword to continue.');
+    setLoginError('Enter your access keyword.', true);
     keywordInput.focus();
     return;
   }
+  setLoginBusy(true);
   setLoginError(
     'Sign-in is not connected yet. Use Open design preview to review the screens.',
   );
+  setLoginBusy(false);
+});
+
+keywordInput.addEventListener('input', () => {
+  if (!loginError.hidden) {
+    setLoginError('');
+  }
+});
+
+toggleKeyword.addEventListener('click', () => {
+  setKeywordVisible(keywordInput.type === 'password');
+  keywordInput.focus();
 });
 
 openPreview.addEventListener('click', () => {
@@ -225,6 +263,8 @@ logoutButton.addEventListener('click', () => {
   show(appView, false);
   show(loginView, true);
   keywordInput.value = '';
+  setKeywordVisible(false);
+  setLoginBusy(false);
   setLoginError('');
   keywordInput.focus();
 });

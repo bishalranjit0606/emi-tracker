@@ -27,6 +27,17 @@ test('premium design tokens and reduced motion exist', async () => {
   assert.match(css, /tabular-nums/);
 });
 
+test('composite form controls use one visual boundary', async () => {
+  const html = await readFile('public/index.html', 'utf8');
+  const css = await readFile('public/css/styles.css', 'utf8');
+  assert.match(html, /class="input-shell"/);
+  assert.match(html, /id="keyword-error"/);
+  assert.match(html, /aria-describedby="keyword-error"/);
+  assert.match(css, /\.input-shell:focus-within/);
+  assert.match(css, /\.input-shell > input:focus-visible/);
+  assert.match(css, /outline:\s*none/);
+});
+
 test('chart canvases and local Chart.js file are present', async () => {
   const html = await readFile('public/index.html', 'utf8');
   const chart = await readFile('public/assets/vendor/chart.umd.min.js', 'utf8');

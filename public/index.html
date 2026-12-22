@@ -37,19 +37,34 @@
           alt="A calm wallet character waiting by the door"
         />
         <form id="login-form" class="stack" novalidate>
-          <label for="keyword">Keyword</label>
           <div class="field">
-            <span class="icon icon-key" aria-hidden="true"></span>
-            <input
-              id="keyword"
-              name="keyword"
-              type="password"
-              autocomplete="current-password"
-              required
-            />
+            <label for="keyword">Access keyword</label>
+            <div class="input-shell" id="keyword-shell">
+              <span class="icon icon-key input-icon" aria-hidden="true"></span>
+              <input
+                id="keyword"
+                name="keyword"
+                type="password"
+                placeholder="Enter your keyword"
+                autocomplete="current-password"
+                required
+                aria-describedby="keyword-error"
+              />
+              <button
+                id="toggle-keyword"
+                class="visibility-toggle"
+                type="button"
+                aria-label="Show keyword"
+                aria-pressed="false"
+              >
+                <span class="icon icon-eye" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p id="keyword-error" class="field-error" hidden></p>
           </div>
-          <p id="login-error" class="error" hidden></p>
-          <button class="btn btn-primary" type="submit">Continue</button>
+          <button id="login-submit" class="btn btn-primary" type="submit">
+            Continue
+          </button>
         </form>
         <button id="open-preview" class="btn btn-secondary" type="button">
           Open design preview
@@ -173,13 +188,42 @@
               <p class="support">Adds a sample payment in this preview only.</p>
             </div>
             <form id="payment-form" class="stack" novalidate>
-              <label for="pay-amount">Amount in NPR</label>
-              <input id="pay-amount" name="amount" type="text" inputmode="decimal" />
-              <label for="pay-date">Date</label>
-              <input id="pay-date" name="date" type="date" />
-              <label for="pay-remark">Remark</label>
-              <input id="pay-remark" name="remark" type="text" maxlength="80" />
-              <p id="form-error" class="error" hidden></p>
+              <div class="field">
+                <label for="pay-amount">Amount in NPR</label>
+                <div class="input-shell">
+                  <input
+                    id="pay-amount"
+                    name="amount"
+                    type="text"
+                    inputmode="decimal"
+                    aria-describedby="form-error"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="pay-date">Date</label>
+                <div class="input-shell">
+                  <input
+                    id="pay-date"
+                    name="date"
+                    type="date"
+                    aria-describedby="form-error"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="pay-remark">Remark</label>
+                <div class="input-shell">
+                  <input
+                    id="pay-remark"
+                    name="remark"
+                    type="text"
+                    maxlength="80"
+                    aria-describedby="form-error"
+                  />
+                </div>
+              </div>
+              <p id="form-error" class="field-error" hidden></p>
               <p id="form-success" class="success" hidden></p>
               <button class="btn btn-primary" type="submit">
                 <span class="icon icon-plus" aria-hidden="true"></span>

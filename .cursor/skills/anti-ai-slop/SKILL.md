@@ -24,8 +24,11 @@ Reject:
 - Placeholder graphics in finished interfaces
 - Unnecessary sections and components
 - Default chart-library styling or extra analytics charts
+- Competing borders, outlines, or shadows on both a field wrapper and its nested input
 
 Require actual rendered visual inspection.
+
+Composite form controls must have a single visual boundary. Never apply competing borders, focus outlines or shadows to both a field wrapper and its nested input. Every form component must be visually verified in default, focused, filled, invalid and disabled states.
 
 After the first implementation, inspect screenshots and do a second refinement pass.
 

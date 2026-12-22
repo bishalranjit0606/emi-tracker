@@ -18,6 +18,7 @@ Every screen must meet premium consumer fintech design standards while retaining
 - Original or licensed local assets
 - Kind humor
 - Design previews use labeled synthetic data, never real records
+- Composite form controls must have a single visual boundary. Never apply competing borders, focus outlines or shadows to both a field wrapper and its nested input. Every form component must be visually verified in default, focused, filled, invalid and disabled states.
 
 A UI is not done just because HTML and CSS render.
 
