@@ -33,9 +33,10 @@ The previous readiness audit remains in `docs/AUDIT.md`. The local site is still
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co` later
 - Public site is only `public/`
 - GitHub CLI is logged out
-- Latest local commit: `0ceb213d33264986badd1f08d7f37b279d384e58`
+- Latest local commit: `fac15b82100724a57b667cbf03aeb52627df2a09`
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
-- Local commits ahead of remote: 1
+- Local commits ahead of remote: 2
+- Confirm with `git rev-parse HEAD` if a later local tracking commit exists
 - Remote migration apply, Auth users, roles, bucket, and policies were not confirmed
 - Do not push or deploy unless the owner explicitly authorizes a release
 
