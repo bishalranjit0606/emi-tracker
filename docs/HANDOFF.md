@@ -22,6 +22,8 @@ The live URL still serves the GitHub Jekyll README. Live Auth, tables, and the p
 - Friend preview: `?preview=default&role=friend`
 - Other preview states: `empty`, `one`, `complete`, `overpay`, `missing`
 - Design previews still use labeled synthetic data
+- Latest local commit: `dca71beb6e42cf197d94f0ee58f7eea11c931274`
+- Local commits ahead of remote: 9
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
 - Do not push or deploy unless the owner explicitly authorizes a release
 - Do not apply production SQL without explicit approval

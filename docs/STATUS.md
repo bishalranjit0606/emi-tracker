@@ -7,10 +7,10 @@
 ## Release tracking
 
 - Current local branch: `main`
-- Latest local commit: see `git rev-parse HEAD`
+- Latest local commit: `dca71beb6e42cf197d94f0ee58f7eea11c931274`
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
-- Local commits ahead of remote: 8 before this QA commit
-- Confirm with `git rev-parse HEAD` and `git rev-list --count origin/main..HEAD`
+- Local commits ahead of remote: 9
+- Confirm with `git rev-parse HEAD` if a later local tracking commit exists
 - Production readiness: not ready for live two-person use
 - Deployment approval status: not authorized
 
