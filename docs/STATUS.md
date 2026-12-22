@@ -7,9 +7,9 @@
 ## Release tracking
 
 - Current local branch: `main`
-- Latest local commit: recorded after the local release-control commit
+- Latest local commit: `0ceb213d33264986badd1f08d7f37b279d384e58`
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
-- Local commits ahead of remote: recorded after the local release-control commit
+- Local commits ahead of remote: 1
 - Production readiness: not ready
 - Deployment approval status: not authorized
 
@@ -45,6 +45,7 @@
 
 ## Test results
 
+- Last full local CI: passed, 24 tests, public 47 files, secret scan 94 files
 - Last full local CI during the audit: passed, 24 tests
 - Live auth, RLS, storage, and concurrency tests: not run
 
