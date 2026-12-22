@@ -120,6 +120,19 @@ test('full repayment and overpayment stay safe for charts', () => {
   assert.equal(overpay.visualRemaining, 0);
 });
 
+test('recorded accepted and pending amounts stay distinct', () => {
+  const summary = ledgerSummary(48000, previewLedger.payments);
+  assert.equal(summary.recordedPaid, 14400);
+  assert.equal(summary.acceptedPaid, 9600);
+  assert.equal(summary.pendingAmount, 4800);
+  assert.equal(summary.recordedRemaining, 33600);
+  assert.equal(summary.confirmedRemaining, 38400);
+  assert.equal(
+    summary.visualAccepted + summary.visualPending + summary.visualRemaining,
+    48000,
+  );
+});
+
 test('missing payable and invalid payments do not produce NaN chart values', () => {
   const missing = ledgerSummary(null, [
     { amount: 1200, date: '2025-07-01', remark: 'Sample' },

@@ -14,8 +14,17 @@ const required = [
   'js/money.js',
   'js/preview-data.js',
   'js/charts.js',
+  'js/auth.js',
+  'js/api.js',
+  'js/proof.js',
+  'js/config.js',
+  'js/viewer.js',
+  'js/acceptance.js',
   'assets/vendor/chart.umd.min.js',
   'assets/vendor/LICENSE-chart.js.md',
+  'assets/vendor/supabase.js',
+  'assets/vendor/LICENSE-supabase.md',
+  'assets/images/sample-proof.svg',
 ];
 
 const textExt = new Set(['.html', '.css', '.js', '.svg', '.txt', '.json']);

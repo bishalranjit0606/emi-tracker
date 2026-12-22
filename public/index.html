@@ -8,9 +8,9 @@
     />
     <meta
       name="description"
-      content="EMI Tracker design preview. Sample amounts only. Sign-in is not connected yet."
+      content="EMI Tracker design preview. Sample amounts only. Live sign-in stays off until Supabase is configured."
     />
-    <title>EMI Tracker design preview</title>
+    <title>EMI Tracker</title>
     <link rel="icon" href="./assets/icons/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./css/styles.css" />
     <script type="module" src="./js/main.js"></script>
@@ -18,16 +18,28 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <section id="login-view" class="login-view" aria-labelledby="login-title">
+    <section id="boot-view" class="login-view" aria-labelledby="boot-title">
+      <div class="login-panel boot-panel">
+        <p class="brand">
+          <img src="./assets/icons/mark.svg" width="36" height="36" alt="" />
+          EMI Tracker
+        </p>
+        <h1 id="boot-title">Restoring your session</h1>
+        <p class="lede">Checking whether you are already signed in.</p>
+        <span class="icon icon-lg icon-clock" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section id="login-view" class="login-view" aria-labelledby="login-title" hidden>
       <div class="login-panel">
         <p class="brand">
           <img src="./assets/icons/mark.svg" width="36" height="36" alt="" />
           EMI Tracker
         </p>
         <h1 id="login-title">See where the repayments stand</h1>
-        <p class="lede">
-          A private tracker for two friends. This build is a design preview. Sign-in is
-          not connected yet.
+        <p id="login-lede" class="lede">
+          A private tracker for two friends. This build is a design preview until
+          Supabase is configured. Sign-in is not connected yet.
         </p>
         <img
           class="login-art"
@@ -69,6 +81,10 @@
         <button id="open-preview" class="btn btn-secondary" type="button">
           Open design preview
         </button>
+        <p class="support session-note">
+          Stay signed in on this browser until you log out, clear site data, or the
+          session is revoked.
+        </p>
       </div>
     </section>
 
@@ -78,33 +94,51 @@
           <img src="./assets/icons/mark.svg" width="32" height="32" alt="" />
           EMI Tracker
         </p>
-        <button id="logout" class="icon-btn" type="button" aria-label="Log out">
-          <span class="icon icon-sign-out" aria-hidden="true"></span>
-        </button>
+        <div class="topbar-actions">
+          <button
+            id="refresh"
+            class="icon-btn"
+            type="button"
+            aria-label="Refresh ledger"
+          >
+            <span class="icon icon-refresh" aria-hidden="true"></span>
+          </button>
+          <button id="logout" class="icon-btn" type="button" aria-label="Log out">
+            <span class="icon icon-sign-out" aria-hidden="true"></span>
+          </button>
+        </div>
       </header>
 
       <main id="main" class="page">
-        <p class="preview-banner" role="status">
+        <p id="preview-banner" class="preview-banner" role="status">
           Design preview. Amounts below are sample data, not real records.
         </p>
+        <div id="preview-role" class="preview-role" hidden>
+          <button id="preview-admin" class="btn btn-secondary" type="button">
+            Admin preview
+          </button>
+          <button id="preview-friend" class="btn btn-secondary" type="button">
+            Friend preview
+          </button>
+        </div>
 
         <div id="loading-state" class="state" hidden>
           <span class="icon icon-lg icon-clock" aria-hidden="true"></span>
-          <p>Loading sample ledger…</p>
+          <p>Loading ledger…</p>
         </div>
 
         <div id="error-state" class="state" hidden>
           <span class="icon icon-lg icon-warning" aria-hidden="true"></span>
-          <p>The sample ledger could not be shown.</p>
+          <p>The ledger could not be shown.</p>
         </div>
 
         <div id="dashboard">
           <section class="summary" aria-labelledby="paid-label">
             <div class="summary-hero">
               <div class="summary-copy">
-                <p id="paid-label" class="label">Total paid</p>
+                <p id="paid-label" class="label">Recorded paid</p>
                 <p id="paid-amount" class="amount">NPR 0.00</p>
-                <p id="paid-support" class="support">From sample payments</p>
+                <p id="paid-support" class="support">From recorded payments</p>
               </div>
               <div class="donut-wrap">
                 <canvas id="donut-chart" width="112" height="112" aria-hidden="true">
@@ -116,11 +150,30 @@
                 </div>
               </div>
             </div>
+            <ul class="donut-legend">
+              <li><span class="swatch swatch-accepted"></span>Accepted</li>
+              <li><span class="swatch swatch-pending"></span>Awaiting acceptance</li>
+              <li><span class="swatch swatch-remain"></span>Remaining</li>
+            </ul>
+            <div class="split-grid">
+              <p>
+                <span class="label">Accepted paid</span>
+                <strong id="accepted-amount">NPR 0.00</strong>
+              </p>
+              <p>
+                <span class="label">Awaiting acceptance</span>
+                <strong id="pending-amount">NPR 0.00</strong>
+              </p>
+            </div>
             <div class="remaining-block">
-              <p class="label">Remaining</p>
+              <p class="label">Recorded remaining</p>
               <p id="remaining-amount" class="remaining-amount">NPR 0.00</p>
               <p id="overpay-amount" class="overpay" hidden></p>
             </div>
+            <p class="payable-row">
+              <span class="label">Confirmed remaining</span>
+              <strong id="confirmed-remaining">NPR 0.00</strong>
+            </p>
             <p class="payable-row">
               <span class="label">Total payable</span>
               <strong id="payable-amount">NPR 0.00</strong>
@@ -142,7 +195,7 @@
           <section class="journey" aria-labelledby="journey-title">
             <div class="section-head">
               <h2 id="journey-title">Repayment journey</h2>
-              <p id="journey-note" class="support">Cumulative sample payments</p>
+              <p id="journey-note" class="support">Recorded and accepted totals</p>
             </div>
             <div id="journey-chart-wrap" class="journey-chart-wrap">
               <canvas id="journey-chart" aria-hidden="true">
@@ -158,10 +211,7 @@
                 height="110"
                 alt=""
               />
-              <p>
-                No sample payments yet. The journey chart will start after the first
-                one.
-              </p>
+              <p>No payments yet. The journey chart will start after the first one.</p>
             </div>
           </section>
 
@@ -178,16 +228,40 @@
                 height="110"
                 alt=""
               />
-              <p>No sample payments in this preview.</p>
+              <p>No payments yet.</p>
             </div>
           </section>
 
-          <section class="admin" aria-labelledby="admin-title">
+          <section id="admin-panel" class="admin" aria-labelledby="admin-title">
             <div class="section-head">
-              <h2 id="admin-title">Admin preview</h2>
-              <p class="support">Adds a sample payment in this preview only.</p>
+              <h2 id="admin-title">Record a payment</h2>
+              <p id="admin-support" class="support">
+                Adds a sample payment in this preview only.
+              </p>
             </div>
+            <form id="payable-form" class="stack" novalidate>
+              <div class="field">
+                <label for="total-payable">Total payable in NPR</label>
+                <div class="input-shell" id="payable-shell">
+                  <input
+                    id="total-payable"
+                    name="totalPayable"
+                    type="text"
+                    inputmode="decimal"
+                    aria-describedby="payable-error"
+                  />
+                </div>
+                <p id="payable-lock-note" class="support" hidden>
+                  Total payable is locked after the first accepted payment.
+                </p>
+                <p id="payable-error" class="field-error" hidden></p>
+              </div>
+              <button id="payable-submit" class="btn btn-secondary" type="submit">
+                Save total payable
+              </button>
+            </form>
             <form id="payment-form" class="stack" novalidate>
+              <input type="hidden" id="edit-payment-id" />
               <div class="field">
                 <label for="pay-amount">Amount in NPR</label>
                 <div class="input-shell">
@@ -201,7 +275,7 @@
                 </div>
               </div>
               <div class="field">
-                <label for="pay-date">Date</label>
+                <label for="pay-date">Payment date</label>
                 <div class="input-shell">
                   <input
                     id="pay-date"
@@ -212,7 +286,7 @@
                 </div>
               </div>
               <div class="field">
-                <label for="pay-remark">Remark</label>
+                <label for="pay-remark">Remarks (optional)</label>
                 <div class="input-shell">
                   <input
                     id="pay-remark"
@@ -223,11 +297,59 @@
                   />
                 </div>
               </div>
+              <div class="field">
+                <label for="pay-proof">Payment screenshot</label>
+                <div
+                  id="proof-drop"
+                  class="proof-drop"
+                  tabindex="0"
+                  aria-describedby="proof-help form-error"
+                >
+                  <span class="icon icon-image" aria-hidden="true"></span>
+                  <p>Choose a JPEG, PNG, or WebP image up to 5 MB.</p>
+                  <div class="proof-actions">
+                    <label class="btn btn-secondary" for="pay-proof"
+                      >Gallery or files</label
+                    >
+                    <label class="btn btn-secondary" for="pay-proof-camera"
+                      >Camera</label
+                    >
+                  </div>
+                  <input
+                    id="pay-proof"
+                    name="proof"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                  />
+                  <input
+                    id="pay-proof-camera"
+                    name="proofCamera"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    capture="environment"
+                  />
+                </div>
+                <p id="proof-help" class="support">
+                  Avoid screenshots with unrelated balances, passwords, or OTPs. The
+                  original image is kept unchanged.
+                </p>
+                <div id="proof-preview" class="proof-preview" hidden>
+                  <img
+                    id="proof-preview-image"
+                    src="./assets/images/sample-proof.svg"
+                    alt="Selected payment screenshot preview"
+                  />
+                  <button id="proof-clear" class="btn btn-secondary" type="button">
+                    Remove screenshot
+                  </button>
+                </div>
+                <p id="proof-progress" class="support" hidden>Uploading screenshot…</p>
+              </div>
               <p id="form-error" class="field-error" hidden></p>
               <p id="form-success" class="success" hidden></p>
-              <button class="btn btn-primary" type="submit">
+              <button id="payment-submit" class="btn btn-primary" type="submit">
                 <span class="icon icon-plus" aria-hidden="true"></span>
-                Add sample payment
+                Save payment
               </button>
             </form>
           </section>
@@ -235,8 +357,106 @@
       </main>
 
       <footer class="site-footer">
-        <p>NPR amounts. Dates use Asia/Kathmandu.</p>
+        <p>
+          NPR amounts. Dates use Asia/Kathmandu. This site records acknowledgement, not
+          bank verification.
+        </p>
       </footer>
     </div>
+
+    <dialog id="review-dialog" class="sheet" aria-labelledby="review-title">
+      <form method="dialog" class="sheet-card">
+        <div class="section-head">
+          <h2 id="review-title">Review payment</h2>
+          <button
+            id="review-close"
+            class="icon-btn"
+            type="submit"
+            aria-label="Close review"
+          >
+            <span class="icon icon-close" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="label">Amount</p>
+        <p id="review-amount" class="amount">NPR 0.00</p>
+        <p class="label">Payment date</p>
+        <p id="review-date"></p>
+        <p class="label">Remarks</p>
+        <p id="review-remark"></p>
+        <p class="label">Status</p>
+        <p id="review-status"></p>
+        <button id="review-proof" class="btn btn-secondary" type="button">
+          View proof
+        </button>
+        <p id="review-proof-error" class="field-error" hidden></p>
+        <button id="review-accept" class="btn btn-primary" type="button">
+          Accept payment
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="sheet" aria-labelledby="confirm-title">
+      <div class="sheet-card">
+        <h2 id="confirm-title">Confirm receipt</h2>
+        <p id="confirm-copy"></p>
+        <p>I confirm that I received this payment.</p>
+        <p class="support">
+          The record and screenshot will lock. This cannot be undone on the website.
+        </p>
+        <p id="confirm-error" class="field-error" hidden></p>
+        <div class="proof-actions">
+          <button id="confirm-cancel" class="btn btn-secondary" type="button">
+            Cancel
+          </button>
+          <button id="confirm-receipt" class="btn btn-primary" type="button">
+            Confirm receipt
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="proof-viewer" class="viewer" aria-labelledby="proof-viewer-title">
+      <div class="viewer-bar">
+        <h2 id="proof-viewer-title">Payment screenshot</h2>
+        <div class="topbar-actions">
+          <button
+            id="proof-zoom-out"
+            class="icon-btn"
+            type="button"
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+          <button
+            id="proof-zoom-in"
+            class="icon-btn"
+            type="button"
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+          <button
+            id="proof-viewer-close"
+            class="icon-btn"
+            type="button"
+            aria-label="Close screenshot"
+          >
+            <span class="icon icon-close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div id="proof-viewer-stage" class="viewer-stage">
+        <p id="proof-viewer-status">Loading screenshot…</p>
+        <img
+          id="proof-viewer-image"
+          src="./assets/images/sample-proof.svg"
+          alt="Payment screenshot"
+          hidden
+        />
+        <button id="proof-viewer-retry" class="btn btn-secondary" type="button" hidden>
+          Retry
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

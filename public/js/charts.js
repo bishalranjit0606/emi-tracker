@@ -7,6 +7,7 @@ import {
 } from './money.js';
 
 const PAY = '#237d55';
+const PENDING = '#eacb79';
 const REMAIN = '#d5ddd6';
 const TEXT = '#17251f';
 const MUTED = '#5c6a62';
@@ -67,18 +68,22 @@ export async function renderDonutChart(canvas, summary) {
   const Chart = await loadChartLibrary();
   donutChart?.destroy();
 
-  const paid = summary.payableConfigured ? summary.visualPaid : 0;
+  const accepted = summary.payableConfigured ? summary.visualAccepted : 0;
+  const pending = summary.payableConfigured ? summary.visualPending : 0;
   const remaining = summary.payableConfigured ? summary.visualRemaining : 1;
-  const emptyRing = !summary.payableConfigured || (paid === 0 && remaining === 0);
+  const emptyRing =
+    !summary.payableConfigured || (accepted === 0 && pending === 0 && remaining === 0);
 
   donutChart = new Chart(canvas, {
     type: 'doughnut',
     data: {
-      labels: ['Paid', 'Remaining'],
+      labels: ['Accepted', 'Awaiting acceptance', 'Remaining'],
       datasets: [
         {
-          data: emptyRing ? [0, 1] : [paid, remaining],
-          backgroundColor: emptyRing ? [REMAIN, REMAIN] : [PAY, REMAIN],
+          data: emptyRing ? [0, 0, 1] : [accepted, pending, remaining],
+          backgroundColor: emptyRing
+            ? [REMAIN, REMAIN, REMAIN]
+            : [PAY, PENDING, REMAIN],
           borderWidth: 0,
           hoverOffset: 0,
         },
@@ -111,6 +116,7 @@ export async function renderJourneyChart(canvas, points, onSelect) {
       labels: points.map((point) => formatShortDate(point.date)),
       datasets: [
         {
+          label: 'Recorded',
           data: points.map((point) => point.cumulative),
           borderColor: PAY,
           backgroundColor: 'rgb(35 125 85 / 12%)',
@@ -124,25 +130,49 @@ export async function renderJourneyChart(canvas, points, onSelect) {
           pointBorderColor: PAY,
           pointBorderWidth: 2,
         },
+        {
+          label: 'Accepted',
+          data: points.map((point) => point.acceptedCumulative),
+          borderColor: '#123d2d',
+          backgroundColor: 'transparent',
+          fill: false,
+          stepped: 'after',
+          tension: 0,
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: points.length === 1 ? 5 : 3,
+          pointHoverRadius: 6,
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#123d2d',
+          pointBorderWidth: 2,
+        },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       animation: prefersReducedMotion() ? false : { duration: 220 },
+      layout: { padding: { top: 8, right: 6 } },
       interaction: {
         mode: 'nearest',
         intersect: false,
       },
       plugins: {
-        legend: { display: false },
+        legend: {
+          display: true,
+          labels: {
+            color: MUTED,
+            boxWidth: 12,
+            font: { family: FONT, size: 11, weight: 600 },
+          },
+        },
         tooltip: {
           backgroundColor: '#ffffff',
           titleColor: TEXT,
           bodyColor: TEXT,
           borderColor: '#dfe5df',
           borderWidth: 1,
-          displayColors: false,
+          displayColors: true,
           padding: 10,
           callbacks: {
             title(items) {
@@ -151,9 +181,12 @@ export async function renderJourneyChart(canvas, points, onSelect) {
             },
             label(item) {
               const point = points[item.dataIndex];
+              if (item.datasetIndex === 1) {
+                return `Accepted total ${formatNpr(point.acceptedCumulative)}`;
+              }
               return [
                 `Paid ${formatNpr(point.amount)}`,
-                `Total ${formatNpr(point.cumulative)}`,
+                `Recorded total ${formatNpr(point.cumulative)}`,
               ];
             },
           },
@@ -173,7 +206,7 @@ export async function renderJourneyChart(canvas, points, onSelect) {
         },
         y: {
           beginAtZero: true,
-          suggestedMax: peak > 0 ? peak * 1.12 : 1,
+          suggestedMax: peak > 0 ? peak * 1.22 : 1,
           grid: { color: GRID, drawTicks: false },
           ticks: {
             color: MUTED,
@@ -207,7 +240,7 @@ export function journeyDetailText(point) {
   if (!point) {
     return 'Tap a point to see the date, payment, and total paid.';
   }
-  return `${formatDate(point.date)} · Paid ${formatNpr(point.amount)} · Total ${formatNpr(point.cumulative)}`;
+  return `${formatDate(point.date)} · Paid ${formatNpr(point.amount)} · Recorded ${formatNpr(point.cumulative)} · Accepted ${formatNpr(point.acceptedCumulative)}`;
 }
 
 export function donutCenterLabel(summary) {

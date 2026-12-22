@@ -17,6 +17,24 @@ const shortDateFormatter = new Intl.DateTimeFormat('en-GB', {
   month: 'short',
 });
 
+const dateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kathmandu',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+
+const longDateFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kathmandu',
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
 export function formatNpr(amount) {
   if (!Number.isFinite(amount)) {
     return 'NPR —';
@@ -54,6 +72,25 @@ export function formatShortDate(isoDate) {
     return '';
   }
   return shortDateFormatter.format(new Date(`${isoDate}T00:00:00+05:45`));
+}
+
+export function formatLongDate(isoDate) {
+  if (!isIsoDate(isoDate)) {
+    return 'Unknown date';
+  }
+  return longDateFormatter.format(new Date(`${isoDate}T00:00:00+05:45`));
+}
+
+export function formatDateTime(isoTimestamp) {
+  const date = new Date(isoTimestamp);
+  if (Number.isNaN(date.getTime())) {
+    return 'Unknown time';
+  }
+  return dateTimeFormatter.format(date);
+}
+
+export function paymentStatus(payment) {
+  return payment?.status === 'accepted' ? 'accepted' : 'pending';
 }
 
 export function isIsoDate(value) {
@@ -107,16 +144,37 @@ export function formatProgress(percent) {
 
 export function ledgerSummary(totalPayable, payments) {
   const cleanPayments = validPayments(payments);
+  const acceptedPayments = cleanPayments.filter(
+    (payment) => paymentStatus(payment) === 'accepted',
+  );
+  const pendingPayments = cleanPayments.filter(
+    (payment) => paymentStatus(payment) === 'pending',
+  );
   const paid = sumPayments(cleanPayments);
+  const acceptedPaid = sumPayments(acceptedPayments);
+  const pendingAmount = sumPayments(pendingPayments);
   const payableConfigured = isPayableConfigured(totalPayable);
   const remaining = payableConfigured ? totalPayable - paid : null;
+  const confirmedRemaining = payableConfigured ? totalPayable - acceptedPaid : null;
   const rawPercent = payableConfigured ? (paid / totalPayable) * 100 : 0;
+  const acceptedPercent = payableConfigured ? (acceptedPaid / totalPayable) * 100 : 0;
   const safePercent = Number.isFinite(rawPercent)
     ? Math.round(rawPercent * 100) / 100
     : 0;
+  const safeAcceptedPercent = Number.isFinite(acceptedPercent)
+    ? Math.round(acceptedPercent * 100) / 100
+    : 0;
   const visualPercent = Math.min(Math.max(safePercent, 0), 100);
   const overpay = payableConfigured && paid > totalPayable ? paid - totalPayable : 0;
-  const visualPaid = payableConfigured ? Math.min(Math.max(paid, 0), totalPayable) : 0;
+  const visualAccepted = payableConfigured
+    ? Math.min(Math.max(acceptedPaid, 0), totalPayable)
+    : 0;
+  const visualPending = payableConfigured
+    ? Math.min(Math.max(pendingAmount, 0), Math.max(totalPayable - visualAccepted, 0))
+    : 0;
+  const visualPaid = payableConfigured
+    ? Math.min(visualAccepted + visualPending, totalPayable)
+    : 0;
   const visualRemaining = payableConfigured
     ? Math.max(totalPayable - visualPaid, 0)
     : 0;
@@ -124,34 +182,52 @@ export function ledgerSummary(totalPayable, payments) {
   return {
     payments: cleanPayments,
     paid,
+    recordedPaid: paid,
+    acceptedPaid,
+    pendingAmount,
     remaining,
+    recordedRemaining: remaining,
+    confirmedRemaining,
     rawPercent: safePercent,
+    acceptedPercent: safeAcceptedPercent,
     visualPercent,
     overpay,
     payableConfigured,
     visualPaid: Number.isFinite(visualPaid) ? visualPaid : 0,
+    visualAccepted: Number.isFinite(visualAccepted) ? visualAccepted : 0,
+    visualPending: Number.isFinite(visualPending) ? visualPending : 0,
     visualRemaining: Number.isFinite(visualRemaining) ? visualRemaining : 0,
   };
 }
 
 export function cumulativeJourney(payments) {
   const grouped = new Map();
+  const acceptedGrouped = new Map();
 
   for (const payment of validPayments(payments)) {
     const current = grouped.get(payment.date) ?? 0;
     grouped.set(payment.date, current + payment.amount);
+    if (paymentStatus(payment) === 'accepted') {
+      const acceptedCurrent = acceptedGrouped.get(payment.date) ?? 0;
+      acceptedGrouped.set(payment.date, acceptedCurrent + payment.amount);
+    }
   }
 
   const dates = [...grouped.keys()].sort();
   let running = 0;
+  let acceptedRunning = 0;
 
   return dates.map((date) => {
     const amount = grouped.get(date);
+    const acceptedAmount = acceptedGrouped.get(date) ?? 0;
     running += amount;
+    acceptedRunning += acceptedAmount;
     return {
       date,
       amount,
+      acceptedAmount,
       cumulative: running,
+      acceptedCumulative: acceptedRunning,
     };
   });
 }
