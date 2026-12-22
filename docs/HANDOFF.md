@@ -2,17 +2,16 @@
 
 ## Latest session
 
-Ran local production-readiness QA. Fixed issues that could be solved in the repo. Remote SQL was not applied. Nothing was pushed or deployed.
+Switched keyword login and role assignment to the owner's Auth emails: `admin@gmail.com` and `bibek@gmail.com`. Remote SQL was not applied. Nothing was pushed or deployed.
 
-The live URL still serves the GitHub Jekyll README. Live Auth, tables, and the private proof bucket are not ready.
+The live URL serves the app login page. The live client still uses the previous example emails.
 
 ## Files
 
-- `public/index.html`, `public/css/styles.css`
-- `public/js/main.js`, `public/js/api.js`, `public/js/viewer.js`
-- `tests/money.test.js`, `tests/public-site.test.js`
-- Removed unused `public/assets/icons/mark.svg`
-- Status, handoff, changelog, roadmap, decisions, architecture, design, assets, audit, setup, and release checklist docs
+- `public/js/config.js`, `public/js/auth.js`, `public/js/main.js`, `public/index.html`
+- `supabase/assign_roles.sql`, `supabase/README.md`
+- `tests/public-site.test.js`
+- Status, handoff, changelog, decisions, architecture, setup, and README docs
 
 ## Context
 
@@ -22,25 +21,25 @@ The live URL still serves the GitHub Jekyll README. Live Auth, tables, and the p
 - Friend preview: `?preview=default&role=friend`
 - Other preview states: `empty`, `one`, `complete`, `overpay`, `missing`
 - Design previews still use labeled synthetic data
-- Latest local commit: `f11dd776fb450dd552bbc9bfdd8aba3c90d6d52d`
-- Local commits ahead of remote: 10
-- Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
+- Latest known remote commit: `caa77bc032e321bdee2761d4e2e3d26036689e72`
 - Do not push or deploy unless the owner explicitly authorizes a release
 - Do not apply production SQL without explicit approval
-- Do not write real repayment amounts into the repo
+- Do not write real repayment amounts or keywords into the repo
+- After this local change, the owner must re-run `supabase/assign_roles.sql` in the SQL editor
 
 ## Tests
 
-- Local `npm run ci` passed: 27 tests, public 56 files, secret scan 114 files
-- Local browser checked login, preview dashboards, proof review, preview acceptance, edit proof, file rejection, and phone to desktop widths
-- Remote probe: Auth health OK, tables missing, bucket missing, public signup still on
-- Live CSS, JS, and favicon returned 404
+- Local `npm run ci` passed: 28 tests, public 56 files, secret scan 114 files
+- Local browser: login page, empty keyword, dummy keyword
+- Dummy Auth probes for both Gmail emails returned invalid credentials
 - Live two-user payment lifecycle was not tested
 
 ## Outstanding
 
-- After explicit production approval: follow `docs/SUPABASE_SETUP.md`
-- After explicit release approval: deploy and confirm the live app and favicon
+- Confirm both Gmail users exist and are auto-confirmed
+- Run updated `assign_roles.sql`
+- After explicit production approval: finish remaining `docs/SUPABASE_SETUP.md` steps
+- After explicit release approval: deploy and confirm live login uses the Gmail emails
 
 ## Next
 

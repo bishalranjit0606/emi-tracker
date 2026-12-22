@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabaseConfig } from './config.js';
+import { isSupabaseConfigured, supabaseConfig } from './config.js?v=20261222d';
 
 let client;
 let loader;

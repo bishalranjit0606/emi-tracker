@@ -79,7 +79,7 @@ This file separates planned design from what exists today.
 6. Friend acceptance goes through the acceptance RPC
 7. UI shows NPR amounts, Kathmandu dates, proof, and the two repayment charts
 
-The labeled design preview stays available locally with `?preview=`. Live data needs applied SQL and the two Auth users. The live URL still serves the repo README.
+The labeled design preview stays available locally with `?preview=`. Live data needs applied SQL and the two Auth users. The live URL now serves the app login page. The live client still uses the previous Auth emails until an explicit release.
 
 ## Hosting
 

@@ -127,3 +127,10 @@
 - Reason: The two real users should see the private login, not sample amounts.
 - Alternatives: Keep the preview button on every login screen.
 - Consequences: Local design review uses `?preview=default`. Production login stays keyword-only.
+
+## 2026-12-22 — Use the owner's Auth emails for keyword login
+
+- Decision: Map keyword login to `admin@gmail.com` and `bibek@gmail.com`.
+- Reason: Those are the Auth users the owner already created.
+- Alternatives: Keep the unused `emi-tracker.example` emails and recreate users.
+- Consequences: `public/js/config.js` and `supabase/assign_roles.sql` must stay in sync. Those emails are visible in the public client. Keywords stay out of the repo. The live site keeps the old emails until an explicit release.

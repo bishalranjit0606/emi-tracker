@@ -1,15 +1,15 @@
 # Status
 
-- Current phase: Local production-readiness QA. Remote Supabase setup is still unapplied.
+- Current phase: Local Auth email switch. Remote SQL and role rows still need owner setup.
 - Release status: DEVELOPMENT — LOCAL ONLY — DEPLOYMENT NOT AUTHORIZED
 - Last updated: 2026-12-22
 
 ## Release tracking
 
 - Current local branch: `main`
-- Latest local commit: `f11dd776fb450dd552bbc9bfdd8aba3c90d6d52d`
-- Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
-- Local commits ahead of remote: 10
+- Latest local commit: pending this session's commit
+- Latest known remote commit: `caa77bc032e321bdee2761d4e2e3d26036689e72`
+- Local commits ahead of remote: 0 before this session
 - Confirm with `git rev-parse HEAD` if a later local tracking commit exists
 - Production readiness: not ready for live two-person use
 - Deployment approval status: not authorized
@@ -20,7 +20,7 @@
 - Local Supabase client config, SQL setup files, and paisa math.
 - Custom E brand mark, wordmark, favicons, and page titles.
 - Local QA fixes for preview gating, skip links, edit proof, delete checks, accept gating, error retry, dialog layout, and Escape close.
-- Local-only release control remains in force.
+- Keyword login and `assign_roles.sql` now use the owner's Auth emails.
 
 ## In progress
 
@@ -29,38 +29,36 @@
 ## Pending
 
 - Keep development local until an explicit release
-- Apply `supabase/setup.sql` on the confirmed project after explicit production approval
+- Apply `supabase/setup.sql` on the confirmed project if it is not already applied
 - Disable public signup
-- Create the two Auth users and run `supabase/assign_roles.sql`
+- Confirm the two Auth users exist and are auto-confirmed
+- Run the updated `supabase/assign_roles.sql`
 - Run live authorization, storage, and acceptance tests
-- After release approval, confirm the live URL serves the app and the new favicon
+- After release approval, deploy the Gmail login config and confirm live login
 
 ## Test results
 
-- Local `npm run ci` passed after QA fixes: 27 tests, public 56 files, secret scan 114 files
-- Local browser: empty keyword, wrong keyword, preview dashboards, proof review, preview acceptance, file checks, and widths 320 to 1440
-- Remote Auth health answered with the publishable key
-- Remote tables `profiles`, `settings`, and `payments` are missing
-- Remote bucket `payment-proofs` is missing
-- Live Auth still allows public signup
-- Live URL still serves the Jekyll README. App CSS, JS, and favicon return 404
+- Local `npm run ci` passed: 28 tests, public 56 files, secret scan 114 files
+- Local browser: login page loaded the new Auth emails, empty keyword showed a validation error, dummy keyword showed Incorrect keyword
+- Live custom URL serves the app login page
+- Live GitHub Pages `config.js` still uses the previous example emails
+- Dummy Auth probes for the two Gmail emails returned invalid credentials
 - Live Auth users, sessions, RLS, storage privacy, and real payment lifecycle: not tested
 
 ## Known issues
 
-- Live URL currently serves the Jekyll README
-- Remote schema, users, bucket, and policies are not applied
-- Live Auth currently allows public signup
+- Live site still uses the previous Auth emails until an explicit release
+- Remote schema, users, bucket, and policies were not changed from this repo
 - Proof cleanup is intentionally skipped
-- GitHub CLI is logged out, so Actions were checked through the public API only
+- GitHub CLI is logged out, so Actions were not rechecked in this session
 
 ## Blockers
 
 - Release is not authorized, so local work must not be pushed or deployed
 - Production Supabase changes need explicit approval
-- Pages is not currently serving `public/`
-- Live login cannot succeed until Auth users and role rows exist
+- Live login cannot succeed on the current live client until the Gmail config is released
+- Role rows still need the updated `assign_roles.sql` after the Gmail users exist
 
 ## Next action
 
-Keep the work local. Do not push or deploy until an explicit release. After explicit production approval, follow `docs/SUPABASE_SETUP.md`.
+Owner should confirm the two Gmail Auth users, then run the updated `assign_roles.sql`. Do not push or deploy until an explicit release.

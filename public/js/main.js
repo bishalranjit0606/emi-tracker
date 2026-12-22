@@ -14,7 +14,7 @@ import {
   logout,
   resolveRole,
   restoreSession,
-} from './auth.js';
+} from './auth.js?v=20261222d';
 import {
   destroyCharts,
   destroyJourneyChart,
@@ -24,7 +24,7 @@ import {
   renderJourneyChart,
   resizeCharts,
 } from './charts.js';
-import { isSupabaseConfigured } from './config.js';
+import { isSupabaseConfigured } from './config.js?v=20261222d';
 import {
   cumulativeJourney,
   formatDate,

@@ -1,8 +1,8 @@
 export const supabaseConfig = {
   url: 'https://ycuvnvchtbvqwgbkylch.supabase.co',
   publishableKey: 'sb_publishable_uuCehqprZHLjMGixu-xDGA_W0PYePIr',
-  adminEmail: 'admin@emi-tracker.example',
-  viewerEmail: 'viewer@emi-tracker.example',
+  adminEmail: 'admin@gmail.com',
+  viewerEmail: 'bibek@gmail.com',
 };
 
 export function isSupabaseConfigured() {

@@ -58,6 +58,15 @@ test('proof review, acceptance, and persistent session markup exist', async () =
   assert.match(auth, /viewerEmail/);
 });
 
+test('keyword login emails match the role assignment script', async () => {
+  const config = await readFile('public/js/config.js', 'utf8');
+  const roles = await readFile('supabase/assign_roles.sql', 'utf8');
+  assert.match(config, /adminEmail:\s*'admin@gmail\.com'/);
+  assert.match(config, /viewerEmail:\s*'bibek@gmail\.com'/);
+  assert.match(roles, /email = 'admin@gmail\.com'/);
+  assert.match(roles, /email = 'bibek@gmail\.com'/);
+});
+
 test('custom brand logo and favicon declarations exist', async () => {
   const html = await readFile('public/index.html', 'utf8');
   assert.match(html, /assets\/brand\/logo\.svg/);

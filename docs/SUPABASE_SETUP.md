@@ -41,17 +41,17 @@ Create both users in Authentication → Users → Add user. Auto-confirm both em
 
 Admin:
 
-- Email: `admin@emi-tracker.example`
+- Email: `admin@gmail.com`
 - Password: the admin access keyword. Use a long unique passphrase. Do not reuse the viewer keyword.
 
 Viewer:
 
-- Email: `viewer@emi-tracker.example`
+- Email: `bibek@gmail.com`
 - Password: the viewer access keyword. Use a different long unique passphrase.
 
 Do not put those passwords in GitHub, docs, or chat logs.
 
-The website asks only for the keyword. The app tries the two internal emails and never shows them.
+The website asks only for the keyword. The app tries the two Auth emails and never shows them.
 
 ## 4. Apply the schema
 
@@ -77,7 +77,7 @@ Old proof files are kept. The app does not delete storage objects, so accepted e
 
 After both Auth users exist, run `supabase/assign_roles.sql` in the SQL editor.
 
-It looks up the two internal emails and writes `admin` and `viewer` into `public.profiles`.
+It looks up the two Auth emails and writes `admin` and `viewer` into `public.profiles`.
 
 Users cannot change these rows from the website.
 

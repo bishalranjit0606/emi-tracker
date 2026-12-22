@@ -44,3 +44,4 @@
 - Fixed skip links, edit-proof preview, delete confirmation, accept gating, error retry, dialog overflow, screenshot Escape close, and 320px amount fit
 - Removed the unused retired wallet mark file
 - Recorded local QA results and the still-unapplied remote Supabase setup
+- Switched keyword login and role assignment to the owner's Auth emails

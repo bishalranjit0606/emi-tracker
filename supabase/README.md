@@ -11,7 +11,7 @@ Follow `docs/SUPABASE_SETUP.md`.
 - `setup.sql`: complete SQL editor script
 - `migrations/20261222_001_payments_acceptance.sql`: earlier draft, never applied from this repo
 - `migrations/20261222_002_viewer_arrangement_storage.sql`: current versioned migration
-- `assign_roles.sql`: maps the two internal emails to `admin` and `viewer`
+- `assign_roles.sql`: maps the two Auth emails to `admin` and `viewer`
 - `verify.sql`: read-only checks
 
 ## Security notes

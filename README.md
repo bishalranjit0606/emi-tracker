@@ -2,7 +2,7 @@
 
 Personal installment tracker for two friends. The admin records repayments and attaches proof. The friend reviews proof and accepts payments.
 
-Local work stays on this machine until an explicit release. Remote Supabase setup is not applied yet. The last audit found the public URL serving the repo README, not the app.
+Local work stays on this machine until an explicit release. Remote Supabase setup is not applied yet. The public URL now serves the app login page. Live login still needs the remote SQL, the two Auth users, and a later release of the current client config.
 
 ## Features
 
