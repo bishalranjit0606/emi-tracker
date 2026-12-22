@@ -1,12 +1,20 @@
 import {
+  destroyCharts,
+  destroyJourneyChart,
+  donutCenterLabel,
+  journeyDetailText,
+  renderDonutChart,
+  renderJourneyChart,
+  resizeCharts,
+} from './charts.js';
+import {
+  cumulativeJourney,
   formatDate,
   formatNpr,
   formatProgress,
-  progressPercent,
-  remainingBalance,
-  sumPayments,
+  ledgerSummary,
 } from './money.js';
-import { previewLedger } from './preview-data.js';
+import { previewLedgerFromSearch } from './preview-data.js';
 
 const loginView = document.querySelector('#login-view');
 const appView = document.querySelector('#app-view');
@@ -21,6 +29,8 @@ const dashboard = document.querySelector('#dashboard');
 const paymentForm = document.querySelector('#payment-form');
 const formError = document.querySelector('#form-error');
 const formSuccess = document.querySelector('#form-success');
+
+let activeLedger = previewLedgerFromSearch(window.location.search);
 
 function show(element, visible) {
   element.hidden = !visible;
@@ -45,7 +55,9 @@ function renderHistory(payments) {
   show(empty, false);
   show(list, true);
 
-  for (const payment of payments) {
+  const newestFirst = [...payments].sort((a, b) => b.date.localeCompare(a.date));
+
+  for (const payment of newestFirst) {
     const item = document.createElement('li');
     item.className = 'history-row';
 
@@ -77,23 +89,96 @@ function renderHistory(payments) {
   }
 }
 
-function renderLedger(ledger) {
-  const paid = sumPayments(ledger.payments);
-  const remaining = remainingBalance(ledger.totalPayable, ledger.payments);
-  const progress = progressPercent(ledger.totalPayable, ledger.payments);
+function renderJourneySummary(points) {
+  const list = document.querySelector('#journey-summary');
+  list.replaceChildren();
+  for (const point of points) {
+    const item = document.createElement('li');
+    item.textContent = journeyDetailText(point);
+    list.append(item);
+  }
+}
 
-  document.querySelector('#paid-amount').textContent = formatNpr(paid);
-  document.querySelector('#remaining-amount').textContent = formatNpr(remaining);
-  document.querySelector('#payable-amount').textContent = formatNpr(
-    ledger.totalPayable,
-  );
-  document.querySelector('#progress-label').textContent = formatProgress(progress);
+async function renderLedger(ledger) {
+  const summary = ledgerSummary(ledger.totalPayable, ledger.payments);
+  const journey = cumulativeJourney(summary.payments);
+  const remainingText = summary.payableConfigured
+    ? formatNpr(Math.max(summary.remaining, 0))
+    : 'Not set';
+
+  document.querySelector('#paid-amount').textContent = formatNpr(summary.paid);
+  document.querySelector('#remaining-amount').textContent = remainingText;
+  document.querySelector('#payable-amount').textContent = summary.payableConfigured
+    ? formatNpr(ledger.totalPayable)
+    : 'Not set';
+  document.querySelector('#donut-percent').textContent = donutCenterLabel(summary);
+  const paymentCount = summary.payments.length;
   document.querySelector('#payment-count').textContent =
-    `${ledger.payments.length} sample payments`;
-  const bar = document.querySelector('#progress-bar');
-  bar.value = Math.min(progress, 100);
-  bar.textContent = formatProgress(progress);
-  renderHistory(ledger.payments);
+    `${paymentCount} sample ${paymentCount === 1 ? 'payment' : 'payments'}`;
+  document.querySelector('#paid-support').textContent = summary.payments.length
+    ? 'From sample payments'
+    : 'No sample payments yet';
+
+  const overpay = document.querySelector('#overpay-amount');
+  if (summary.overpay > 0) {
+    overpay.textContent = `Overpaid ${formatNpr(summary.overpay)}`;
+    show(overpay, true);
+  } else {
+    overpay.textContent = '';
+    show(overpay, false);
+  }
+
+  const chartSummary = document.querySelector('#chart-summary');
+  if (!summary.payableConfigured) {
+    chartSummary.textContent = `Total payable is not set. Sample payments add up to ${formatNpr(summary.paid)}.`;
+  } else if (summary.overpay > 0) {
+    chartSummary.textContent = `Paid ${formatNpr(summary.paid)} of ${formatNpr(ledger.totalPayable)}. Overpaid ${formatNpr(summary.overpay)}. The ring stays at 100%.`;
+  } else {
+    chartSummary.textContent = `Paid ${formatNpr(summary.paid)}. Remaining ${formatNpr(summary.remaining)}. ${formatProgress(summary.rawPercent)} repaid.`;
+  }
+
+  const reaction = document.querySelector('#reaction-caption');
+  if (!summary.payments.length) {
+    reaction.textContent = 'The wallet is waiting for the first sample payment.';
+  } else if (summary.payableConfigured && summary.rawPercent >= 100) {
+    reaction.textContent = 'Debt-free era unlocked.';
+  } else {
+    reaction.textContent = 'The wallet is healing.';
+  }
+
+  renderHistory(summary.payments);
+  renderJourneySummary(journey);
+
+  const journeyWrap = document.querySelector('#journey-chart-wrap');
+  const journeyEmpty = document.querySelector('#journey-empty');
+  const journeyNote = document.querySelector('#journey-note');
+  const journeyDetail = document.querySelector('#journey-detail');
+
+  await renderDonutChart(document.querySelector('#donut-chart'), summary);
+
+  if (!journey.length) {
+    destroyJourneyChart();
+    show(journeyWrap, false);
+    show(journeyEmpty, true);
+    journeyNote.textContent = 'No sample payments yet';
+    journeyDetail.textContent = '';
+    return;
+  }
+
+  show(journeyEmpty, false);
+  show(journeyWrap, true);
+  journeyNote.textContent =
+    journey.length === 1
+      ? 'The repayment journey has started.'
+      : 'Cumulative sample payments';
+
+  await renderJourneyChart(
+    document.querySelector('#journey-chart'),
+    journey,
+    (point) => {
+      journeyDetail.textContent = journeyDetailText(point);
+    },
+  );
 }
 
 function openApp() {
@@ -102,12 +187,14 @@ function openApp() {
   show(dashboard, false);
   show(errorState, false);
   show(loadingState, true);
+  activeLedger = previewLedgerFromSearch(window.location.search);
 
-  window.setTimeout(() => {
+  window.setTimeout(async () => {
     try {
-      renderLedger(previewLedger);
+      await renderLedger(activeLedger);
       show(loadingState, false);
       show(dashboard, true);
+      resizeCharts();
     } catch (error) {
       console.error(error);
       show(loadingState, false);
@@ -134,6 +221,7 @@ openPreview.addEventListener('click', () => {
 });
 
 logoutButton.addEventListener('click', () => {
+  destroyCharts();
   show(appView, false);
   show(loginView, true);
   keywordInput.value = '';
@@ -141,7 +229,7 @@ logoutButton.addEventListener('click', () => {
   keywordInput.focus();
 });
 
-paymentForm.addEventListener('submit', (event) => {
+paymentForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   formSuccess.hidden = true;
   const amount = Number(document.querySelector('#pay-amount').value);
@@ -165,7 +253,19 @@ paymentForm.addEventListener('submit', (event) => {
   }
 
   formError.hidden = true;
+  activeLedger.payments.push({
+    id: `preview-${activeLedger.payments.length + 1}`,
+    amount,
+    date,
+    remark,
+  });
+  await renderLedger(activeLedger);
   formSuccess.textContent =
-    'Form looks valid. Design preview does not save payments yet.';
+    'Sample payment added to this preview. Nothing is saved yet.';
   formSuccess.hidden = false;
+  paymentForm.reset();
+});
+
+window.addEventListener('resize', () => {
+  resizeCharts();
 });

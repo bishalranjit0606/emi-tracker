@@ -11,6 +11,6 @@ description: Browser-check EMI Tracker layouts on phone widths. Use after any pu
 4. Capture screenshots when browser tools exist
 5. Look for overflow, clipped text, tiny tap targets, cramped layout, and hidden focus
 6. Review hierarchy, type, spacing, color, alignment, art placement, and personality
-7. Confirm paid, remaining, and progress stay easy to see once those exist
+7. Confirm paid, remaining, the donut, and the journey chart stay easy to see once those exist
 
 If screenshots or browser inspection were not possible, say so. Do not claim a visual pass.

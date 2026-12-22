@@ -13,6 +13,9 @@ const required = [
   'assets/fonts/manrope-400.woff2',
   'js/money.js',
   'js/preview-data.js',
+  'js/charts.js',
+  'assets/vendor/chart.umd.min.js',
+  'assets/vendor/LICENSE-chart.js.md',
 ];
 
 const textExt = new Set(['.html', '.css', '.js', '.svg', '.txt', '.json']);

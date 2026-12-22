@@ -7,6 +7,8 @@ This file separates planned design from what exists today.
 - Static files live in `public/`
 - GitHub Pages should publish only `public/`
 - A design preview UI is in place with labeled synthetic data
+- Chart.js 4.6.3 is vendored in `public/assets/vendor/` and loaded only after the dashboard opens
+- Chart math lives in `public/js/money.js`. Chart rendering lives in `public/js/charts.js`
 - CI checks HTML, CSS, JS, formatting, tests, public paths, and secrets
 - Supabase is not connected yet
 
@@ -15,6 +17,7 @@ This file separates planned design from what exists today.
 - `public/index.html` as the app shell
 - CSS in `public/css/` with custom properties
 - ES modules in `public/js/`
+- Local Chart.js only. No React, D3, or a second chart library
 - Config for the public Supabase URL and publishable key in client code
 - No bundler required
 
@@ -52,7 +55,7 @@ Exact schema is not implemented yet.
 2. User enters the keyword
 3. Browser talks to Supabase Auth
 4. Browser reads or writes through the Data API
-5. UI shows NPR amounts and Kathmandu dates
+5. UI shows NPR amounts, Kathmandu dates, and the two repayment charts
 
 ## Hosting
 

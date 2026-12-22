@@ -23,4 +23,5 @@ Constraints:
 - Do not commit secrets, login keywords, or real repayment records
 - Design previews use labeled synthetic data
 - Follow the premium fintech design standard in `docs/DESIGN.md`
+- Keep the two repayment charts. Do not add unrelated analytics charts
 - Continue from the real repo state, not from chat memory

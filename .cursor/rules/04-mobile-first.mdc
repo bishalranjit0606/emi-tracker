@@ -13,6 +13,7 @@ alwaysApply: false
 - No horizontal scroll or clipped content
 - Touch targets about 44px or larger
 - No hover-only actions
+- Chart values must stay readable without hover
 - Visible focus, readable type, safe-area padding
 - Forms must work with the mobile keyboard open
 

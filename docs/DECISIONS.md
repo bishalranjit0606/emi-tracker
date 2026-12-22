@@ -57,6 +57,13 @@
 - Alternatives: Hardcode the live figures in the frontend.
 - Consequences: Real records are entered later through a private setup step or the admin dashboard. Remaining balance and progress stay calculated values.
 
+## 2026-12-22 — Two repayment charts with local Chart.js
+
+- Decision: Add a repayment overview donut and a cumulative journey chart. Use vendored Chart.js 4.6.3.
+- Reason: Charts should make paid, remaining, and repayment over time easier to read. Chart.js was the preferred library, and a local pinned file avoids a CDN.
+- Alternatives: Native SVG, D3, or no charts.
+- Consequences: Chart code loads only after the dashboard opens. Design previews keep using labeled synthetic data. Production chart data waits for authenticated Supabase records.
+
 ## 2026-12-22 — Secondary text color refinement
 
 - Decision: Use `#5C6A62` instead of `#65736B` for secondary text.

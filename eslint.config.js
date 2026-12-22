@@ -3,7 +3,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/**', 'public/assets/fonts/**'],
+    ignores: ['node_modules/**', 'public/assets/fonts/**', 'public/assets/vendor/**'],
   },
   js.configs.recommended,
   {

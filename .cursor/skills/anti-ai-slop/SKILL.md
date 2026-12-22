@@ -23,6 +23,7 @@ Reject:
 - Generic motivational copy
 - Placeholder graphics in finished interfaces
 - Unnecessary sections and components
+- Default chart-library styling or extra analytics charts
 
 Require actual rendered visual inspection.
 

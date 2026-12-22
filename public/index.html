@@ -86,36 +86,68 @@
         <div id="dashboard">
           <section class="summary" aria-labelledby="paid-label">
             <div class="summary-hero">
-              <div>
+              <div class="summary-copy">
                 <p id="paid-label" class="label">Total paid</p>
                 <p id="paid-amount" class="amount">NPR 0.00</p>
                 <p id="paid-support" class="support">From sample payments</p>
               </div>
-              <img
-                class="summary-art"
-                src="./assets/images/cash-stack.svg"
-                width="88"
-                height="64"
-                alt=""
-              />
+              <div class="donut-wrap">
+                <canvas id="donut-chart" width="112" height="112" aria-hidden="true">
+                  Repayment overview chart
+                </canvas>
+                <div class="donut-center">
+                  <strong id="donut-percent">0%</strong>
+                  <span>Repaid</span>
+                </div>
+              </div>
             </div>
             <div class="remaining-block">
               <p class="label">Remaining</p>
               <p id="remaining-amount" class="remaining-amount">NPR 0.00</p>
-            </div>
-            <div class="progress-block">
-              <div class="progress-meta">
-                <span>Progress</span>
-                <span id="progress-label">0.00%</span>
-              </div>
-              <progress id="progress-bar" class="progress-track" max="100" value="0">
-                0%
-              </progress>
+              <p id="overpay-amount" class="overpay" hidden></p>
             </div>
             <p class="payable-row">
               <span class="label">Total payable</span>
               <strong id="payable-amount">NPR 0.00</strong>
             </p>
+            <p id="chart-summary" class="sr-only"></p>
+          </section>
+
+          <section class="reaction" aria-labelledby="reaction-caption">
+            <img
+              src="./assets/images/reaction-progress.svg"
+              width="160"
+              height="96"
+              alt=""
+              loading="lazy"
+            />
+            <p id="reaction-caption">The wallet is healing.</p>
+          </section>
+
+          <section class="journey" aria-labelledby="journey-title">
+            <div class="section-head">
+              <h2 id="journey-title">Repayment journey</h2>
+              <p id="journey-note" class="support">Cumulative sample payments</p>
+            </div>
+            <div id="journey-chart-wrap" class="journey-chart-wrap">
+              <canvas id="journey-chart" aria-hidden="true">
+                Cumulative repayment chart
+              </canvas>
+            </div>
+            <p id="journey-detail" class="journey-detail"></p>
+            <ol id="journey-summary" class="sr-only"></ol>
+            <div id="journey-empty" class="journey-empty" hidden>
+              <img
+                src="./assets/images/empty-wallet.svg"
+                width="160"
+                height="110"
+                alt=""
+              />
+              <p>
+                No sample payments yet. The journey chart will start after the first
+                one.
+              </p>
+            </div>
           </section>
 
           <section class="history" aria-labelledby="history-title">
@@ -135,21 +167,10 @@
             </div>
           </section>
 
-          <section class="reaction" aria-labelledby="reaction-caption">
-            <img
-              src="./assets/images/reaction-progress.svg"
-              width="160"
-              height="96"
-              alt=""
-              loading="lazy"
-            />
-            <p id="reaction-caption">The wallet is healing.</p>
-          </section>
-
           <section class="admin" aria-labelledby="admin-title">
             <div class="section-head">
               <h2 id="admin-title">Admin preview</h2>
-              <p class="support">Saving is not connected yet.</p>
+              <p class="support">Adds a sample payment in this preview only.</p>
             </div>
             <form id="payment-form" class="stack" novalidate>
               <label for="pay-amount">Amount in NPR</label>
@@ -162,12 +183,16 @@
               <p id="form-success" class="success" hidden></p>
               <button class="btn btn-primary" type="submit">
                 <span class="icon icon-plus" aria-hidden="true"></span>
-                Check payment form
+                Add sample payment
               </button>
             </form>
           </section>
         </div>
       </main>
+
+      <footer class="site-footer">
+        <p>NPR amounts. Dates use Asia/Kathmandu.</p>
+      </footer>
     </div>
   </body>
 </html>

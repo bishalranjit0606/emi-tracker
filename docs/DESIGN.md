@@ -51,16 +51,38 @@ Dark forest green is for buttons, text, and selected parts only.
 
 ## Dashboard order
 
-1. Total paid
-2. Remaining balance
-3. Progress
-4. Total payable
-5. Payment history
-6. Playful visual content
+1. Minimal application header
+2. Financial summary with the integrated donut chart
+3. Remaining balance and total payable
+4. Playful money-themed reaction
+5. Cumulative repayment journey chart
+6. Payment history
+7. Admin controls, when shown
+8. Minimal footer
 
-Keep remaining above progress, and keep history above the reaction art so money stays in the first view.
+Paid amount is the strongest element. Do not turn every number into a huge separate card. Do not show a large linear progress bar next to the donut.
 
-Paid amount is the strongest element. Do not turn every number into a huge separate card.
+## Charts
+
+Use only two charts: the repayment overview donut and the cumulative journey chart.
+
+Donut:
+
+- Emerald paid segment and mint-gray remaining segment
+- Center shows completion percent and the label `Repaid`
+- Paid amount sits on the left, compact donut on the right
+- Cap the ring at 100% if payments exceed the total, and show the overpay amount in text
+
+Journey:
+
+- X axis uses actual payment dates
+- Y axis uses cumulative NPR paid
+- Stepped line, mint fill, minimal grid, no legend
+- One payment shows as a visible point
+- Empty payments show a designed empty state
+- Exact date, payment, and cumulative total stay visible as text, not only on hover
+
+Do not use default Chart.js styling, rainbow colors, 3D, gradients, or decorative chart backgrounds. Do not invent extra dates, future payments, or a fixed schedule.
 
 ## Personality
 
@@ -89,7 +111,8 @@ Phone first. Desktop is an extension.
 - Safe areas
 - Compact history rows
 - Long NPR values must not overflow
-- Art must not push paid, remaining, and progress out of the first view
+- Art must not push paid, remaining, and the donut out of the first view
+- Charts must resize without clipping labels or causing horizontal overflow
 
 Check 320, 360, 375, 390, 430, 768, and 1440px.
 

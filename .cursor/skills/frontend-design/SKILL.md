@@ -10,7 +10,7 @@ Read `docs/DESIGN.md` and `docs/PROJECT.md` first.
 Then:
 
 1. Keep the page phone-first and financially clear
-2. Put paid, remaining, and progress first
+2. Put paid, remaining, the donut, and the journey chart first
 3. Use the porcelain / forest / gold tokens, Manrope, and Phosphor icons
 4. Keep personality in dedicated reaction components
 5. Use local assets listed in `docs/ASSETS.md`

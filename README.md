@@ -13,7 +13,7 @@ Planned:
 - Viewer read-only progress
 - NPR amounts and Asia/Kathmandu dates
 
-The current site is a design preview. Auth and live data are not connected yet.
+The current site is a design preview. Auth and live data are not connected yet. The preview includes a repayment donut and a cumulative journey chart with labeled sample data.
 
 ## Stack
 

@@ -22,6 +22,7 @@
 - [x] Add mobile layouts for 320px to desktop
 - [x] Add original illustrations and a reaction component
 - [x] Browser-check representative phone widths
+- [x] Add donut and cumulative journey charts in the design preview
 - [ ] Connect real empty, loading, and milestone states after data exists
 
 ## Phase 3: Supabase database and authentication
@@ -35,6 +36,7 @@
 
 - [ ] Connect the UI to Supabase
 - [ ] Show real NPR amounts and Kathmandu dates
+- [ ] Recalculate both charts after authenticated payment changes
 - [ ] Handle loading, empty, error, and success states
 
 ## Phase 5: Testing and accessibility

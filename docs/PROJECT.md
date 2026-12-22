@@ -46,6 +46,7 @@ Dates are Gregorian. Use Asia/Kathmandu for date behavior.
 ## Functional requirements
 
 - Show total payable, total paid, remaining balance, and progress
+- Show a repayment overview donut chart and a cumulative repayment journey chart
 - Show payment history with dates
 - Let the admin manage the total and payments
 - Keep viewer access read-only
@@ -68,6 +69,7 @@ Dates are Gregorian. Use Asia/Kathmandu for date behavior.
 - Two-role personal tracker
 - Payment history
 - Premium UI with playful money personality
+- Two financial charts: repayment overview and cumulative journey
 - Supabase-backed data and auth
 
 ## Out of scope
@@ -78,10 +80,11 @@ Dates are Gregorian. Use Asia/Kathmandu for date behavior.
 - Notifications, chat, or native apps
 - Commercial accounting features
 - Invented interest, due dates, or EMI schedules
+- Unrelated analytics, expense, income, or investment charts
 
 ## Success criteria
 
-- The viewer can see paid, remaining, progress, and dated history
+- The viewer can see paid, remaining, progress, charts, and dated history
 - The admin can manage payments
 - The viewer cannot modify data
 - The site works well on a phone

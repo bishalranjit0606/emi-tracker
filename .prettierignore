@@ -1,5 +1,6 @@
 node_modules
 package-lock.json
 public/assets/fonts
+public/assets/vendor
 *.woff2
 .prettierignore

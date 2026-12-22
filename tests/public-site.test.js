@@ -26,3 +26,13 @@ test('premium design tokens and reduced motion exist', async () => {
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /tabular-nums/);
 });
+
+test('chart canvases and local Chart.js file are present', async () => {
+  const html = await readFile('public/index.html', 'utf8');
+  const chart = await readFile('public/assets/vendor/chart.umd.min.js', 'utf8');
+  assert.match(html, /id="donut-chart"/);
+  assert.match(html, /id="journey-chart"/);
+  assert.match(html, /Repaid/);
+  assert.match(chart, /Chart\.js v4\.6\.3/);
+  assert.doesNotMatch(html, /chart\.js@/);
+});

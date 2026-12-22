@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  cumulativeJourney,
   formatProgress,
+  ledgerSummary,
   progressPercent,
   remainingBalance,
   sumPayments,
@@ -24,4 +26,116 @@ test('preview totals are calculated from sample payments', () => {
 test('empty payments leave the full sample balance', () => {
   assert.equal(remainingBalance(48000, []), 48000);
   assert.equal(progressPercent(48000, []), 0);
+});
+
+test('cumulative journey uses running totals, not single payment amounts', () => {
+  const journey = cumulativeJourney([
+    { amount: 10000, date: '2025-01-03', remark: 'Sample A' },
+    { amount: 15000, date: '2025-02-03', remark: 'Sample B' },
+    { amount: 5000, date: '2025-03-03', remark: 'Sample C' },
+  ]);
+
+  assert.deepEqual(
+    journey.map((point) => point.cumulative),
+    [10000, 25000, 30000],
+  );
+});
+
+test('same-day payments are grouped before the cumulative total', () => {
+  const journey = cumulativeJourney([
+    { amount: 4000, date: '2025-04-02', remark: 'Sample morning' },
+    { amount: 2500, date: '2025-04-02', remark: 'Sample evening' },
+    { amount: 1500, date: '2025-04-10', remark: 'Sample later' },
+  ]);
+
+  assert.equal(journey.length, 2);
+  assert.equal(journey[0].amount, 6500);
+  assert.equal(journey[0].cumulative, 6500);
+  assert.equal(journey[1].cumulative, 8000);
+});
+
+test('out-of-order payments are sorted before cumulative totals', () => {
+  const journey = cumulativeJourney([
+    { amount: 5000, date: '2025-03-03', remark: 'Sample C' },
+    { amount: 10000, date: '2025-01-03', remark: 'Sample A' },
+    { amount: 15000, date: '2025-02-03', remark: 'Sample B' },
+  ]);
+
+  assert.deepEqual(
+    journey.map((point) => point.date),
+    ['2025-01-03', '2025-02-03', '2025-03-03'],
+  );
+  assert.deepEqual(
+    journey.map((point) => point.cumulative),
+    [10000, 25000, 30000],
+  );
+});
+
+test('edited and deleted payments recalculate the journey', () => {
+  const original = [
+    { amount: 10000, date: '2025-01-03', remark: 'Sample A' },
+    { amount: 15000, date: '2025-02-03', remark: 'Sample B' },
+    { amount: 5000, date: '2025-03-03', remark: 'Sample C' },
+  ];
+  const edited = original.map((payment, index) =>
+    index === 1 ? { ...payment, amount: 12000 } : payment,
+  );
+  const deleted = edited.filter((_, index) => index !== 2);
+
+  assert.deepEqual(
+    cumulativeJourney(edited).map((point) => point.cumulative),
+    [10000, 22000, 27000],
+  );
+  assert.deepEqual(
+    cumulativeJourney(deleted).map((point) => point.cumulative),
+    [10000, 22000],
+  );
+});
+
+test('decimal and large sample amounts stay finite', () => {
+  const summary = ledgerSummary(250000.5, [
+    { amount: 100000.25, date: '2025-05-01', remark: 'Sample large' },
+    { amount: 0.25, date: '2025-05-02', remark: 'Sample decimal' },
+  ]);
+
+  assert.equal(summary.paid, 100000.5);
+  assert.equal(summary.remaining, 150000);
+  assert.equal(Number.isFinite(summary.rawPercent), true);
+});
+
+test('full repayment and overpayment stay safe for charts', () => {
+  const complete = ledgerSummary(20000, [
+    { amount: 20000, date: '2025-06-01', remark: 'Sample close' },
+  ]);
+  const overpay = ledgerSummary(20000, [
+    { amount: 23000, date: '2025-06-01', remark: 'Sample extra' },
+  ]);
+
+  assert.equal(complete.visualPercent, 100);
+  assert.equal(complete.remaining, 0);
+  assert.equal(overpay.rawPercent, 115);
+  assert.equal(overpay.visualPercent, 100);
+  assert.equal(overpay.overpay, 3000);
+  assert.equal(overpay.visualPaid, 20000);
+  assert.equal(overpay.visualRemaining, 0);
+});
+
+test('missing payable and invalid payments do not produce NaN chart values', () => {
+  const missing = ledgerSummary(null, [
+    { amount: 1200, date: '2025-07-01', remark: 'Sample' },
+  ]);
+  const invalid = ledgerSummary(18000, [
+    { amount: Number.NaN, date: '2025-07-01', remark: 'Bad amount' },
+    { amount: 900, date: 'not-a-date', remark: 'Bad date' },
+    { amount: -50, date: '2025-07-02', remark: 'Negative' },
+    { amount: 900, date: '2025-07-03', remark: 'Valid sample' },
+  ]);
+
+  assert.equal(missing.payableConfigured, false);
+  assert.equal(missing.remaining, null);
+  assert.equal(missing.visualPercent, 0);
+  assert.equal(invalid.paid, 900);
+  assert.equal(invalid.visualPaid >= 0, true);
+  assert.equal(invalid.visualRemaining >= 0, true);
+  assert.equal(Number.isNaN(invalid.rawPercent), false);
 });
