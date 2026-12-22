@@ -17,3 +17,4 @@
 ### Changed
 
 - Recorded the first GitHub CI pass and the Pages-not-enabled deploy failure
+- Added persistent agent execution, UI review, and completion-report rules

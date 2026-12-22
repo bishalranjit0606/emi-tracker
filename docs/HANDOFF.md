@@ -2,14 +2,26 @@
 
 ## Latest session
 
-Phase 1 foundation is on `main`. CI passed after restoring `devDependencies`. Deploy failed because GitHub Pages is not enabled.
+Added mandatory agent execution discipline to `AGENTS.md` and Cursor rules. Phase 1 code is unchanged. Pages is still disabled.
 
 ## Files
 
-Foundation docs, rules, skills, placeholder, workflows, and the `package.json` fix.
+- `AGENTS.md`
+- `.cursor/rules/00-project-context.mdc`
+- `.cursor/rules/01-development-workflow.mdc`
+- `.cursor/rules/02-code-quality.mdc`
+- `.cursor/rules/03-ui-design.mdc`
+- `.cursor/rules/04-mobile-first.mdc`
+- `.cursor/rules/06-git-and-deployment.mdc`
+- `.cursor/rules/07-documentation.mdc`
+- `.cursor/rules/09-execution-discipline.mdc`
+- `.cursor/skills/frontend-design/SKILL.md`
+- `.cursor/skills/mobile-ui-review/SKILL.md`
+- `docs/DECISIONS.md`, `docs/STATUS.md`, `docs/HANDOFF.md`, `CHANGELOG.md`
 
 ## Context
 
+- Every future session must follow the new execution rules
 - Do not build the full app until Phase 2+
 - Do not change Supabase yet
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co`
@@ -19,10 +31,10 @@ Foundation docs, rules, skills, placeholder, workflows, and the `package.json` f
 
 ## Tests
 
-- Local `npm run ci` passed
-- Browser widths checked locally
-- Remote CI: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51000110950 success
-- Remote Deploy: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51000110988 failed at Pages setup
+- This session changed docs and rules only
+- Local `npm run ci` passed: HTML, CSS, JS, format, 3 tests, public paths, secret scan
+- No new UI browser check was needed
+- Remote CI and Deploy still need a check after push
 
 ## Outstanding
 
@@ -33,4 +45,4 @@ Foundation docs, rules, skills, placeholder, workflows, and the `package.json` f
 
 ## Next
 
-After Pages works, start Phase 2 UI in `public/`.
+After Pages works, start Phase 2 UI in `public/`. Follow `09-execution-discipline.mdc`.

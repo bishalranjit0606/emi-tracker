@@ -7,9 +7,10 @@ description: Browser-check EMI Tracker layouts on phone widths. Use after any pu
 
 1. Serve `public/` locally
 2. Open the page in the browser
-3. Check 320, 360, 375, 390, and 430px widths
-4. Also glance at tablet and desktop
-5. Look for overflow, clipped text, tiny tap targets, and hidden focus
-6. Confirm paid, remaining, and progress stay easy to see once those exist
+3. Check 320, 375, 390, 430, 768, and 1440px widths
+4. Capture screenshots when browser tools exist
+5. Look for overflow, clipped text, tiny tap targets, cramped layout, and hidden focus
+6. Review hierarchy, type, spacing, color, alignment, art placement, and personality
+7. Confirm paid, remaining, and progress stay easy to see once those exist
 
-If the browser cannot be used, say so. Do not claim a visual pass.
+If screenshots or browser inspection were not possible, say so. Do not claim a visual pass.

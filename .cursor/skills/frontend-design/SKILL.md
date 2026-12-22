@@ -14,6 +14,9 @@ Then:
 3. Use the project palette, Fraunces, and Nunito
 4. Write short friendly copy
 5. Use local assets listed in `docs/ASSETS.md`
-6. Check the result in the browser at phone widths
+6. Inspect the rendered page at 320, 375, 390, 430, 768, and 1440px
+7. Capture screenshots when browser tools exist
+8. Revise generic SaaS patterns, random art placement, or cramped mobile layout
 
 Do not build a generic finance dashboard.
+A UI is not done just because the files render.

@@ -12,7 +12,8 @@ Before work:
 1. Read `AGENTS.md`
 2. Read `docs/PROJECT.md`, `docs/STATUS.md`, and `docs/HANDOFF.md`
 3. Read other `docs/` files that match the task
-4. Inspect current code and Git status
+4. Follow `.cursor/rules/09-execution-discipline.mdc`
+5. Inspect current code and Git status
 
 Constraints:
 

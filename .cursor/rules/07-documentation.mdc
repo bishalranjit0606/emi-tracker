@@ -5,13 +5,16 @@ alwaysApply: true
 
 # Documentation
 
-Docs are part of the task.
+Docs are part of the task. The next agent must be able to continue without this chat.
 
-- `docs/STATUS.md` and `docs/HANDOFF.md` after meaningful work
-- `CHANGELOG.md` for real changes
-- `docs/DECISIONS.md` for new or superseding decisions
-- `docs/ROADMAP.md` when a checkbox is truly done
-- `docs/ASSETS.md` when assets change
+Before ending meaningful work:
+
+- Update `docs/STATUS.md` and `docs/HANDOFF.md`
+- Update `CHANGELOG.md` for real changes
+- Update `docs/DECISIONS.md` when decisions change
+- Update `docs/ROADMAP.md` when milestones change
+- Update architecture and design docs when they apply
+- Update `docs/ASSETS.md` when assets change
 
 Do not record secrets, keywords, or real payments.
 Use `.cursor/skills/project-context-maintenance/SKILL.md`.

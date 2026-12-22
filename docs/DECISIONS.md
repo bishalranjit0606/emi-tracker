@@ -34,3 +34,10 @@
 - Reason: The product is personal and should feel friendly.
 - Alternatives: Dark finance dashboard.
 - Consequences: Future UI work must follow `docs/DESIGN.md`.
+
+## 2026-12-22 — Persistent agent execution discipline
+
+- Decision: Require the execution, UI review, functional review, docs, git, and completion-report rules in every session.
+- Reason: Future agents must implement, verify, and record work without relying on chat history.
+- Alternatives: Keep the shorter Phase 1 workflow only.
+- Consequences: `AGENTS.md` and `.cursor/rules/09-execution-discipline.mdc` are mandatory reading. UI checks now include 1440px.

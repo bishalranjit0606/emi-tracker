@@ -7,21 +7,27 @@ alwaysApply: true
 
 Start:
 
-1. Follow the reading list in `AGENTS.md`
-2. Check Git status
-3. Use matching skills in `.cursor/skills/`
+1. Read `AGENTS.md`, `docs/PROJECT.md`, `docs/STATUS.md`, and `docs/HANDOFF.md`
+2. Read other matching docs, rules, and skills
+3. Inspect the repo, current features, and Git status
+4. Make a checklist, name affected files, and set acceptance criteria
+5. Then implement. Do not stop at a plan if coding was requested
+
+During work: stay in scope, keep working features, and fix issues you find.
 
 End of meaningful work:
 
 1. Review the change
 2. Run relevant checks, usually `npm run ci`
-3. Inspect the Git diff
-4. Update `docs/STATUS.md` and `docs/HANDOFF.md`
-5. Update `CHANGELOG.md`
-6. Update `docs/DECISIONS.md` if a decision changed
-7. Update `docs/ROADMAP.md` if a milestone finished
-8. Report real verification results
-9. Commit completed work with a conventional message
+3. Inspect the Git diff and scan for secrets
+4. Update `docs/STATUS.md`, `docs/HANDOFF.md`, and `CHANGELOG.md`
+5. Update `docs/DECISIONS.md` if a decision changed
+6. Update `docs/ROADMAP.md` if a milestone finished
+7. Update architecture or design docs when they changed
+8. Commit with a conventional message
+9. Push verified work on `main`
+10. Check GitHub Actions and Pages when access exists
+11. Report real results, including any limits
 
 Do not call work done if implementation or checks are missing.
-See `.cursor/skills/project-context-maintenance/SKILL.md`.
+See `.cursor/rules/09-execution-discipline.mdc` and `.cursor/skills/project-context-maintenance/SKILL.md`.

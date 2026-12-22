@@ -1,0 +1,51 @@
+---
+description: Mandatory execution discipline for every EMI Tracker session
+alwaysApply: true
+---
+
+# Execution discipline
+
+These rules apply to every development session.
+
+## Behavior
+
+- Do not assume unspecified requirements
+- Do not silently change the stack
+- Do not add dependencies without a reason
+- Do not replace working features without need
+- Do not drop requested features to make the task smaller
+- Do not leave TODO comments instead of required work
+- Do not add dead buttons or fake interactions
+- Do not use mock data in place of real functionality
+- Do not claim success without verification
+- Do not stop at a plan when implementation was requested
+- Do not keep asking about routine decisions already covered by project docs
+- Ask when a truly important decision is missing
+- Never invent test, deploy, or completion results
+
+## Before implementation
+
+1. Read `AGENTS.md`, `docs/PROJECT.md`, `docs/STATUS.md`, and `docs/HANDOFF.md`
+2. Inspect the real repository and Git status
+3. Understand existing functionality
+4. Identify matching rules and skills
+5. Make a task checklist
+6. Identify affected files and dependencies
+7. Set clear acceptance criteria
+8. Then implement
+
+## During implementation
+
+- Work in a logical order
+- Check each task against its requirements
+- Inspect rendered UI when browser tools exist
+- Fix found issues, do not only report them
+- Keep working features working
+- Stay inside the requested scope
+- Record significant architecture or design decisions
+
+## Done means
+
+A task is complete only when requirements are implemented, reviewed, tested, documented, and committed. Report any verification limits.
+
+End every meaningful task with: what changed, files, tests and real results, visual checks, commit hash, push status, deploy status, remaining issues, manual steps, and the next task.

@@ -14,4 +14,8 @@ alwaysApply: false
 - Validate input and render remarks safely
 - Keep NPR math accurate and dates consistent
 - Never swallow errors
+- Every control must do real work. No dead buttons or fake flows
+- Do not use mock data instead of real functionality
+- Test failure cases, not only happy paths
+- When those features exist, verify buttons, forms, validation, navigation, login, logout, session, roles, payment math, errors, loading, empty states, and mobile use
 - Run `npm run ci` after code changes

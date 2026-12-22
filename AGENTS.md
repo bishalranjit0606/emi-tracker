@@ -23,6 +23,22 @@ Personal installment tracker for two friends. One person records repayments. The
 
 Then check Git status and continue from the real repo state.
 
+## Execution discipline
+
+Follow `.cursor/rules/09-execution-discipline.mdc` in every session.
+
+- Do not assume unspecified requirements or silently change the stack
+- Do not add dependencies without a reason
+- Do not drop requested features, leave TODO stand-ins, or ship dead controls
+- Do not use mock data instead of real functionality
+- Do not stop at a plan when implementation was requested
+- Ask only when a truly important decision is missing
+- Never invent test, deploy, or completion results
+
+Before coding: read context, inspect the repo, list tasks, name affected files, and set acceptance criteria.
+
+During coding: stay in scope, keep working features, inspect the real UI when possible, and fix issues you find.
+
 ## Constraints
 
 - Work in this repo root. Do not create a nested app.
@@ -40,7 +56,10 @@ After meaningful work, update status, handoff, changelog, and other docs that ch
 
 ## Done means
 
-- The requested work is implemented
+- The requested work is implemented, reviewed, tested, documented, and committed
 - Relevant checks actually ran
 - Docs match the real state
 - No secret files were added
+- Any verification limits are reported plainly
+
+End with: what changed, files, tests and real results, visual checks, commit hash, push status, deploy status, remaining issues, manual steps, and the next task.

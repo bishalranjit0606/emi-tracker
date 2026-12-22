@@ -14,4 +14,12 @@ Follow `docs/DESIGN.md`.
 - Keep humor kind
 - No fake payment records
 
+A UI is not done just because HTML and CSS render.
+
+Inspect the real page. Review hierarchy, type, spacing, color, alignment, illustration quality, meme or GIF placement, mobile use, accessibility, load speed, and personality.
+
+If it looks like a generic SaaS template, revise it.
+If art looks randomly placed, fix the composition.
+If mobile feels cramped, redesign the layout. Do not only shrink it.
+
 Use `.cursor/skills/frontend-design/SKILL.md` and `.cursor/skills/anti-ai-slop/SKILL.md` for UI work.

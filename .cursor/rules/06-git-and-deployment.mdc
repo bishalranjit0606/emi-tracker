@@ -5,10 +5,20 @@ alwaysApply: true
 
 # Git and deployment
 
+After implementation:
+
+1. Inspect the Git diff
+2. Run all relevant checks
+3. Fix failing checks
+4. Review for exposed secrets
+5. Update project docs
+6. Create a meaningful commit
+7. Push verified changes on `main`
+8. Check GitHub Actions and Pages when access exists
+
 - Use conventional commits
-- Never force-push or rewrite history
+- Never force-push, rewrite history, or overwrite unrelated user work
 - Do not commit unfinished or failing work
-- Push verified work on `main` when the task asks for it
 - Pages deploys only `public/`
 - Use relative asset paths
 - Never deploy failed validation or pull request code
