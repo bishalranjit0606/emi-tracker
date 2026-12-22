@@ -6,6 +6,7 @@ test('design preview is labeled and uses sample data language', async () => {
   const html = await readFile('public/index.html', 'utf8');
   assert.match(html, /design preview/i);
   assert.match(html, /sample data/i);
+  assert.match(html, /access keyword/i);
   assert.match(html, /lang="en"/);
   assert.match(html, /viewport/);
   assert.doesNotMatch(html, /[\u{1F300}-\u{1FAFF}]/u);
@@ -48,6 +49,7 @@ test('proof review, acceptance, and persistent session markup exist', async () =
   assert.match(html, /Awaiting acceptance/);
   assert.match(auth, /persistSession:\s*true/);
   assert.match(auth, /autoRefreshToken:\s*true/);
+  assert.match(auth, /viewerEmail/);
 });
 
 test('chart canvases and local Chart.js file are present', async () => {

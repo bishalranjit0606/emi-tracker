@@ -59,8 +59,14 @@ export async function restoreSession(supabase) {
   return userData.user;
 }
 
+function isRateLimit(error) {
+  const status = error?.status ?? error?.cause?.status;
+  const message = String(error?.message ?? error?.cause?.message ?? '');
+  return status === 429 || /rate limit|too many/i.test(message);
+}
+
 export async function loginWithKeyword(supabase, keyword) {
-  const emails = [supabaseConfig.adminEmail, supabaseConfig.friendEmail];
+  const emails = [supabaseConfig.adminEmail, supabaseConfig.viewerEmail];
   let lastError = null;
 
   for (const email of emails) {
@@ -70,6 +76,11 @@ export async function loginWithKeyword(supabase, keyword) {
     });
     if (!error && data.session) {
       return data.user;
+    }
+    if (isRateLimit(error)) {
+      const failure = new Error('Too many attempts. Wait a moment and try again.');
+      failure.cause = error;
+      throw failure;
     }
     lastError = error;
   }
@@ -89,7 +100,7 @@ export async function resolveRole(supabase, userId) {
   if (error) {
     throw error;
   }
-  if (data?.role !== 'admin' && data?.role !== 'friend') {
+  if (data?.role !== 'admin' && data?.role !== 'viewer') {
     throw new Error('This account is not allowed to use EMI Tracker.');
   }
   return data.role;

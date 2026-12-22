@@ -84,6 +84,7 @@
 - Reason: The live database has not been migrated, and the public site must not depend on unapplied schema.
 - Alternatives: Connect the live project in this session.
 - Consequences: The public site stays a labeled design preview. Live auth, storage, and acceptance are not operational yet.
+- Status: Superseded on 2026-12-22 by local client config below. Remote schema is still unapplied.
 
 ## 2026-12-22 — Local-only development until explicit release
 
@@ -98,3 +99,17 @@
 - Reason: The darker value is safer for contrast on porcelain and white.
 - Alternatives: Keep `#65736B`.
 - Consequences: Tokens in CSS and `docs/DESIGN.md` use the refined value.
+
+## 2026-12-22 — Viewer role and retained proof objects
+
+- Decision: Store the recipient role as `viewer`. Keep old proof objects instead of deleting them from the app.
+- Reason: The implementation spec uses `viewer`. Deleting storage objects can race with acceptance and destroy evidence.
+- Alternatives: Keep the `friend` role name, or delete unused pending proofs immediately.
+- Consequences: UI still says friend. Database role is `viewer`. Unused uploads stay in the private bucket until a later safe cleanup exists.
+
+## 2026-12-22 — Local client config without remote migration
+
+- Decision: Put the publishable key and internal Auth emails in client config, and keep remote SQL unapplied until explicit production approval.
+- Reason: The local app can be prepared without changing the live database.
+- Alternatives: Leave config empty until the remote schema exists.
+- Consequences: Local sign-in can reach Supabase Auth. Live ledger reads still fail until tables, users, and roles exist. Do not deploy this frontend until the remote setup is verified.

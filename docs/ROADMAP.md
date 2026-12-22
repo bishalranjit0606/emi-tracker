@@ -29,18 +29,18 @@
 ## Phase 3: Supabase database and authentication
 
 - [x] Write tables, grants, RLS, acceptance RPC, immutability triggers, and storage policies
+- [x] Map keyword login to Auth in the local client
 - [ ] Apply the migration to the live project
 - [ ] Set up the two Auth users without public registration
-- [ ] Map keyword login to Auth
 - [ ] Keep unauthorized writes blocked in the database
 - [ ] Create the private `payment-proofs` bucket on the live project
 
 ## Phase 4: Integration
 
 - [x] Add client modules for session restore, payments, proof upload, and acceptance
-- [ ] Put the publishable key and two Auth emails in client config
-- [ ] Connect the live UI to Supabase
-- [ ] Show real NPR amounts and Kathmandu dates
+- [x] Put the publishable key and two Auth emails in client config
+- [x] Connect the local UI modules to Supabase
+- [ ] Show real NPR amounts and Kathmandu dates from live records
 - [ ] Recalculate both charts after authenticated payment changes
 - [ ] Handle loading, empty, error, and success states on live data
 

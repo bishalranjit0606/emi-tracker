@@ -113,8 +113,34 @@ export function validPayments(payments) {
   return payments.filter(isValidPayment);
 }
 
+export function parseNprInput(value) {
+  const text = String(value ?? '')
+    .trim()
+    .replace(/,/g, '');
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) {
+    return null;
+  }
+  const paisa = toPaisa(text);
+  if (!Number.isFinite(paisa) || paisa <= 0) {
+    return null;
+  }
+  return fromPaisa(paisa);
+}
+
+export function toPaisa(amount) {
+  return Math.round(Number(amount) * 100);
+}
+
+export function fromPaisa(paisa) {
+  return paisa / 100;
+}
+
 export function sumPayments(payments) {
-  return validPayments(payments).reduce((total, payment) => total + payment.amount, 0);
+  const paisa = validPayments(payments).reduce(
+    (total, payment) => total + toPaisa(payment.amount),
+    0,
+  );
+  return fromPaisa(paisa);
 }
 
 export function isPayableConfigured(totalPayable) {
@@ -125,7 +151,7 @@ export function remainingBalance(totalPayable, payments) {
   if (!isPayableConfigured(totalPayable)) {
     return null;
   }
-  return totalPayable - sumPayments(payments);
+  return fromPaisa(toPaisa(totalPayable) - toPaisa(sumPayments(payments)));
 }
 
 export function progressPercent(totalPayable, payments) {
@@ -154,8 +180,12 @@ export function ledgerSummary(totalPayable, payments) {
   const acceptedPaid = sumPayments(acceptedPayments);
   const pendingAmount = sumPayments(pendingPayments);
   const payableConfigured = isPayableConfigured(totalPayable);
-  const remaining = payableConfigured ? totalPayable - paid : null;
-  const confirmedRemaining = payableConfigured ? totalPayable - acceptedPaid : null;
+  const remaining = payableConfigured
+    ? fromPaisa(toPaisa(totalPayable) - toPaisa(paid))
+    : null;
+  const confirmedRemaining = payableConfigured
+    ? fromPaisa(toPaisa(totalPayable) - toPaisa(acceptedPaid))
+    : null;
   const rawPercent = payableConfigured ? (paid / totalPayable) * 100 : 0;
   const acceptedPercent = payableConfigured ? (acceptedPaid / totalPayable) * 100 : 0;
   const safePercent = Number.isFinite(rawPercent)
@@ -165,7 +195,10 @@ export function ledgerSummary(totalPayable, payments) {
     ? Math.round(acceptedPercent * 100) / 100
     : 0;
   const visualPercent = Math.min(Math.max(safePercent, 0), 100);
-  const overpay = payableConfigured && paid > totalPayable ? paid - totalPayable : 0;
+  const overpay =
+    payableConfigured && toPaisa(paid) > toPaisa(totalPayable)
+      ? fromPaisa(toPaisa(paid) - toPaisa(totalPayable))
+      : 0;
   const visualAccepted = payableConfigured
     ? Math.min(Math.max(acceptedPaid, 0), totalPayable)
     : 0;
@@ -206,10 +239,10 @@ export function cumulativeJourney(payments) {
 
   for (const payment of validPayments(payments)) {
     const current = grouped.get(payment.date) ?? 0;
-    grouped.set(payment.date, current + payment.amount);
+    grouped.set(payment.date, current + toPaisa(payment.amount));
     if (paymentStatus(payment) === 'accepted') {
       const acceptedCurrent = acceptedGrouped.get(payment.date) ?? 0;
-      acceptedGrouped.set(payment.date, acceptedCurrent + payment.amount);
+      acceptedGrouped.set(payment.date, acceptedCurrent + toPaisa(payment.amount));
     }
   }
 
@@ -224,10 +257,10 @@ export function cumulativeJourney(payments) {
     acceptedRunning += acceptedAmount;
     return {
       date,
-      amount,
-      acceptedAmount,
-      cumulative: running,
-      acceptedCumulative: acceptedRunning,
+      amount: fromPaisa(amount),
+      acceptedAmount: fromPaisa(acceptedAmount),
+      cumulative: fromPaisa(running),
+      acceptedCumulative: fromPaisa(acceptedRunning),
     };
   });
 }

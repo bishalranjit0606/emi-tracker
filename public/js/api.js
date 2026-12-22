@@ -85,100 +85,73 @@ async function uploadProof(supabase, paymentId, file, mimeType, bytes) {
   };
 }
 
-async function removeProof(supabase, path) {
-  if (!path) {
-    return;
-  }
-  await supabase.storage.from('payment-proofs').remove([path]);
-}
-
 export async function createPayment(
   supabase,
   { amount, date, remark, file, mimeType, bytes },
 ) {
   const paymentId = crypto.randomUUID();
-  let uploaded;
+  const uploaded = await uploadProof(supabase, paymentId, file, mimeType, bytes);
+  const { data, error } = await supabase
+    .from('payments')
+    .insert({
+      id: paymentId,
+      amount,
+      payment_date: date,
+      remarks: remark || null,
+      proof_path: uploaded.path,
+      proof_mime_type: uploaded.mimeType,
+      proof_size: uploaded.size,
+      proof_sha256: uploaded.sha256,
+    })
+    .select(
+      'id, amount, payment_date, remarks, status, created_at, created_by, updated_at, proof_path, proof_mime_type, proof_size, proof_sha256, accepted_at, accepted_by, revision',
+    )
+    .maybeSingle();
 
-  try {
-    uploaded = await uploadProof(supabase, paymentId, file, mimeType, bytes);
-    const { data, error } = await supabase
-      .from('payments')
-      .insert({
-        id: paymentId,
-        amount,
-        payment_date: date,
-        remarks: remark || null,
-        proof_path: uploaded.path,
-        proof_mime_type: uploaded.mimeType,
-        proof_size: uploaded.size,
-        proof_sha256: uploaded.sha256,
-      })
-      .select(
-        'id, amount, payment_date, remarks, status, created_at, created_by, updated_at, proof_path, proof_mime_type, proof_size, proof_sha256, accepted_at, accepted_by, revision',
-      )
-      .maybeSingle();
-
-    if (error || !data) {
-      throw error ?? new Error('Payment could not be saved.');
-    }
-    return mapPayment(data);
-  } catch (error) {
-    if (uploaded?.path) {
-      await removeProof(supabase, uploaded.path);
-    }
-    throw error;
+  if (error || !data) {
+    throw error ?? new Error('Payment could not be saved.');
   }
+  return mapPayment(data);
 }
+
+// If upload succeeds and the payment insert fails, the unused object is kept.
+// Deleting it could race with a later accepted proof.
 
 export async function updatePendingPayment(
   supabase,
   payment,
   { amount, date, remark, file, mimeType, bytes },
 ) {
-  let uploaded;
-  const previousPath = payment.proofPath;
+  const patch = {
+    amount,
+    payment_date: date,
+    remarks: remark || null,
+  };
 
-  try {
-    const patch = {
-      amount,
-      payment_date: date,
-      remarks: remark || null,
-    };
-
-    if (file) {
-      uploaded = await uploadProof(supabase, payment.id, file, mimeType, bytes);
-      patch.proof_path = uploaded.path;
-      patch.proof_mime_type = uploaded.mimeType;
-      patch.proof_size = uploaded.size;
-      patch.proof_sha256 = uploaded.sha256;
-    }
-
-    const { data, error } = await supabase
-      .from('payments')
-      .update(patch)
-      .eq('id', payment.id)
-      .eq('status', 'pending')
-      .eq('revision', payment.revision)
-      .select(
-        'id, amount, payment_date, remarks, status, created_at, created_by, updated_at, proof_path, proof_mime_type, proof_size, proof_sha256, accepted_at, accepted_by, revision',
-      )
-      .maybeSingle();
-
-    if (error || !data) {
-      throw error ?? new Error('This payment changed. Refresh and try again.');
-    }
-
-    if (uploaded && previousPath && previousPath !== uploaded.path) {
-      await removeProof(supabase, previousPath);
-    }
-
-    return mapPayment(data);
-  } catch (error) {
-    if (uploaded?.path) {
-      await removeProof(supabase, uploaded.path);
-    }
-    throw error;
+  if (file) {
+    const uploaded = await uploadProof(supabase, payment.id, file, mimeType, bytes);
+    patch.proof_path = uploaded.path;
+    patch.proof_mime_type = uploaded.mimeType;
+    patch.proof_size = uploaded.size;
+    patch.proof_sha256 = uploaded.sha256;
   }
+
+  const { data, error } = await supabase
+    .from('payments')
+    .update(patch)
+    .eq('id', payment.id)
+    .eq('status', 'pending')
+    .eq('revision', payment.revision)
+    .select(
+      'id, amount, payment_date, remarks, status, created_at, created_by, updated_at, proof_path, proof_mime_type, proof_size, proof_sha256, accepted_at, accepted_by, revision',
+    )
+    .maybeSingle();
+
+  if (error || !data) {
+    throw error ?? new Error('This payment changed. Refresh and try again.');
+  }
+
+  return mapPayment(data);
 }
 
 export async function deletePendingPayment(supabase, payment) {
@@ -191,7 +164,6 @@ export async function deletePendingPayment(supabase, payment) {
   if (error) {
     throw error;
   }
-  await removeProof(supabase, payment.proofPath);
 }
 
 export async function acceptPayment(supabase, payment) {

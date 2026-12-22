@@ -122,7 +122,8 @@ export function cloneLedger(ledger) {
 }
 
 export function previewRoleFromSearch(search) {
-  return new URLSearchParams(search).get('role') === 'friend' ? 'friend' : 'admin';
+  const role = new URLSearchParams(search).get('role');
+  return role === 'friend' || role === 'viewer' ? 'viewer' : 'admin';
 }
 
 export function previewLedgerFromSearch(search) {

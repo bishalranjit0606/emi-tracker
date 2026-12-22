@@ -13,7 +13,8 @@ This file separates planned design from what exists today.
 - Auth, proof, and payment client modules exist
 - SQL for roles, payments, acceptance, immutability, and private proof storage is in `supabase/migrations/`
 - CI checks HTML, CSS, JS, formatting, tests, public paths, and secrets
-- Live Supabase is not connected yet. `public/js/config.js` has an empty publishable key and empty Auth emails, so the local site stays in preview mode
+- Client config now includes the project URL, publishable key, and the two internal Auth emails
+- Live schema, Auth users, and remote policies are still unverified. The labeled design preview remains available locally
 - Current development is local only. New commits stay on this machine until an explicit release
 
 ## Frontend
@@ -41,9 +42,9 @@ This file separates planned design from what exists today.
 
 ## Data
 
-- `profiles`: user id and role `admin` or `friend`
-- `settings`: one row for total payable and a lock flag
-- `payments`: amount, payment date, optional remarks, pending or accepted status, proof metadata, acceptance fields, and revision
+- `profiles`: user id and role `admin` or `viewer`
+- `settings`: one arrangement id, total payable, timestamps, and a lock flag
+- `payments`: arrangement id, amount, payment date, optional remarks, pending or accepted status, proof metadata, acceptance fields, and revision
 - Existing records without acceptance information stay pending
 - Amounts use `numeric(12, 2)`
 - Timestamps use `timestamptz`
@@ -56,7 +57,7 @@ This file separates planned design from what exists today.
 - Role comes from `profiles`, not from the browser
 - RLS, grants, triggers, and storage policies enforce permissions
 - The UI can hide controls, but the database must still block unauthorized writes
-- Acceptance uses `accept_payment(payment_id, revision)` and is limited to the friend
+- Acceptance uses `accept_payment(payment_id, revision)` and is limited to the viewer
 - After the first accepted payment, total payable is locked
 
 ## Proof storage
@@ -78,7 +79,7 @@ This file separates planned design from what exists today.
 6. Friend acceptance goes through the acceptance RPC
 7. UI shows NPR amounts, Kathmandu dates, proof, and the two repayment charts
 
-Until config and migrations are in place, the local site uses the labeled design preview. The last audit found the live URL serving the repo README.
+The labeled design preview stays available locally. Live data needs applied SQL and the two Auth users. The last audit found the live URL serving the repo README.
 
 ## Hosting
 

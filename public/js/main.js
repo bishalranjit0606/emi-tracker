@@ -33,6 +33,7 @@ import {
   formatNpr,
   formatProgress,
   ledgerSummary,
+  parseNprInput,
   paymentStatus,
 } from './money.js';
 import { previewLedgerFromSearch, previewRoleFromSearch } from './preview-data.js';
@@ -238,7 +239,7 @@ function renderHistory(payments) {
     view.addEventListener('click', () => openProofViewer(() => proofUrlFor(payment)));
     actions.append(view);
 
-    if (!accepted && currentRole === 'friend') {
+    if (!accepted && currentRole === 'viewer') {
       const review = document.createElement('button');
       review.type = 'button';
       review.className = 'btn btn-primary';
@@ -291,7 +292,7 @@ function syncRoleUi() {
     .setAttribute('aria-pressed', currentRole === 'admin' ? 'true' : 'false');
   document
     .querySelector('#preview-friend')
-    .setAttribute('aria-pressed', currentRole === 'friend' ? 'true' : 'false');
+    .setAttribute('aria-pressed', currentRole === 'viewer' ? 'true' : 'false');
 
   const payableInput = document.querySelector('#total-payable');
   const locked = Boolean(activeLedger.payableLocked);
@@ -428,8 +429,24 @@ async function openApp({ mode, role }) {
   await refreshLedger();
 }
 
-function showLogin() {
+function clearPrivateState() {
   destroyCharts();
+  clearSelectedProof();
+  activeLedger = {
+    label: '',
+    totalPayable: null,
+    payableLocked: false,
+    payments: [],
+  };
+  reviewPaymentId = null;
+  reviewProofReady = false;
+  document.querySelector('#history-list').replaceChildren();
+  document.querySelector('#journey-summary').replaceChildren();
+  document.querySelector('#proof-viewer-image').removeAttribute('src');
+}
+
+function showLogin() {
+  clearPrivateState();
   show(bootView, false);
   show(appView, false);
   show(loginView, true);
@@ -437,6 +454,20 @@ function showLogin() {
   setKeywordVisible(false);
   setLoginBusy(false);
   setLoginError('');
+}
+
+function loginFailureMessage(error) {
+  const message = String(error?.message ?? '');
+  if (/too many/i.test(message)) {
+    return message;
+  }
+  if (/not allowed/i.test(message)) {
+    return 'This account is not allowed to use EMI Tracker.';
+  }
+  if (/failed to load|network|fetch|could not/i.test(message)) {
+    return 'Could not reach the sign-in service. Try again.';
+  }
+  return 'Incorrect keyword.';
 }
 
 async function openReview(paymentId) {
@@ -545,8 +576,9 @@ loginForm.addEventListener('submit', async (event) => {
     const role = await resolveRole(supabase, user.id);
     keywordInput.value = '';
     await openApp({ mode: 'live', role });
-  } catch {
-    setLoginError('Incorrect keyword.', true);
+  } catch (error) {
+    await logout(supabase);
+    setLoginError(loginFailureMessage(error), true);
   } finally {
     setLoginBusy(false);
   }
@@ -574,7 +606,7 @@ document.querySelector('#preview-admin').addEventListener('click', async () => {
 });
 
 document.querySelector('#preview-friend').addEventListener('click', async () => {
-  currentRole = 'friend';
+  currentRole = 'viewer';
   await renderLedger(activeLedger);
 });
 
@@ -583,6 +615,7 @@ logoutButton.addEventListener('click', async () => {
     await logout(supabase);
   }
   sessionMode = 'preview';
+  currentRole = 'admin';
   showLogin();
   keywordInput.focus();
 });
@@ -622,8 +655,8 @@ proofDrop.addEventListener('drop', (event) => {
 payableForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const payableError = document.querySelector('#payable-error');
-  const amount = Number(document.querySelector('#total-payable').value);
-  if (!Number.isFinite(amount) || amount <= 0) {
+  const amount = parseNprInput(document.querySelector('#total-payable').value);
+  if (amount == null) {
     payableError.textContent = 'Enter a total payable amount greater than zero.';
     payableError.hidden = false;
     return;
@@ -655,13 +688,13 @@ paymentForm.addEventListener('submit', async (event) => {
     return;
   }
   formSuccess.hidden = true;
-  const amount = Number(document.querySelector('#pay-amount').value);
+  const amount = parseNprInput(document.querySelector('#pay-amount').value);
   const date = document.querySelector('#pay-date').value;
   const remark = document.querySelector('#pay-remark').value.trim();
   const editId = document.querySelector('#edit-payment-id').value;
   const existing = editId ? findPayment(editId) : null;
 
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (amount == null) {
     formError.textContent = 'Enter an amount greater than zero.';
     formError.hidden = false;
     return;
@@ -671,7 +704,7 @@ paymentForm.addEventListener('submit', async (event) => {
     formError.hidden = false;
     return;
   }
-  if (!selectedProof && !existing?.proofUrl && !existing?.proofPath) {
+  if (!existing && !selectedProof) {
     formError.textContent = 'Add a payment screenshot.';
     formError.hidden = false;
     return;
@@ -812,6 +845,7 @@ async function start() {
     await openApp({ mode: 'live', role });
   } catch (error) {
     console.error(error);
+    await logout(supabase);
     showLogin();
     setLoginError('The saved session could not be restored. Sign in again.');
   }

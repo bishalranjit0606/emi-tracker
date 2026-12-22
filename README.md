@@ -2,11 +2,11 @@
 
 Personal installment tracker for two friends. The admin records repayments and attaches proof. The friend reviews proof and accepts payments.
 
-This repo is not live on Supabase yet. Local work stays on this machine until an explicit release. The last audit found the public URL serving the repo README, not the app.
+Local work stays on this machine until an explicit release. Remote Supabase setup is not applied yet. The last audit found the public URL serving the repo README, not the app.
 
 ## Features
 
-Planned:
+Prepared locally:
 
 - Keyword login for two users
 - Persistent signed-in sessions
@@ -14,7 +14,7 @@ Planned:
 - Friend review and permanent acceptance
 - NPR amounts and Asia/Kathmandu dates
 
-The local site is a design preview. Auth, live data, and proof storage are not connected yet. The preview includes recorded, accepted, and pending sample amounts, proof review, and the two repayment charts.
+The labeled design preview is still available. Live ledger use needs the remote SQL, two Auth users, and role rows. See [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
 
 ## Stack
 
@@ -30,7 +30,7 @@ The local site is a design preview. Auth, live data, and proof storage are not c
 - `.cursor/` rules and skills
 - `.github/workflows/` CI and deploy
 - `tests/` and `scripts/` checks
-- `supabase/` later migrations
+- `supabase/` setup SQL and migrations
 
 ## Local development
 
@@ -49,13 +49,17 @@ npm run ci
 
 ## Supabase
 
-The project already exists. Apply `supabase/migrations/20261222_001_payments_acceptance.sql` only after confirming the target project. Then add the publishable key and the two Auth emails to `public/js/config.js`. Use the publishable key only. Never commit secret keys or login keywords.
+Use `https://ycuvnvchtbvqwgbkylch.supabase.co`. Follow [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md). Use the publishable key only. Never commit secret keys or login keywords.
+
+Do not apply production SQL without explicit approval.
 
 ## Deploy
 
 Development is local only. Do not push or deploy after ordinary tasks.
 
 The existing remote site, workflows, Pages settings, and custom domain stay in place. A later explicit release can push verified commits. After that, the deploy workflow uploads `public/` to GitHub Pages.
+
+Do not deploy a frontend that depends on unapplied migrations.
 
 Pages must use GitHub Actions as the source.
 
@@ -67,6 +71,7 @@ See `docs/RELEASE_CHECKLIST.md`.
 
 - [Project](docs/PROJECT.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Supabase setup](docs/SUPABASE_SETUP.md)
 - [Design](docs/DESIGN.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Status](docs/STATUS.md)
@@ -76,4 +81,4 @@ See `docs/RELEASE_CHECKLIST.md`.
 
 DEVELOPMENT — LOCAL ONLY — DEPLOYMENT NOT AUTHORIZED
 
-Live Supabase is not connected yet. See [docs/STATUS.md](docs/STATUS.md).
+Remote Supabase is not verified yet. See [docs/STATUS.md](docs/STATUS.md).

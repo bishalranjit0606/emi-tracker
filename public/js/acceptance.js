@@ -3,7 +3,7 @@ export function normalizeStatus(payment) {
 }
 
 export function reviewAcceptance({ role, payment, revision, proofReady }) {
-  if (role !== 'friend') {
+  if (role !== 'viewer') {
     return { ok: false, error: 'Only the friend can accept a payment.' };
   }
   if (!payment) {

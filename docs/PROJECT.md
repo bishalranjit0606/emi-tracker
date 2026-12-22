@@ -24,7 +24,7 @@ Only two people use this site.
 - Cannot accept payments
 - Cannot change or delete accepted payments or their proof
 
-### Friend
+### Friend (viewer)
 
 - Log in with a single access keyword
 - Remain signed in across browser sessions

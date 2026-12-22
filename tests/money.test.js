@@ -4,6 +4,7 @@ import {
   cumulativeJourney,
   formatProgress,
   ledgerSummary,
+  parseNprInput,
   progressPercent,
   remainingBalance,
   sumPayments,
@@ -90,6 +91,19 @@ test('edited and deleted payments recalculate the journey', () => {
     cumulativeJourney(deleted).map((point) => point.cumulative),
     [10000, 22000],
   );
+});
+
+test('paisa math avoids floating point drift', () => {
+  assert.equal(
+    sumPayments([
+      { amount: 0.1, date: '2025-05-01', remark: 'Sample tenth' },
+      { amount: 0.2, date: '2025-05-02', remark: 'Sample fifth' },
+    ]),
+    0.3,
+  );
+  assert.equal(parseNprInput('12.50'), 12.5);
+  assert.equal(parseNprInput('12.555'), null);
+  assert.equal(parseNprInput('-1'), null);
 });
 
 test('decimal and large sample amounts stay finite', () => {

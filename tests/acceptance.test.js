@@ -14,9 +14,9 @@ const pending = {
   proofUrl: './assets/images/sample-proof.svg',
 };
 
-test('friend can accept a pending payment after proof loads', () => {
+test('viewer can accept a pending payment after proof loads', () => {
   const result = reviewAcceptance({
-    role: 'friend',
+    role: 'viewer',
     payment: pending,
     revision: 2,
     proofReady: true,
@@ -37,7 +37,7 @@ test('admin cannot accept a payment', () => {
 
 test('stale revision cannot be accepted', () => {
   const result = reviewAcceptance({
-    role: 'friend',
+    role: 'viewer',
     payment: pending,
     revision: 1,
     proofReady: true,
@@ -48,7 +48,7 @@ test('stale revision cannot be accepted', () => {
 
 test('acceptance is blocked when proof did not load', () => {
   const result = reviewAcceptance({
-    role: 'friend',
+    role: 'viewer',
     payment: pending,
     revision: 2,
     proofReady: false,
@@ -59,7 +59,7 @@ test('acceptance is blocked when proof did not load', () => {
 test('duplicate acceptance keeps the original record', () => {
   const accepted = applyPreviewAcceptance(pending, '2025-08-02T10:00:00+05:45');
   const result = reviewAcceptance({
-    role: 'friend',
+    role: 'viewer',
     payment: accepted,
     revision: 2,
     proofReady: true,

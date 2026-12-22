@@ -36,3 +36,6 @@
 - Added a readiness audit and corrected status docs to match the repo, local preview, and live README URL
 - Switched development to local-only work until explicit release approval
 - Added release-control rules, a release checklist, and removed automatic push and deploy instructions
+- Prepared local Supabase client config, viewer roles, setup SQL, and paisa money math
+- Added `docs/SUPABASE_SETUP.md` for the remaining manual project steps
+- Kept unused proof objects instead of deleting them from the app
