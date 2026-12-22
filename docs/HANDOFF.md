@@ -21,8 +21,8 @@ The live URL still serves the GitHub Jekyll README, so the new favicon is not li
 - Header logo height 32px. Login logo height 44px
 - Favicon paths are relative and cache-busted with `?v=20261222`
 - Design previews still use labeled synthetic data
-- Latest local commit: `e3011e916c0da8f139d44d3336c689a3c4bd039a`
-- Local commits ahead of remote: 6
+- Latest local commit: `2366cea25d3f222d4e3ee5e6418f2e6cc87d97e0`
+- Local commits ahead of remote: 7
 - Latest known remote commit: `14f9526b508233b70976fb907b13bf56e641794e`
 - Do not push or deploy unless the owner explicitly authorizes a release
 - Do not replace the custom logo with a stock icon
