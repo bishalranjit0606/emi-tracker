@@ -2,11 +2,13 @@
 
 ## Latest session
 
-Phase 1 foundation was added to the empty `emi-tracker` repo.
+Phase 1 foundation was committed and pushed. The first GitHub CI run failed because lint packages were missing from `package.json`. That file is now fixed locally.
 
 ## Files
 
-Docs, rules, skills, placeholder site, local checks, and GitHub workflows.
+- Foundation docs, rules, skills, placeholder, workflows
+- `package.json` restored `devDependencies`
+- `CHANGELOG.md`, `docs/STATUS.md`, this file
 
 ## Context
 
@@ -15,21 +17,24 @@ Docs, rules, skills, placeholder site, local checks, and GitHub workflows.
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co`
 - Public site is only `public/`
 - GitHub CLI is logged out
+- Custom domain candidate: `https://bishalranjitkar.com.np/emi-tracker/`
 
 ## Tests
 
-- `npm run ci` passed locally
-- Browser widths checked: 320, 360, 375, 390, 430, 768, 1280
-- Live Pages URL not verified yet
+- Local `npm run ci` passed after the dependency fix
+- Browser widths checked locally
+- First remote CI failed with `html-validate: command not found`
+- Live Pages URL not verified
 
 ## Outstanding
 
-- Push if credentials work
+- Push the dependency fix
+- Confirm remote CI
 - Enable Pages with GitHub Actions
-- Verify Actions and the live URL
+- Verify the live URL
 
 ## Next
 
 1. Read `AGENTS.md`, `docs/STATUS.md`, and this file
-2. If Phase 1 remote checks are done, start Phase 2 UI in `public/`
-3. Keep the placeholder honest until the real UI exists
+2. Finish remaining Phase 1 remote checks
+3. Then start Phase 2 UI in `public/`

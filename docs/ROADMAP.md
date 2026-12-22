@@ -10,7 +10,8 @@
 - [x] Add lint, format, test, and secret checks
 - [x] Add CI and Pages workflows
 - [x] Run local validation and placeholder browser checks
-- [ ] Push foundation and verify GitHub Actions
+- [x] Push foundation to `origin/main`
+- [ ] Verify GitHub Actions after the dependency fix
 - [ ] Enable GitHub Pages with Actions if still needed
 - [ ] Verify the live Pages URL
 

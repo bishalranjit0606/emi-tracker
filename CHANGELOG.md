@@ -9,3 +9,7 @@
 - Local lint, format, test, path, and secret-scan checks
 - GitHub Actions workflows for CI and Pages deployment
 - Original placeholder SVG art and self-hosted OFL fonts
+
+### Fixed
+
+- Restored missing lint and format packages in `package.json` so CI can install them
