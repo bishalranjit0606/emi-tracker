@@ -2,13 +2,11 @@
 
 ## Latest session
 
-Phase 1 foundation was committed and pushed. The first GitHub CI run failed because lint packages were missing from `package.json`. That file is now fixed locally.
+Phase 1 foundation is on `main`. CI passed after restoring `devDependencies`. Deploy failed because GitHub Pages is not enabled.
 
 ## Files
 
-- Foundation docs, rules, skills, placeholder, workflows
-- `package.json` restored `devDependencies`
-- `CHANGELOG.md`, `docs/STATUS.md`, this file
+Foundation docs, rules, skills, placeholder, workflows, and the `package.json` fix.
 
 ## Context
 
@@ -17,24 +15,22 @@ Phase 1 foundation was committed and pushed. The first GitHub CI run failed beca
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co`
 - Public site is only `public/`
 - GitHub CLI is logged out
-- Custom domain candidate: `https://bishalranjitkar.com.np/emi-tracker/`
+- Pages URL currently 404s
 
 ## Tests
 
-- Local `npm run ci` passed after the dependency fix
+- Local `npm run ci` passed
 - Browser widths checked locally
-- First remote CI failed with `html-validate: command not found`
-- Live Pages URL not verified
+- Remote CI: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51000110950 success
+- Remote Deploy: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51000110988 failed at Pages setup
 
 ## Outstanding
 
-- Push the dependency fix
-- Confirm remote CI
-- Enable Pages with GitHub Actions
-- Verify the live URL
+1. Open https://github.com/bishalranjit0606/emi-tracker/settings/pages
+2. Set Source to GitHub Actions
+3. Rerun the Deploy workflow
+4. Check the live URL
 
 ## Next
 
-1. Read `AGENTS.md`, `docs/STATUS.md`, and this file
-2. Finish remaining Phase 1 remote checks
-3. Then start Phase 2 UI in `public/`
+After Pages works, start Phase 2 UI in `public/`.

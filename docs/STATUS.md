@@ -10,11 +10,12 @@
 - Temporary placeholder page added in `public/`.
 - Local `npm run ci` passed.
 - Browser check of the placeholder at 320, 360, 375, 390, 430, 768, and 1280px. No horizontal overflow.
-- First commit pushed to `origin/main`.
+- Foundation pushed to `origin/main`.
+- GitHub CI passed on commit `94aad34`.
 
 ## In progress
 
-- Fix CI install failure and recheck GitHub Actions
+- GitHub Pages is still disabled, so deploy cannot finish
 
 ## Pending
 
@@ -25,16 +26,16 @@
 
 ## Known issues
 
-- First CI run failed because `package.json` was missing `devDependencies`
+- First CI run failed because `package.json` was missing `devDependencies`. Fixed in `94aad34`.
+- Deploy fails at `configure-pages` because Pages is not enabled
 - GitHub CLI is not logged in
-- GitHub Pages is not enabled yet
-- User site redirects to `https://bishalranjitkar.com.np/emi-tracker/`, which currently 404s
+- `https://bishalranjit0606.github.io/emi-tracker/` redirects to `https://bishalranjitkar.com.np/emi-tracker/`, which currently 404s
 - Placeholder piggy art is temporary
 
 ## Blockers
 
-- Pages must be set to GitHub Actions before deploy can succeed
+- Repo Settings → Pages must use GitHub Actions as the source
 
 ## Next action
 
-Push the `package.json` fix, confirm CI, then enable Pages.
+Enable Pages, rerun Deploy, verify the live URL, then start Phase 2.

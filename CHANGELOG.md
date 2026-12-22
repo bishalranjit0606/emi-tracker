@@ -13,3 +13,7 @@
 ### Fixed
 
 - Restored missing lint and format packages in `package.json` so CI can install them
+
+### Changed
+
+- Recorded the first GitHub CI pass and the Pages-not-enabled deploy failure
