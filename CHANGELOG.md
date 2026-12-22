@@ -28,3 +28,4 @@
 - Recorded GitHub CI and Deploy success for `10c6210`, and that the live URL still serves the repo README
 - Fixed overlapping login input borders by making the field wrapper the only visual boundary
 - Added keyword show/hide, delayed empty-field validation, and shared input-shell styles for admin fields
+- Recorded GitHub CI and Deploy success for `9814e24`, and that the live URL now shows the design preview

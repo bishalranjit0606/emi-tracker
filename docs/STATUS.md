@@ -26,15 +26,16 @@
 - GitHub CI passed on commit `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246717
 - Deploy workflow passed on commit `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246749
 - Login and admin inputs now use one field boundary, with focused, invalid, filled, and disabled states checked in the browser.
+- GitHub CI passed on commit `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851485
+- Deploy workflow passed on commit `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851494
+- Live URL now shows the design preview: https://bishalranjitkar.com.np/emi-tracker/
 
 ## In progress
 
-- Live Pages URL currently serves the repo README, not the `public/` app
+- None
 
 ## Pending
 
-- Set GitHub Pages source to GitHub Actions
-- Verify the live design preview
 - Phase 3 Supabase
 - Connect charts to authenticated payment records in the integration phase
 
@@ -42,13 +43,12 @@
 
 - First CI run failed because `package.json` was missing `devDependencies`. Fixed in `94aad34`.
 - GitHub CLI is not logged in
-- `https://bishalranjitkar.com.np/emi-tracker/` currently shows the README. `/css/styles.css` returns 404. `/public/index.html` is reachable, which means Pages is publishing the repo root
 - Sign-in and payment saving are not connected yet
 
 ## Blockers
 
-- Repo Settings → Pages must use GitHub Actions as the source
+- None
 
 ## Next action
 
-Set Pages source to GitHub Actions, rerun Deploy, and confirm the live URL shows the design preview with charts.
+Keep Phase 2 as a design preview until auth and database work is requested.

@@ -24,7 +24,7 @@ Fixed overlapping login input borders. Form fields now use one wrapper boundary.
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co` later
 - Public site is only `public/`
 - GitHub CLI is logged out
-- Live URL currently serves the README because Pages is publishing the repo root
+- Live URL now shows the design preview
 
 ## Tests
 
@@ -32,16 +32,13 @@ Fixed overlapping login input borders. Form fields now use one wrapper boundary.
 - Browser review covered login default, focused, empty submit, filled, show/hide, long value, admin fields, and logout
 - Widths checked: 320, 360, 375, 390, 430, 768, 1440
 - Login screen did not load Chart.js
-- Remote CI for `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246717 success
-- Remote Deploy for `10c6210`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51018246749 success
-- Live check: https://bishalranjitkar.com.np/emi-tracker/ still shows the README, not the app
+- Remote CI for `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851485 success
+- Remote Deploy for `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851494 success
+- Live check: https://bishalranjitkar.com.np/emi-tracker/ shows the design preview and the fixed login field
 
 ## Outstanding
 
-1. Open https://github.com/bishalranjit0606/emi-tracker/settings/pages
-2. Set Source to GitHub Actions
-3. Rerun the Deploy workflow
-4. Confirm the live URL shows the design preview, not the README
+- None for Pages. Auth and database are still later phases.
 
 ## Next
 

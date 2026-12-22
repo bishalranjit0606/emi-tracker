@@ -12,8 +12,8 @@
 - [x] Run local validation and placeholder browser checks
 - [x] Push foundation to `origin/main`
 - [x] Verify GitHub CI after the dependency fix
-- [ ] Set GitHub Pages source to GitHub Actions
-- [ ] Verify the live Pages URL shows the app, not the README
+- [x] Set GitHub Pages source to GitHub Actions
+- [x] Verify the live Pages URL shows the app, not the README
 - [x] Confirm the Deploy workflow succeeds
 
 ## Phase 2: UI design and frontend
