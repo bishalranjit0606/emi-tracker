@@ -2,44 +2,49 @@
 
 ## Latest session
 
-Fixed overlapping login input borders. Form fields now use one wrapper boundary. Real repayment records were not written into the public repo. Auth and the database are still disconnected.
+Added persistent-auth client code, private proof handling, payment acceptance, and immutability SQL. The live site stays a labeled design preview because Supabase config is incomplete and the migration has not been applied. Real repayment records and screenshots were not written into the public repo.
 
 ## Files
 
-- `public/index.html`, `public/css/styles.css`, `public/js/main.js`
-- `public/assets/icons/phosphor/eye-slash.svg`
-- `public/assets/vendor/chart.umd.min.js`, `public/assets/vendor/LICENSE-chart.js.md`
-- `tests/money.test.js`, `tests/public-site.test.js`, `scripts/validate-public.mjs`
-- `docs/PROJECT.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, `docs/ASSETS.md`, `docs/STATUS.md`, `docs/HANDOFF.md`
-- `CHANGELOG.md`, `README.md`, `AGENTS.md`
-- `.cursor/rules/` and `.cursor/skills/` chart and design files
+- `public/index.html`, `public/css/styles.css`, `public/js/`
+- `public/assets/vendor/supabase.js`, `public/assets/vendor/LICENSE-supabase.md`
+- `public/assets/images/sample-proof.svg`
+- `public/assets/icons/phosphor/shield-check.svg`, `lock.svg`, `image.svg`, `arrows-clockwise.svg`
+- `supabase/migrations/20261222_001_payments_acceptance.sql`, `supabase/README.md`
+- `tests/money.test.js`, `tests/acceptance.test.js`, `tests/public-site.test.js`
+- `docs/`, `CHANGELOG.md`, `README.md`, `AGENTS.md`
+- `.cursor/rules/` and `.cursor/skills/`
 
 ## Context
 
 - Design previews use labeled synthetic data only
 - Preview states: default, `?preview=empty`, `one`, `complete`, `overpay`, `missing`
+- Friend preview: `?role=friend` or the Friend preview button
 - Chart.js loads only after the dashboard opens
-- Do not commit real amounts, dates, or remarks
-- Do not start production auth or database work until that phase is requested
+- Supabase JS loads only when config is complete
+- Do not commit real amounts, dates, remarks, keywords, or screenshots
+- Do not mark the first live payment as accepted
 - Use `https://ycuvnvchtbvqwgbkylch.supabase.co` later
 - Public site is only `public/`
 - GitHub CLI is logged out
-- Live URL now shows the design preview
+- Live URL still shows the previous design preview until this work is pushed and deployed
 
 ## Tests
 
-- Local `npm run ci` passed: HTML, CSS, JS, format, 14 tests, public 34 files, secret scan 75 files
-- Browser review covered login default, focused, empty submit, filled, show/hide, long value, admin fields, and logout
-- Widths checked: 320, 360, 375, 390, 430, 768, 1440
-- Login screen did not load Chart.js
-- Remote CI for `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851485 success
-- Remote Deploy for `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851494 success
-- Live check: https://bishalranjitkar.com.np/emi-tracker/ shows the design preview and the fixed login field
+- Local `npm run ci` passed: HTML, CSS, JS, format, 24 tests, public 47 files, secret scan 90 files
+- Browser review covered login, admin preview, friend review, proof viewer, confirm receipt, and preview acceptance
+- Widths checked: 320, 360, 375, 390, 430, 768, 1440. No horizontal overflow on the checked dashboard
+- Live auth, RLS, storage, and concurrency tests were not run
+- Migration was not applied
 
 ## Outstanding
 
-- None for Pages. Auth and database are still later phases.
+- Apply SQL on the live project
+- Create two Auth users and `profiles` rows
+- Add publishable key and emails to `public/js/config.js`
+- Keep Auth sessions persistent and avoid a short inactivity timeout
+- Attach the real first-payment screenshot later through the admin UI
 
 ## Next
 
-Keep Phase 2 as a design preview until auth and database work is requested. Follow `09-execution-discipline.mdc`.
+Finish live Supabase setup. Follow `09-execution-discipline.mdc`. Do not claim live acceptance is operational until frontend, database, storage, and authorization are verified.

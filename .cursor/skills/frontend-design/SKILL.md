@@ -15,7 +15,7 @@ Then:
 4. Keep personality in dedicated reaction components
 5. Use local assets listed in `docs/ASSETS.md`
 6. Use labeled synthetic data in design previews
-7. Inspect the rendered page at 320, 360, 375, 390, 430, 768, and 1440px
+7. Inspect the rendered page at 320, 360, 375, 390, 430, 768, and 1440px, including proof review and acceptance dialogs
 8. Capture screenshots when browser tools exist
 9. Do a second refinement pass after the first screenshot review
 10. Check form controls in default, focused, filled, invalid, and disabled states. Composite fields must have one visual boundary.

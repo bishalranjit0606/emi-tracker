@@ -29,3 +29,7 @@
 - Fixed overlapping login input borders by making the field wrapper the only visual boundary
 - Added keyword show/hide, delayed empty-field validation, and shared input-shell styles for admin fields
 - Recorded GitHub CI and Deploy success for `9814e24`, and that the live URL now shows the design preview
+- Added persistent session client setup, private payment proof handling, and friend acceptance
+- Added SQL for roles, pending and accepted payments, immutability, and a private proof bucket
+- Updated the design preview with recorded, accepted, and pending sample amounts
+- Documented that live Supabase is still disconnected and the migration is not applied

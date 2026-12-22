@@ -68,19 +68,21 @@ Use only two charts: the repayment overview donut and the cumulative journey cha
 
 Donut:
 
-- Emerald paid segment and mint-gray remaining segment
-- Center shows completion percent and the label `Repaid`
-- Paid amount sits on the left, compact donut on the right
+- Emerald accepted segment, champagne-gold pending segment, and mint-gray remaining segment
+- Center shows recorded completion percent and the label `Repaid`
+- Recorded paid sits on the left, compact donut on the right
 - Cap the ring at 100% if payments exceed the total, and show the overpay amount in text
+- Status is also written in text, not only in color
 
 Journey:
 
 - X axis uses actual payment dates
 - Y axis uses cumulative NPR paid
-- Stepped line, mint fill, minimal grid, no legend
+- Recorded total is a solid stepped line. Accepted total is a dashed stepped line
 - One payment shows as a visible point
 - Empty payments show a designed empty state
-- Exact date, payment, and cumulative total stay visible as text, not only on hover
+- Exact date, payment, recorded total, and accepted total stay visible as text, not only on hover
+- Do not plot acceptance dates as payment dates
 
 Do not use default Chart.js styling, rainbow colors, 3D, gradients, or decorative chart backgrounds. Do not invent extra dates, future payments, or a fixed schedule.
 
@@ -96,7 +98,9 @@ Do not use copyrighted meme files without permission. Do not hotlink remote imag
 
 ## Components
 
-Give real design attention to buttons, inputs, summary, progress, history, header, logout, dialogs, admin forms, notices, loading, empty, error, and reactions.
+Give real design attention to buttons, inputs, summary, progress, history, header, logout, dialogs, admin forms, proof review, screenshot viewing, notices, loading, empty, error, and reactions.
+
+Pending payments use a warm treatment and the label `Awaiting acceptance`. Accepted payments use a shield-check icon and the label `Accepted`. Do not put memes inside the acceptance confirmation dialog.
 
 Composite form controls must have a single visual boundary. Never apply competing borders, focus outlines or shadows to both a field wrapper and its nested input. Every form component must be visually verified in default, focused, filled, invalid and disabled states.
 

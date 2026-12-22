@@ -1,19 +1,20 @@
 # EMI Tracker
 
-Personal installment tracker for two friends. One person records repayments. The other person can see paid amount, remaining balance, and payment dates.
+Personal installment tracker for two friends. The admin records repayments and attaches proof. The friend reviews proof and accepts payments.
 
-This repo is in the design phase. The public page is a labeled design preview with sample amounts.
+This repo is not live on Supabase yet. The public page is a labeled design preview with sample amounts.
 
 ## Features
 
 Planned:
 
 - Keyword login for two users
-- Admin payment management
-- Viewer read-only progress
+- Persistent signed-in sessions
+- Admin payment records with private screenshots
+- Friend review and permanent acceptance
 - NPR amounts and Asia/Kathmandu dates
 
-The current site is a design preview. Auth and live data are not connected yet. The preview includes a repayment donut and a cumulative journey chart with labeled sample data.
+The current site is a design preview. Auth, live data, and proof storage are not connected yet. The preview includes recorded, accepted, and pending sample amounts, proof review, and the two repayment charts.
 
 ## Stack
 
@@ -48,7 +49,7 @@ npm run ci
 
 ## Supabase
 
-The project already exists. Client setup comes later. Use the publishable key only. Never commit secret keys or login keywords.
+The project already exists. Apply `supabase/migrations/20261222_001_payments_acceptance.sql` only after confirming the target project. Then add the publishable key and the two Auth emails to `public/js/config.js`. Use the publishable key only. Never commit secret keys or login keywords.
 
 ## Deploy
 
@@ -69,4 +70,4 @@ Expected URL: `https://bishalranjit0606.github.io/emi-tracker/`
 
 ## Status
 
-Phase 2 design preview. See [docs/STATUS.md](docs/STATUS.md).
+Phase 3 prep. Live Supabase is not connected yet. See [docs/STATUS.md](docs/STATUS.md).

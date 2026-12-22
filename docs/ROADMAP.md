@@ -23,25 +23,31 @@
 - [x] Add original illustrations and a reaction component
 - [x] Browser-check representative phone widths
 - [x] Add donut and cumulative journey charts in the design preview
-- [ ] Connect real empty, loading, and milestone states after data exists
+- [x] Add pending and accepted preview states, proof review, and friend acceptance in the design preview
+- [ ] Connect real empty, loading, and milestone states after live data exists
 
 ## Phase 3: Supabase database and authentication
 
-- [ ] Design tables, grants, and RLS
+- [x] Write tables, grants, RLS, acceptance RPC, immutability triggers, and storage policies
+- [ ] Apply the migration to the live project
 - [ ] Set up the two Auth users without public registration
 - [ ] Map keyword login to Auth
-- [ ] Keep viewer writes blocked in the database
+- [ ] Keep unauthorized writes blocked in the database
+- [ ] Create the private `payment-proofs` bucket on the live project
 
 ## Phase 4: Integration
 
-- [ ] Connect the UI to Supabase
+- [x] Add client modules for session restore, payments, proof upload, and acceptance
+- [ ] Put the publishable key and two Auth emails in client config
+- [ ] Connect the live UI to Supabase
 - [ ] Show real NPR amounts and Kathmandu dates
 - [ ] Recalculate both charts after authenticated payment changes
-- [ ] Handle loading, empty, error, and success states
+- [ ] Handle loading, empty, error, and success states on live data
 
 ## Phase 5: Testing and accessibility
 
-- [ ] Expand automated tests
+- [x] Expand automated tests for money, proof checks, and preview acceptance rules
+- [ ] Run live authorization and concurrency tests against a test project
 - [ ] Check keyboard, contrast, labels, and reduced motion
 - [ ] Recheck mobile layouts in the browser
 
@@ -53,6 +59,6 @@
 
 ## Phase 7: Final verification
 
-- [ ] Confirm admin and viewer flows
+- [ ] Confirm admin and friend flows on live data
 - [ ] Confirm no secrets in the repo
 - [ ] Update docs to the finished state

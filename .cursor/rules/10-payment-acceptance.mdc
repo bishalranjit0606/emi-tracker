@@ -1,0 +1,15 @@
+---
+description: Permanent payment acceptance and immutability rule
+alwaysApply: true
+---
+
+# Payment acceptance
+
+Accepted payment records and their proof must never be modified or deleted through the application. Acceptance must be explicitly performed by the authorized recipient and recorded using a trusted server timestamp.
+
+- New payments start as pending
+- Only the friend can accept a payment
+- The admin cannot accept on the friend's behalf
+- Do not mark old payments as accepted automatically
+- Do not claim that a screenshot verifies a bank transaction
+- If a genuine mistake is found later, keep the original accepted record and design a separate correction workflow

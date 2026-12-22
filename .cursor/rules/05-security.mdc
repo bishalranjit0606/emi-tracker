@@ -9,6 +9,7 @@ alwaysApply: true
 - The Supabase publishable key may live in client config later
 - Do not put secrets or real payment records in docs, public pages, tests, or screenshots
 - Design previews must use clearly labeled synthetic amounts
-- Viewer writes must be blocked by database rules, not only by hidden buttons
-- Do not change the live database unless the current phase allows it
+- Friend writes, admin writes, proof access, and acceptance must be blocked by database and storage rules, not only by hidden buttons
+- Accepted payments and their proof must stay immutable through the application
+- Do not change the live database unless the target project is confirmed and the migration is ready to apply
 - Run `npm run validate:secrets` before commit

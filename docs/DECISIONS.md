@@ -64,6 +64,27 @@
 - Alternatives: Native SVG, D3, or no charts.
 - Consequences: Chart code loads only after the dashboard opens. Design previews keep using labeled synthetic data. Production chart data waits for authenticated Supabase records.
 
+## 2026-12-22 — Recipient acceptance and immutable records
+
+- Decision: The friend can accept pending payments. Accepted payments, proof, and acceptance fields cannot be changed through the application.
+- Reason: The site is now a mutually acknowledged repayment record.
+- Alternatives: Keep the friend strictly read-only.
+- Consequences: Acceptance uses a friend-only database function. Admin edits stop after acceptance. Total payable locks after the first acceptance. The database owner still has infrastructure-level control.
+
+## 2026-12-22 — Persistent keyword sessions
+
+- Decision: Keep Supabase sessions in the browser by default, with automatic token refresh and no remember-me checkbox.
+- Reason: Both users should stay signed in across refreshes and later visits.
+- Alternatives: Session-only login, or a remember-me toggle.
+- Consequences: Clearing site data, revoked sessions, or auth failures still require sign-in again. Keywords are never stored.
+
+## 2026-12-22 — Keep live site in preview until Supabase is configured
+
+- Decision: Ship the client and SQL, but leave the publishable key and Auth emails empty until the owner adds them.
+- Reason: The live database has not been migrated, and the public site must not depend on unapplied schema.
+- Alternatives: Connect the live project in this session.
+- Consequences: The public site stays a labeled design preview. Live auth, storage, and acceptance are not operational yet.
+
 ## 2026-12-22 — Secondary text color refinement
 
 - Decision: Use `#5C6A62` instead of `#65736B` for secondary text.

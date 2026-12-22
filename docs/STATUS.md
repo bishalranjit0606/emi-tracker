@@ -1,6 +1,6 @@
 # Status
 
-- Current phase: Phase 2, design preview
+- Current phase: Phase 3 prep, live Supabase not connected
 - Last updated: 2026-12-22
 
 ## Completed
@@ -29,6 +29,11 @@
 - GitHub CI passed on commit `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851485
 - Deploy workflow passed on commit `9814e24`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51019851494
 - Live URL now shows the design preview: https://bishalranjitkar.com.np/emi-tracker/
+- Payment acceptance requirements persisted. Friend is no longer strictly read-only.
+- SQL migration written for roles, payments, proof storage, acceptance RPC, and immutability.
+- Client modules added for session restore, proof checks, payments, and the screenshot viewer.
+- Design preview now shows recorded, accepted, and pending sample amounts, proof review, and friend acceptance.
+- Local `npm run ci` passed after the acceptance preview work: 24 tests.
 
 ## In progress
 
@@ -36,19 +41,24 @@
 
 ## Pending
 
-- Phase 3 Supabase
-- Connect charts to authenticated payment records in the integration phase
+- Apply the SQL migration to the live Supabase project
+- Create the two Auth users and profile roles
+- Add the publishable key and Auth emails to client config
+- Connect the live dashboard to Supabase
+- Attach the real first-payment screenshot through the admin dashboard
+- Run live authorization and concurrency tests
 
 ## Known issues
 
 - First CI run failed because `package.json` was missing `devDependencies`. Fixed in `94aad34`.
 - GitHub CLI is not logged in
-- Sign-in and payment saving are not connected yet
+- Sign-in, live payment saving, proof storage, and live acceptance are not connected yet
+- Live authorization tests were not run
 
 ## Blockers
 
-- None
+- Live Supabase setup needs the publishable key, two Auth emails, two keywords, and a confirmed SQL apply
 
 ## Next action
 
-Keep Phase 2 as a design preview until auth and database work is requested.
+Apply the migration on the confirmed Supabase project, create the two users, then add the publishable key and emails to client config.

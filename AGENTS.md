@@ -4,7 +4,7 @@ Primary entry point for coding agents working on EMI Tracker.
 
 ## Purpose
 
-Personal installment tracker for two friends. One person records repayments. The other person can view progress. Currency is NPR. Timezone is Asia/Kathmandu.
+Personal installment tracker for two friends. The admin records repayments and attaches proof. The friend reviews proof and accepts payments. Accepted records stay locked through the application. Currency is NPR. Timezone is Asia/Kathmandu.
 
 ## Stack
 
@@ -44,7 +44,8 @@ During coding: stay in scope, keep working features, inspect the real UI when po
 - Work in this repo root. Do not create a nested app.
 - Do not invent payment records.
 - Do not commit secrets, passwords, service role keys, login keywords, or real repayment amounts.
-- Do not change Supabase until the current phase allows it.
+- Do not change the live Supabase project until migrations are reviewed and the target project is confirmed.
+- Accepted payment records and their proof must never be modified or deleted through the application. Acceptance must be explicitly performed by the authorized recipient and recorded using a trusted server timestamp.
 - Design previews use labeled synthetic data only.
 - Every screen must meet premium consumer fintech design standards while retaining a playful, personal, money-themed identity. Use professional SVG icons instead of emojis. Financial clarity comes first; memes, pictures and illustrations provide personality.
 - Follow `docs/DESIGN.md`.
