@@ -34,7 +34,8 @@ Added mandatory agent execution discipline to `AGENTS.md` and Cursor rules. Phas
 - This session changed docs and rules only
 - Local `npm run ci` passed: HTML, CSS, JS, format, 3 tests, public paths, secret scan
 - No new UI browser check was needed
-- Remote CI and Deploy still need a check after push
+- Remote CI for `3ed1bd3`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51002202108 success
+- Remote Deploy for `3ed1bd3`: https://github.com/bishalranjit0606/emi-tracker/actions/runs/51002202326 failed because Pages is not enabled
 
 ## Outstanding
 

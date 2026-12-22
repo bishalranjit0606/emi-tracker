@@ -13,6 +13,7 @@
 - Foundation pushed to `origin/main`.
 - GitHub CI passed on commit `94aad34`.
 - Persistent agent execution discipline added to `AGENTS.md` and Cursor rules.
+- GitHub CI passed on commit `3ed1bd3`.
 
 ## In progress
 
